@@ -660,35 +660,62 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
       </section>
 
       {/* ================================================================
-          PHOTO LIGHTBOX MODAL
+          PHOTO LIGHTBOX MODAL (WITH KEYBOARD & ARROW NAVIGATION)
          ================================================================ */}
       {activePhoto && (
         <div
           role="dialog"
           aria-modal="true"
           onClick={() => setActivePhoto(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/85 p-4 backdrop-blur-sm animate-fade-in"
+          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-md animate-fade-in"
         >
           <div
             onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[90vh] max-w-3xl overflow-hidden rounded-2xl border border-white/20 bg-[#1F1D1B] shadow-2xl"
+            className="relative flex max-h-[92vh] max-w-4xl flex-col items-center overflow-hidden rounded-2xl border border-white/20 bg-[#1F1D1B] shadow-2xl"
           >
+            {/* Close Button */}
             <button
               type="button"
               onClick={() => setActivePhoto(null)}
-              className="absolute right-4 top-4 z-10 rounded-full bg-black/50 p-2 text-white/80 hover:text-white hover:bg-black/80 transition"
+              className="absolute right-4 top-4 z-20 rounded-full bg-black/60 p-2.5 text-white/80 hover:text-white hover:bg-black/90 transition focus:outline-none"
               aria-label="Close photo preview"
             >
               <X className="h-5 w-5" />
             </button>
-            <img
-              src={activePhoto.src}
-              alt={activePhoto.title}
-              className="max-h-[80vh] w-auto object-contain"
-            />
-            <div className="p-4 text-center bg-[#1F1D1B] text-white">
-              <p className="font-serif text-lg">{activePhoto.title}</p>
-              <p className="font-sans text-xs uppercase tracking-widest text-[#B89B72]">
+
+            {/* Previous Photo Button */}
+            <button
+              type="button"
+              onClick={handlePrevPhoto}
+              className="absolute left-3 top-1/2 -translate-y-1/2 z-20 rounded-full bg-black/50 p-2.5 text-white/80 hover:text-white hover:bg-black/80 transition focus:outline-none"
+              aria-label="Previous photo"
+            >
+              <ChevronLeft className="h-6 w-6" />
+            </button>
+
+            {/* Next Photo Button */}
+            <button
+              type="button"
+              onClick={handleNextPhoto}
+              className="absolute right-3 top-1/2 -translate-y-1/2 z-20 rounded-full bg-black/50 p-2.5 text-white/80 hover:text-white hover:bg-black/80 transition focus:outline-none"
+              aria-label="Next photo"
+            >
+              <ChevronRight className="h-6 w-6" />
+            </button>
+
+            {/* Image Preview */}
+            <div className="relative flex max-h-[78vh] items-center justify-center overflow-hidden">
+              <img
+                src={activePhoto.src}
+                alt={activePhoto.title}
+                className="max-h-[78vh] w-auto object-contain transition-all duration-300"
+              />
+            </div>
+
+            {/* Photo Caption */}
+            <div className="w-full bg-[#181615] px-6 py-4 text-center text-white border-t border-white/10">
+              <p className="font-serif text-xl tracking-wide">{activePhoto.title}</p>
+              <p className="mt-1 font-sans text-xs uppercase tracking-[0.24em] text-[#D4B47C]">
                 {activePhoto.category}
               </p>
             </div>
