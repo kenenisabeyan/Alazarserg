@@ -1,5 +1,7 @@
 import React, { useState } from 'react';
 import { Sparkles, Heart } from 'lucide-react';
+import groomPhoto from '../../assets/keno.jpg';
+import bridePhoto from '../../assets/kenoo.jpg';
 
 /**
  * 3D Animated Flanking Celebrity Loved Portraits
@@ -13,16 +15,14 @@ export function Side3DPortraits({ mouseOffset = { x: 0, y: 0 } }) {
       title: 'Alazar',
       subtitle: 'The Groom',
       quote: 'My greatest journey began the moment I saw you.',
-      image:
-        'https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=900&q=85',
+      image: groomPhoto,
       accent: '#B89B72'
     },
     bride: {
       title: 'Serg',
       subtitle: 'The Bride',
       quote: 'With you, every day feels like poetry and home.',
-      image:
-        'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=900&q=85',
+      image: bridePhoto,
       accent: '#D4B47C'
     }
   };
