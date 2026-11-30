@@ -142,8 +142,7 @@ export function GalleryGiftsPage({ onNavigate, onOpenRsvp, onShowToast }) {
             {filteredItems.map((item) => (
               <div
                 key={item.id}
-                onClick={() => setActivePhoto(item)}
-                className="group cursor-pointer"
+                className="group"
               >
                 <TiltCard>
                   <div className="overflow-hidden rounded-3xl border border-[#B89B72]/35 bg-white p-3 shadow-[0_12px_32px_rgba(146,120,82,0.08)] transition hover:border-[#B89B72]/70">
