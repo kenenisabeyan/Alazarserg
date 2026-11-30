@@ -491,21 +491,41 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
           7. CAPTURED MOMENTS — MARQUEE RIBBON + INLINE GALLERY GRID
          ================================================================ */}
 
-      {/* Seamless Horizontal Photo Marquee Ribbon (decorative — no popup) */}
-      <div className="relative w-full overflow-hidden border-t border-b border-[#1F1D1B]/10 bg-[#F0ECE4]/60 py-4">
-        <div className="flex w-max animate-marquee items-center gap-4 hover:[animation-play-state:paused]">
+      {/* Seamless Horizontal Photo Marquee Ribbon (Two Lines: Row 1 Left, Row 2 Right) */}
+      <div className="relative w-full overflow-hidden border-t border-b border-[#1F1D1B]/10 bg-[#F0ECE4]/60 py-4 sm:py-6 space-y-3 sm:space-y-4">
+        {/* LINE 1 — Leftward Continuous Scroll */}
+        <div className="flex w-max animate-marquee items-center gap-3 sm:gap-4 hover:[animation-play-state:paused]">
           {[...allGalleryPhotos, ...allGalleryPhotos, ...allGalleryPhotos].map((photo, idx) => (
             <div
-              key={`${photo.id}-${idx}`}
-              className="group relative h-40 w-32 sm:h-52 sm:w-40 flex-shrink-0 overflow-hidden rounded-xl border border-[#B89B72]/30 bg-[#FAF8F5] shadow-xs transition hover:scale-105 hover:border-[#B89B72] hover:shadow-md"
+              key={`line1-${photo.id}-${idx}`}
+              className="group relative h-36 w-28 sm:h-48 sm:w-36 flex-shrink-0 overflow-hidden rounded-2xl border border-[#B89B72]/30 bg-[#FAF8F5] shadow-xs transition duration-300 hover:scale-105 hover:border-[#B89B72] hover:shadow-md"
             >
               <img
                 src={photo.src}
                 alt={photo.title}
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
               />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 transition-opacity group-hover:opacity-100 flex items-end p-2">
-                <span className="font-serif text-[9px] text-white/90 leading-tight">{photo.title}</span>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100 flex items-end p-2.5">
+                <span className="font-serif text-[10px] text-white/95 leading-tight">{photo.title}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+
+        {/* LINE 2 — Rightward (Reverse) Continuous Scroll */}
+        <div className="flex w-max animate-marquee-reverse items-center gap-3 sm:gap-4 hover:[animation-play-state:paused]">
+          {[...allGalleryPhotos.slice().reverse(), ...allGalleryPhotos.slice().reverse(), ...allGalleryPhotos.slice().reverse()].map((photo, idx) => (
+            <div
+              key={`line2-${photo.id}-${idx}`}
+              className="group relative h-36 w-28 sm:h-48 sm:w-36 flex-shrink-0 overflow-hidden rounded-2xl border border-[#B89B72]/30 bg-[#FAF8F5] shadow-xs transition duration-300 hover:scale-105 hover:border-[#B89B72] hover:shadow-md"
+            >
+              <img
+                src={photo.src}
+                alt={photo.title}
+                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-black/45 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100 flex items-end p-2.5">
+                <span className="font-serif text-[10px] text-white/95 leading-tight">{photo.title}</span>
               </div>
             </div>
           ))}
