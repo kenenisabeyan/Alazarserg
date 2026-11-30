@@ -533,24 +533,22 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
       {/* Seamless Horizontal Photo Marquee Ribbon (Matching Video 00:30 - 00:34) */}
       <div className="relative w-full overflow-hidden border-t border-b border-[#1F1D1B]/10 bg-[#F0ECE4]/60 py-4">
         <div className="flex w-max animate-marquee items-center gap-4 hover:[animation-play-state:paused]">
-          {[...galleryPhotos, ...galleryPhotos, ...galleryPhotos].map((photo, idx) => (
-            <button
+          {[...allGalleryPhotos, ...allGalleryPhotos].map((photo, idx) => (
+            <div
               key={`${photo.id}-${idx}`}
-              type="button"
-              onClick={() => setActivePhoto(photo)}
-              className="group relative h-40 w-32 sm:h-52 sm:w-40 flex-shrink-0 overflow-hidden rounded-xl border border-[#B89B72]/30 bg-[#FAF8F5] shadow-xs transition hover:scale-105 hover:border-[#B89B72] hover:shadow-md focus:outline-none"
+              className="group relative h-40 w-32 sm:h-52 sm:w-40 flex-shrink-0 overflow-hidden rounded-xl border border-[#B89B72]/30 bg-[#FAF8F5] shadow-xs transition hover:scale-105 hover:border-[#B89B72] hover:shadow-md"
             >
               <img
                 src={photo.src}
                 alt={photo.title}
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
               />
-              <div className="absolute inset-0 bg-black/20 opacity-0 transition-opacity group-hover:opacity-100 flex items-center justify-center">
-                <span className="rounded-full bg-white/80 px-2.5 py-1 font-sans text-[9px] uppercase tracking-wider text-[#1F1D1B]">
-                  View
+              <div className="absolute inset-0 bg-black/25 opacity-0 transition-opacity group-hover:opacity-100 flex items-end p-2.5">
+                <span className="font-sans text-[9px] uppercase tracking-wider text-white">
+                  {photo.title}
                 </span>
               </div>
-            </button>
+            </div>
           ))}
         </div>
       </div>
@@ -571,49 +569,49 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
               Our Gallery
             </h2>
             <p className="mt-3 font-serif text-sm italic text-[#7A6F64]">
-              Tap any photo to view it full screen
+              A glimpse into the chapters that brought us to this joyful threshold
             </p>
             <div className="mx-auto mt-4 h-px w-16 bg-[#B89B72]/50" />
           </div>
 
-          {/* 4-Column Portrait Photo Gallery Grid */}
+          {/* 4-Column Portrait Photo Gallery Grid — Exactly Like Current Design */}
           <div className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-2 md:grid-cols-4 lg:gap-6">
-            {galleryPhotos.map((photo) => (
-              <button
+            {displayedPhotos.map((photo) => (
+              <div
                 key={photo.id}
-                type="button"
-                onClick={() => setActivePhoto(photo)}
-                className="group relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-[#B89B72]/30 bg-[#F0ECE4] shadow-sm transition hover:-translate-y-1 hover:border-[#B89B72] hover:shadow-lg focus:outline-none"
+                className="group relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-[#B89B72]/30 bg-[#F0ECE4] shadow-sm transition-all duration-500 hover:-translate-y-1 hover:border-[#B89B72] hover:shadow-lg animate-fade-in"
               >
                 <img
                   src={photo.src}
                   alt={photo.title}
                   className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex flex-col justify-end p-4 text-left">
+                <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/20 to-transparent flex flex-col justify-end p-4 text-left transition-opacity duration-300">
                   <span className="font-sans text-[9px] uppercase tracking-wider text-[#E8D4AE]">
                     {photo.category}
                   </span>
-                  <p className="font-serif text-sm text-white drop-shadow-sm">
+                  <p className="mt-1 font-serif text-sm sm:text-base text-white drop-shadow-sm">
                     {photo.title}
                   </p>
                 </div>
-              </button>
+              </div>
             ))}
           </div>
 
+          {/* Action Button: Show More Photos Inline (No Pop-up, No Navigation) */}
           <div className="mt-12 text-center">
-            <a
-              href="#gallery"
-              onClick={(e) => {
-                e.preventDefault();
-                setActivePhoto(galleryPhotos[0]);
-              }}
-              className="inline-flex items-center gap-2 rounded-full border border-[#1F1D1B]/40 px-8 py-3 font-sans text-xs uppercase tracking-[0.24em] text-[#1F1D1B] transition hover:border-[#1F1D1B] hover:bg-[#1F1D1B] hover:text-white"
+            <button
+              type="button"
+              onClick={() => setShowAllPhotos((prev) => !prev)}
+              className="inline-flex items-center gap-2 rounded-full border border-[#1F1D1B]/40 bg-[#FAF8F5] px-8 py-3.5 font-sans text-xs uppercase tracking-[0.24em] text-[#1F1D1B] transition hover:border-[#1F1D1B] hover:bg-[#1F1D1B] hover:text-[#FAF8F5] focus:outline-none"
             >
-              See More Moments
-              <ArrowRight className="h-3.5 w-3.5" />
-            </a>
+              {showAllPhotos ? 'Show Fewer Moments' : 'See More Moments'}
+              <ChevronDown
+                className={`h-4 w-4 transition-transform duration-300 text-[#B89B72] ${
+                  showAllPhotos ? 'rotate-180' : ''
+                }`}
+              />
+            </button>
           </div>
         </div>
       </section>
@@ -639,70 +637,6 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
           </p>
         </div>
       </section>
-
-      {/* ================================================================
-          PHOTO LIGHTBOX MODAL (WITH KEYBOARD & ARROW NAVIGATION)
-         ================================================================ */}
-      {activePhoto && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setActivePhoto(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-md animate-fade-in"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative flex max-h-[92vh] max-w-4xl flex-col items-center overflow-hidden rounded-2xl border border-white/20 bg-[#1F1D1B] shadow-2xl"
-          >
-            {/* Close Button */}
-            <button
-              type="button"
-              onClick={() => setActivePhoto(null)}
-              className="absolute right-4 top-4 z-20 rounded-full bg-black/60 p-2.5 text-white/80 hover:text-white hover:bg-black/90 transition focus:outline-none"
-              aria-label="Close photo preview"
-            >
-              <X className="h-5 w-5" />
-            </button>
-
-            {/* Previous Photo Button */}
-            <button
-              type="button"
-              onClick={handlePrevPhoto}
-              className="absolute left-3 top-1/2 -translate-y-1/2 z-20 rounded-full bg-black/50 p-2.5 text-white/80 hover:text-white hover:bg-black/80 transition focus:outline-none"
-              aria-label="Previous photo"
-            >
-              <ChevronLeft className="h-6 w-6" />
-            </button>
-
-            {/* Next Photo Button */}
-            <button
-              type="button"
-              onClick={handleNextPhoto}
-              className="absolute right-3 top-1/2 -translate-y-1/2 z-20 rounded-full bg-black/50 p-2.5 text-white/80 hover:text-white hover:bg-black/80 transition focus:outline-none"
-              aria-label="Next photo"
-            >
-              <ChevronRight className="h-6 w-6" />
-            </button>
-
-            {/* Image Preview */}
-            <div className="relative flex max-h-[78vh] items-center justify-center overflow-hidden">
-              <img
-                src={activePhoto.src}
-                alt={activePhoto.title}
-                className="max-h-[78vh] w-auto object-contain transition-all duration-300"
-              />
-            </div>
-
-            {/* Photo Caption */}
-            <div className="w-full bg-[#181615] px-6 py-4 text-center text-white border-t border-white/10">
-              <p className="font-serif text-xl tracking-wide">{activePhoto.title}</p>
-              <p className="mt-1 font-sans text-xs uppercase tracking-[0.24em] text-[#D4B47C]">
-                {activePhoto.category}
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
     </main>
   );
 }
