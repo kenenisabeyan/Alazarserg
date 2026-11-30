@@ -30,7 +30,6 @@ import { WEDDING_CONFIG } from '../config/weddingConfig';
  */
 export function GalleryGiftsPage({ onNavigate, onOpenRsvp, onShowToast }) {
   const [selectedCategory, setSelectedCategory] = useState('All');
-  const [activePhoto, setActivePhoto] = useState(null);
   const [copiedAccount, setCopiedAccount] = useState(null);
   const [uploadModalOpen, setUploadModalOpen] = useState(false);
 
