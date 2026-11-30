@@ -9,3 +9,85 @@
     -moz-osx-font-smoothing: grayscale;
   }
 }
+
+/* ============================================================
+   ADVANCED CINEMATIC GLOBAL STYLES
+   ============================================================ */
+
+/* Staggered fade-up for gallery cards */
+@keyframes cardReveal {
+  from {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.card-reveal {
+  animation: cardReveal 0.55s cubic-bezier(0.22, 0.61, 0.36, 1) both;
+}
+.card-reveal-1 { animation-delay: 0.05s; }
+.card-reveal-2 { animation-delay: 0.12s; }
+.card-reveal-3 { animation-delay: 0.19s; }
+.card-reveal-4 { animation-delay: 0.26s; }
+.card-reveal-5 { animation-delay: 0.05s; }
+.card-reveal-6 { animation-delay: 0.12s; }
+.card-reveal-7 { animation-delay: 0.19s; }
+.card-reveal-8 { animation-delay: 0.26s; }
+
+/* Floating RSVP Pill */
+@keyframes floatPill {
+  0%, 100% { transform: translateY(0px); box-shadow: 0 8px 32px rgba(31,29,27,0.22); }
+  50%       { transform: translateY(-5px); box-shadow: 0 16px 40px rgba(31,29,27,0.30); }
+}
+.rsvp-float {
+  animation: floatPill 3.6s ease-in-out infinite;
+}
+
+/* Gold shimmer on hover for buttons */
+@keyframes goldShimmer {
+  0%   { background-position: 200% center; }
+  100% { background-position: -200% center; }
+}
+.btn-gold-shimmer {
+  background-size: 200% auto;
+  background-image: linear-gradient(90deg, #B89B72 0%, #F5E6CC 40%, #D4B47C 60%, #B89B72 100%);
+  animation: goldShimmer 3s linear infinite;
+}
+
+/* Smooth section separator ornament */
+.ornament-separator::before,
+.ornament-separator::after {
+  content: '';
+  display: inline-block;
+  height: 1px;
+  width: 48px;
+  background: linear-gradient(90deg, transparent, #B89B72 60%, transparent);
+  vertical-align: middle;
+  margin: 0 12px;
+}
+
+/* Cinematic vignette overlay on photo cards */
+.photo-vignette::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  box-shadow: inset 0 0 40px rgba(31,29,27,0.18);
+  pointer-events: none;
+}
+
+/* Countdown digit flip feel */
+@keyframes digitPop {
+  0%   { transform: scale(1); }
+  30%  { transform: scale(1.08); }
+  100% { transform: scale(1); }
+}
+.digit-pop {
+  animation: digitPop 0.3s ease-out;
+}
+
+/* Smooth gallery expand transition handled inline via style prop */

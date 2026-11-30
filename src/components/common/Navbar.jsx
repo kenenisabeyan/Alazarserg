@@ -3,22 +3,25 @@ import { Menu, X, Sparkles } from 'lucide-react';
 import { WEDDING_CONFIG } from '../../config/weddingConfig';
 
 /**
- * Editorial Navbar matching the reference video layout
- * Tabs: INVITATION | THE DAY | GALLERY + RSVP Action
+ * Editorial Navbar with scroll-progress bar
  */
 export function Navbar({ onOpenRsvp }) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [activeSection, setActiveSection] = useState('invitation');
+  const [scrollPct, setScrollPct] = useState(0);
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 40);
 
-      // Simple active section detection
+      // Scroll progress %
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      setScrollPct(docHeight > 0 ? Math.min(100, (window.scrollY / docHeight) * 100) : 0);
+
+      // Active section detection
       const sections = ['invitation', 'the-day', 'gallery'];
       const scrollPos = window.scrollY + 200;
-
       for (const section of sections) {
         const el = document.getElementById(section);
         if (el) {
@@ -38,16 +41,14 @@ export function Navbar({ onOpenRsvp }) {
 
   const navItems = [
     { label: 'INVITATION', href: '#invitation', id: 'invitation' },
-    { label: 'THE DAY', href: '#the-day', id: 'the-day' },
-    { label: 'GALLERY', href: '#gallery', id: 'gallery' }
+    { label: 'THE DAY',    href: '#the-day',    id: 'the-day' },
+    { label: 'GALLERY',   href: '#gallery',    id: 'gallery' }
   ];
 
   const handleNavClick = (href) => {
     setMobileMenuOpen(false);
     const target = document.querySelector(href);
-    if (target) {
-      target.scrollIntoView({ behavior: 'smooth' });
-    }
+    if (target) target.scrollIntoView({ behavior: 'smooth' });
   };
 
   return (
@@ -58,14 +59,17 @@ export function Navbar({ onOpenRsvp }) {
           : 'bg-gradient-to-b from-[#1F1D1B]/40 via-[#1F1D1B]/10 to-transparent py-5 text-white'
       }`}
     >
+      {/* Gold scroll-progress bar */}
+      <div
+        className="absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-[#B89B72] via-[#F5E6CC] to-[#B89B72] transition-all duration-200"
+        style={{ width: `${scrollPct}%` }}
+      />
+
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 sm:px-8">
         {/* Monogram / Brand */}
         <a
           href="#invitation"
-          onClick={(e) => {
-            e.preventDefault();
-            handleNavClick('#invitation');
-          }}
+          onClick={(e) => { e.preventDefault(); handleNavClick('#invitation'); }}
           className="flex items-center gap-3 text-left focus:outline-none"
         >
           <span
@@ -86,7 +90,7 @@ export function Navbar({ onOpenRsvp }) {
           </span>
         </a>
 
-        {/* Center / Desktop Nav Tabs */}
+        {/* Desktop Nav Tabs */}
         <nav className="hidden items-center gap-8 md:flex" aria-label="Primary Navigation">
           {navItems.map((item) => (
             <button
@@ -109,7 +113,7 @@ export function Navbar({ onOpenRsvp }) {
           ))}
         </nav>
 
-        {/* Right CTA / RSVP Action */}
+        {/* Right CTA */}
         <div className="flex items-center gap-3">
           <button
             type="button"
@@ -124,13 +128,10 @@ export function Navbar({ onOpenRsvp }) {
             RSVP
           </button>
 
-          {/* Mobile Hamburger Button */}
           <button
             type="button"
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-            className={`p-2 transition md:hidden ${
-              scrolled ? 'text-[#1F1D1B]' : 'text-white'
-            }`}
+            className={`p-2 transition md:hidden ${scrolled ? 'text-[#1F1D1B]' : 'text-white'}`}
             aria-label="Toggle Navigation Menu"
           >
             {mobileMenuOpen ? <X className="h-6 w-6" /> : <Menu className="h-6 w-6" />}
@@ -155,10 +156,7 @@ export function Navbar({ onOpenRsvp }) {
             <div className="pt-3 border-t border-[#1F1D1B]/10">
               <button
                 type="button"
-                onClick={() => {
-                  setMobileMenuOpen(false);
-                  onOpenRsvp();
-                }}
+                onClick={() => { setMobileMenuOpen(false); onOpenRsvp(); }}
                 className="w-full rounded-full bg-[#4A5A43] py-3 text-center font-sans text-xs font-medium uppercase tracking-[0.2em] text-white"
               >
                 RSVP to Celebration

@@ -32,7 +32,11 @@ export default {
         'sway-delayed': 'swaySlow 6.2s ease-in-out 1.2s infinite',
         'float-gentle': 'floatGentle 4.2s ease-in-out infinite',
         'fade-in': 'fadeIn 0.35s ease-out forwards',
+        'fade-in-slow': 'fadeIn 0.8s ease-out forwards',
         'marquee': 'marquee 28s linear infinite',
+        'marquee-reverse': 'marqueeReverse 32s linear infinite',
+        'spin-slow': 'spin 18s linear infinite',
+        'gold-pulse': 'goldPulse 2.4s ease-in-out infinite',
       },
       keyframes: {
         marquee: {
@@ -54,6 +58,14 @@ export default {
         fadeIn: {
           from: { opacity: '0', transform: 'translateY(8px)' },
           to: { opacity: '1', transform: 'translateY(0)' },
+        },
+        marqueeReverse: {
+          '0%': { transform: 'translateX(-50%)' },
+          '100%': { transform: 'translateX(0%)' },
+        },
+        goldPulse: {
+          '0%, 100%': { opacity: '0.7', transform: 'scale(1)' },
+          '50%': { opacity: '1', transform: 'scale(1.04)' },
         },
       },
     },

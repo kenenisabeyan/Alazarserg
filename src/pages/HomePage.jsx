@@ -1,16 +1,14 @@
-import React, { useState, useEffect, useCallback } from 'react';
+import React, { useState, useRef } from 'react';
 import {
   Calendar,
   MapPin,
   Sparkles,
   ChevronDown,
-  ChevronLeft,
-  ChevronRight,
+  ChevronUp,
   Clock,
   ArrowRight,
   Star,
   Heart,
-  X,
   ExternalLink
 } from 'lucide-react';
 import { LuminousArchHeroArt } from '../components/art/LuminousArchHeroArt';
@@ -32,12 +30,11 @@ import momentPhoto3 from '../assets/kenooo.jpg';
 import momentPhoto4 from '../assets/about.png';
 
 /**
- * Vintage Ornate Filigree Frame SVG (Matching reference video at 00:16)
+ * Vintage Ornate Filigree Frame SVG
  */
 function VintageOrnateFrame({ children }) {
   return (
     <div className="relative mx-auto my-12 max-w-lg px-4 py-8 text-center sm:px-12 sm:py-10">
-      {/* Decorative Ornate SVG Border */}
       <svg
         className="pointer-events-none absolute inset-0 h-full w-full text-[#B89B72]"
         viewBox="0 0 460 220"
@@ -45,31 +42,20 @@ function VintageOrnateFrame({ children }) {
         xmlns="http://www.w3.org/2000/svg"
         preserveAspectRatio="none"
       >
-        {/* Outer and Inner Borders */}
         <rect x="12" y="12" width="436" height="196" rx="16" stroke="currentColor" strokeWidth="1.2" strokeOpacity="0.45" />
         <rect x="18" y="18" width="424" height="184" rx="12" stroke="currentColor" strokeWidth="0.8" strokeDasharray="3 3" strokeOpacity="0.5" />
-        
-        {/* Top-Left Corner Scrollwork */}
         <path d="M12 40 C12 25, 25 12, 40 12 C28 20, 20 28, 12 40 Z" fill="currentColor" fillOpacity="0.75" />
         <path d="M22 22 Q35 15 48 22 Q40 32 22 22 Z" fill="currentColor" fillOpacity="0.65" />
         <circle cx="34" cy="34" r="3" fill="currentColor" fillOpacity="0.8" />
-
-        {/* Top-Right Corner Scrollwork */}
         <path d="M448 40 C448 25, 435 12, 420 12 C432 20, 440 28, 448 40 Z" fill="currentColor" fillOpacity="0.75" />
         <path d="M438 22 Q425 15 412 22 Q420 32 438 22 Z" fill="currentColor" fillOpacity="0.65" />
         <circle cx="426" cy="34" r="3" fill="currentColor" fillOpacity="0.8" />
-
-        {/* Bottom-Left Corner Scrollwork */}
         <path d="M12 180 C12 195, 25 208, 40 208 C28 200, 20 192, 12 180 Z" fill="currentColor" fillOpacity="0.75" />
         <path d="M22 198 Q35 205 48 198 Q40 188 22 198 Z" fill="currentColor" fillOpacity="0.65" />
         <circle cx="34" cy="186" r="3" fill="currentColor" fillOpacity="0.8" />
-
-        {/* Bottom-Right Corner Scrollwork */}
         <path d="M448 180 C448 195, 435 208, 420 208 C432 200, 440 192, 448 180 Z" fill="currentColor" fillOpacity="0.75" />
         <path d="M438 198 Q425 205 412 198 Q420 188 438 198 Z" fill="currentColor" fillOpacity="0.65" />
         <circle cx="426" cy="186" r="3" fill="currentColor" fillOpacity="0.8" />
-
-        {/* Center Top & Bottom Crests */}
         <path d="M210 12 Q230 4 250 12 Q230 18 210 12 Z" fill="currentColor" fillOpacity="0.7" />
         <circle cx="230" cy="12" r="3.5" fill="currentColor" />
         <path d="M210 208 Q230 216 250 208 Q230 202 210 208 Z" fill="currentColor" fillOpacity="0.7" />
@@ -81,23 +67,19 @@ function VintageOrnateFrame({ children }) {
 }
 
 /**
- * Master Home Page - Exactly Styled to Match Video Reference
+ * Master Home Page
  */
 export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
-  // Parallax mouse tracking
   const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
-
-  // Gold Scratch cards state
   const [revealedCount, setRevealedCount] = useState(0);
   const [forceRevealAll, setForceRevealAll] = useState(false);
 
-  // Gallery Inline Expansion state (Shows more photos inline without pop-up or navigation)
+  // Gallery inline expansion — NO popup, NO navigation
   const [showAllPhotos, setShowAllPhotos] = useState(false);
+  const galleryGridRef = useRef(null);
 
-  // Live Countdown Hook
   const timeLeft = useCountdown(WEDDING_CONFIG.date.iso);
 
-  // Section in-view scroll reveal hooks
   const [scratchRef, scratchVisible] = useInView();
   const [blessingRef, blessingVisible] = useInView();
   const [countdownRef, countdownVisible] = useInView();
@@ -106,17 +88,19 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
   const [galleryRef, galleryVisible] = useInView();
 
   const allGalleryPhotos = [
-    { id: 1, src: heroPhoto, title: 'Forever Promised', category: 'Portraits' },
-    { id: 2, src: couplePortrait, title: 'Ceremonial Elegance', category: 'The Ceremony' },
-    { id: 3, src: momentPhoto3, title: 'Golden Hour Reflections', category: 'Lake Kuriftu' },
-    { id: 4, src: momentPhoto4, title: 'Timeless Romance', category: 'Celebration' },
-    { id: 5, src: heroPhoto, title: 'A Serendipitous Coffee', category: 'Addis Ababa' },
-    { id: 6, src: couplePortrait, title: 'Rift Valley Road Trip', category: 'Lake Langano' },
-    { id: 7, src: momentPhoto3, title: 'Under the Acacia Canopy', category: 'Bishoftu Promenade' },
-    { id: 8, src: momentPhoto4, title: 'Joy & Sacred Traditions', category: 'Cultural Heritage' }
+    { id: 1, src: heroPhoto,       title: 'Forever Promised',         category: 'Portraits' },
+    { id: 2, src: couplePortrait,  title: 'Ceremonial Elegance',      category: 'The Ceremony' },
+    { id: 3, src: momentPhoto3,    title: 'Golden Hour Reflections',  category: 'Lake Kuriftu' },
+    { id: 4, src: momentPhoto4,    title: 'Timeless Romance',         category: 'Celebration' },
+    { id: 5, src: heroPhoto,       title: 'A Serendipitous Coffee',   category: 'Addis Ababa' },
+    { id: 6, src: couplePortrait,  title: 'Rift Valley Road Trip',    category: 'Lake Langano' },
+    { id: 7, src: momentPhoto3,    title: 'Under the Acacia Canopy',  category: 'Bishoftu' },
+    { id: 8, src: momentPhoto4,    title: 'Joy & Sacred Traditions',  category: 'Cultural Heritage' },
   ];
 
+  // Show 4 initially; reveal remaining 4 inline when toggled
   const displayedPhotos = showAllPhotos ? allGalleryPhotos : allGalleryPhotos.slice(0, 4);
+  const hiddenPhotos    = allGalleryPhotos.slice(4);
 
   const handleHeroMouseMove = (e) => {
     const x = (e.clientX / window.innerWidth - 0.5) * 2;
@@ -124,10 +108,21 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
     setMouseOffset({ x, y });
   };
 
+  const handleToggleGallery = () => {
+    setShowAllPhotos((prev) => {
+      // When collapsing scroll the section back into comfortable view
+      if (prev && galleryGridRef.current) {
+        galleryGridRef.current.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+      return !prev;
+    });
+  };
+
   return (
     <main className="animate-fade-in bg-[#FAF8F5]">
+
       {/* ================================================================
-          1. HERO SECTION (#invitation) — MATCHING VIDEO 00:04 - 00:08
+          1. HERO SECTION
          ================================================================ */}
       <section
         id="invitation"
@@ -141,8 +136,6 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
       >
         <LuminousArchHeroArt mouseOffset={mouseOffset} />
         <GoldDustCanvas intensity={0.9} />
-
-        {/* 3D Animated Flanking Celebrity Loved Portraits */}
         <Side3DPortraits mouseOffset={mouseOffset} />
 
         <div className="relative z-20 mx-auto max-w-3xl px-4">
@@ -150,7 +143,6 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
             A Celebration of Love
           </p>
 
-          {/* Monumental Couple Name (Matching Video Hero) */}
           <h1 className="mt-4 font-serif text-5xl font-light tracking-[0.08em] sm:text-7xl md:text-8xl drop-shadow-md">
             <span>{WEDDING_CONFIG.couple.groom.toUpperCase()}</span>
             <span className="mx-3 inline-block font-script text-4xl text-[#E5C98E] sm:text-7xl">
@@ -163,7 +155,6 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
             {WEDDING_CONFIG.couple.tagline}
           </p>
 
-          {/* Scroll Down Indicator */}
           <a
             href="#reveal-date"
             className="mt-12 sm:mt-16 inline-flex flex-col items-center gap-2 text-[#E8D4AE] transition hover:text-white"
@@ -179,7 +170,7 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
       </section>
 
       {/* ================================================================
-          2. YOU'RE INVITED & BLESSINGS & VINTAGE ORNATE FRAME (VIDEO 00:10 - 00:18)
+          2. BLESSING LETTER — DEAR FRIENDS & FAMILY
          ================================================================ */}
       <section
         ref={blessingRef}
@@ -193,7 +184,7 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
           </p>
 
           <p className="mt-6 font-serif text-xl sm:text-2xl italic leading-relaxed text-[#554E46]">
-            “With Joyful Hearts &amp; Blessings of Our Families”
+            "With Joyful Hearts &amp; Blessings of Our Families"
           </p>
 
           <h2 className="mt-6 font-serif text-3xl sm:text-4xl font-light text-[#1F1D1B]">
@@ -223,7 +214,6 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
             With all our love, {WEDDING_CONFIG.couple.groom} &amp; {WEDDING_CONFIG.couple.bride}
           </p>
 
-          {/* Vintage Ornate Filigree Frame (From Video 00:16) */}
           <VintageOrnateFrame>
             <p className="font-sans text-[11px] uppercase tracking-[0.34em] text-[#9E7E49]">
               Saturday
@@ -239,7 +229,7 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
       </section>
 
       {/* ================================================================
-          3. THE DATE (INTERACTIVE GOLD FOIL SCRATCH CARD)
+          3. THE DATE (GOLD FOIL SCRATCH CARD REVEAL)
          ================================================================ */}
       <section
         id="reveal-date"
@@ -281,10 +271,7 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
             {!forceRevealAll && revealedCount < 3 ? (
               <button
                 type="button"
-                onClick={() => {
-                  setForceRevealAll(true);
-                  setRevealedCount(3);
-                }}
+                onClick={() => { setForceRevealAll(true); setRevealedCount(3); }}
                 className="font-sans text-[11px] uppercase tracking-[0.24em] text-[#9A7A49] underline decoration-[#B89B72]/50 underline-offset-4 transition hover:text-[#1F1D1B]"
               >
                 Or tap here to reveal all
@@ -300,7 +287,7 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
       </section>
 
       {/* ================================================================
-          4. ATMOSPHERIC COUNTDOWN BANNER (VIDEO 00:20 - 00:24)
+          4. CINEMATIC COUNTDOWN BANNER
          ================================================================ */}
       <section
         ref={countdownRef}
@@ -325,8 +312,8 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
 
           <div className="mx-auto mt-10 grid max-w-2xl grid-cols-4 gap-3 sm:gap-6">
             {[
-              { label: 'Days', val: String(timeLeft.days).padStart(2, '0') },
-              { label: 'Hours', val: String(timeLeft.hours).padStart(2, '0') },
+              { label: 'Days',    val: String(timeLeft.days).padStart(2, '0') },
+              { label: 'Hours',   val: String(timeLeft.hours).padStart(2, '0') },
               { label: 'Minutes', val: String(timeLeft.minutes).padStart(2, '0') },
               { label: 'Seconds', val: String(timeLeft.seconds).padStart(2, '0') }
             ].map((unit, idx) => (
@@ -356,7 +343,7 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
       </section>
 
       {/* ================================================================
-          5. THE DAY (#the-day) — MATCHING VIDEO 00:25 - 00:30
+          5. THE DAY — DATE, VENUE, DRESS CODE
          ================================================================ */}
       <section
         id="the-day"
@@ -376,9 +363,8 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
             <div className="mx-auto mt-4 h-px w-16 bg-[#B89B72]/50" />
           </div>
 
-          {/* Split 2-Column Layout (Matching Video 00:26 - 00:29) */}
           <div className="mt-16 grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            {/* Left Column: Vertical Portrait Photo */}
+            {/* Portrait photo */}
             <div className="lg:col-span-5">
               <div className="relative mx-auto max-w-sm overflow-hidden rounded-[28px] border border-[#B89B72]/40 shadow-xl">
                 <img
@@ -390,44 +376,32 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
               </div>
             </div>
 
-            {/* Right Column: Cards (WHEN, WHERE, DRESS CODE) */}
+            {/* Detail cards */}
             <div className="space-y-6 lg:col-span-7">
-              {/* Card 1: WHEN */}
+              {/* WHEN */}
               <div className="rounded-2xl border border-[#B89B72]/30 bg-[#FAF8F5] p-6 shadow-sm sm:p-7">
                 <div className="flex items-start gap-4">
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F0ECE4] text-[#8E744A]">
                     <Clock className="h-5 w-5" />
                   </span>
                   <div>
-                    <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8E744A]">
-                      When
-                    </p>
-                    <h3 className="mt-1 font-serif text-2xl text-[#1F1D1B]">
-                      Saturday, 24 April 2027
-                    </h3>
-                    <p className="mt-1 font-serif text-base text-[#6E7B68] font-medium">
-                      ሚያዝያ 16 ቀን 2019 ዓ.ም
-                    </p>
-                    <p className="mt-1 font-sans text-xs text-[#6B6259]">
-                      8:00 (Ethiopian time) &bull; 2:00 PM EAT
-                    </p>
+                    <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8E744A]">When</p>
+                    <h3 className="mt-1 font-serif text-2xl text-[#1F1D1B]">Saturday, 24 April 2027</h3>
+                    <p className="mt-1 font-serif text-base text-[#6E7B68] font-medium">ሚያዝያ 16 ቀን 2019 ዓ.ም</p>
+                    <p className="mt-1 font-sans text-xs text-[#6B6259]">8:00 (Ethiopian time) &bull; 2:00 PM EAT</p>
                   </div>
                 </div>
               </div>
 
-              {/* Card 2: WHERE */}
+              {/* WHERE */}
               <div className="rounded-2xl border border-[#B89B72]/30 bg-[#FAF8F5] p-6 shadow-sm sm:p-7">
                 <div className="flex items-start gap-4">
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F0ECE4] text-[#8E744A]">
                     <MapPin className="h-5 w-5" />
                   </span>
                   <div>
-                    <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8E744A]">
-                      Where
-                    </p>
-                    <h3 className="mt-1 font-serif text-2xl text-[#1F1D1B]">
-                      Kuriftu Lakefront
-                    </h3>
+                    <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8E744A]">Where</p>
+                    <h3 className="mt-1 font-serif text-2xl text-[#1F1D1B]">Kuriftu Lakefront</h3>
                     <p className="mt-1 font-sans text-xs text-[#6B6259]">
                       {WEDDING_CONFIG.venue.city}, {WEDDING_CONFIG.venue.region} &bull; {WEDDING_CONFIG.venue.country}
                     </p>
@@ -435,19 +409,15 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
                 </div>
               </div>
 
-              {/* Card 3: DRESS CODE */}
+              {/* DRESS CODE */}
               <div className="rounded-2xl border border-[#B89B72]/30 bg-[#FAF8F5] p-6 shadow-sm sm:p-7">
                 <div className="flex items-start gap-4">
                   <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F0ECE4] text-[#8E744A]">
                     <Sparkles className="h-5 w-5" />
                   </span>
                   <div>
-                    <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8E744A]">
-                      Dress Code
-                    </p>
-                    <h3 className="mt-1 font-serif text-2xl text-[#1F1D1B]">
-                      Formal &amp; Habesha
-                    </h3>
+                    <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8E744A]">Dress Code</p>
+                    <h3 className="mt-1 font-serif text-2xl text-[#1F1D1B]">Formal &amp; Habesha</h3>
                     <p className="mt-1 font-sans text-xs text-[#6B6259]">
                       Warm champagne, sage &amp; soft neutrals
                     </p>
@@ -455,7 +425,7 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
                 </div>
               </div>
 
-              {/* Action Buttons: GET DIRECTIONS + ADD TO CALENDAR */}
+              {/* CTA Buttons */}
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <a
                   href={WEDDING_CONFIG.venue.googleMapsUrl}
@@ -486,7 +456,7 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
       </section>
 
       {/* ================================================================
-          6. HOW IT ALL BEGAN / OUR STORY
+          6. OUR STORY
          ================================================================ */}
       <section
         ref={storyRef}
@@ -496,12 +466,8 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
       >
         <div className="mx-auto max-w-5xl">
           <div className="text-center">
-            <p className="font-sans text-[11px] uppercase tracking-[0.34em] text-[#B89B72]">
-              How It All Began
-            </p>
-            <h2 className="mt-2 font-serif text-4xl sm:text-5xl font-light text-[#1F1D1B]">
-              Our Story
-            </h2>
+            <p className="font-sans text-[11px] uppercase tracking-[0.34em] text-[#B89B72]">How It All Began</p>
+            <h2 className="mt-2 font-serif text-4xl sm:text-5xl font-light text-[#1F1D1B]">Our Story</h2>
             <div className="mx-auto mt-4 h-px w-16 bg-[#B89B72]/50" />
           </div>
 
@@ -510,16 +476,10 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
               <TiltCard key={item.title} className="group">
                 <StoryArtwork variant={item.variant} />
                 <div className="mt-6 px-2 text-center">
-                  <p className="font-sans text-[10px] font-medium uppercase tracking-[0.26em] text-[#8E7D6B]">
-                    {item.location}
-                  </p>
-                  <p className="mt-1 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-[#B89B72]">
-                    {item.year}
-                  </p>
+                  <p className="font-sans text-[10px] font-medium uppercase tracking-[0.26em] text-[#8E7D6B]">{item.location}</p>
+                  <p className="mt-1 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-[#B89B72]">{item.year}</p>
                   <h3 className="mt-2 font-serif text-2xl text-[#1F1D1B]">{item.title}</h3>
-                  <p className="mt-2.5 font-sans text-sm leading-relaxed text-[#5C554E]">
-                    {item.text}
-                  </p>
+                  <p className="mt-2.5 font-sans text-sm leading-relaxed text-[#5C554E]">{item.text}</p>
                 </div>
               </TiltCard>
             ))}
@@ -528,33 +488,31 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
       </section>
 
       {/* ================================================================
-          7. CAPTURED MOMENTS / OUR GALLERY (#gallery, VIDEO 00:30 - 00:39)
+          7. CAPTURED MOMENTS — MARQUEE RIBBON + INLINE GALLERY GRID
          ================================================================ */}
-      {/* Seamless Horizontal Photo Marquee Ribbon (Matching Video 00:30 - 00:34) */}
+
+      {/* Seamless Horizontal Photo Marquee Ribbon (decorative — no popup) */}
       <div className="relative w-full overflow-hidden border-t border-b border-[#1F1D1B]/10 bg-[#F0ECE4]/60 py-4">
         <div className="flex w-max animate-marquee items-center gap-4 hover:[animation-play-state:paused]">
-          {[...galleryPhotos, ...galleryPhotos, ...galleryPhotos].map((photo, idx) => (
-            <button
+          {[...allGalleryPhotos, ...allGalleryPhotos, ...allGalleryPhotos].map((photo, idx) => (
+            <div
               key={`${photo.id}-${idx}`}
-              type="button"
-              onClick={() => setActivePhoto(photo)}
-              className="group relative h-40 w-32 sm:h-52 sm:w-40 flex-shrink-0 overflow-hidden rounded-xl border border-[#B89B72]/30 bg-[#FAF8F5] shadow-xs transition hover:scale-105 hover:border-[#B89B72] hover:shadow-md focus:outline-none"
+              className="group relative h-40 w-32 sm:h-52 sm:w-40 flex-shrink-0 overflow-hidden rounded-xl border border-[#B89B72]/30 bg-[#FAF8F5] shadow-xs transition hover:scale-105 hover:border-[#B89B72] hover:shadow-md"
             >
               <img
                 src={photo.src}
                 alt={photo.title}
                 className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
               />
-              <div className="absolute inset-0 bg-black/20 opacity-0 transition-opacity group-hover:opacity-100 flex items-center justify-center">
-                <span className="rounded-full bg-white/80 px-2.5 py-1 font-sans text-[9px] uppercase tracking-wider text-[#1F1D1B]">
-                  View
-                </span>
+              <div className="absolute inset-0 bg-gradient-to-t from-black/40 to-transparent opacity-0 transition-opacity group-hover:opacity-100 flex items-end p-2">
+                <span className="font-serif text-[9px] text-white/90 leading-tight">{photo.title}</span>
               </div>
-            </button>
+            </div>
           ))}
         </div>
       </div>
 
+      {/* Gallery Grid Section */}
       <section
         id="gallery"
         ref={galleryRef}
@@ -563,63 +521,101 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
         }`}
       >
         <div className="mx-auto max-w-6xl">
-          <div className="mx-auto max-w-2xl text-center">
+          <div className="mx-auto max-w-2xl text-center" ref={galleryGridRef}>
             <p className="font-sans text-[11px] uppercase tracking-[0.34em] text-[#B89B72]">
               Captured Moments
             </p>
             <h2 className="mt-2 font-serif text-4xl sm:text-5xl font-light text-[#1F1D1B]">
               Our Gallery
             </h2>
-            <p className="mt-3 font-serif text-sm italic text-[#7A6F64]">
-              Tap any photo to view it full screen
-            </p>
             <div className="mx-auto mt-4 h-px w-16 bg-[#B89B72]/50" />
           </div>
 
-          {/* 4-Column Portrait Photo Gallery Grid */}
-          <div className="mt-14 grid grid-cols-2 gap-4 sm:grid-cols-2 md:grid-cols-4 lg:gap-6">
-            {galleryPhotos.map((photo) => (
-              <button
+          {/* First 4 photos — always visible, staggered reveal */}
+          <div className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-4 lg:gap-6">
+            {allGalleryPhotos.slice(0, 4).map((photo, idx) => (
+              <div
                 key={photo.id}
-                type="button"
-                onClick={() => setActivePhoto(photo)}
-                className="group relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-[#B89B72]/30 bg-[#F0ECE4] shadow-sm transition hover:-translate-y-1 hover:border-[#B89B72] hover:shadow-lg focus:outline-none"
+                className={`photo-vignette card-reveal card-reveal-${idx + 1} group relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-[#B89B72]/30 bg-[#F0ECE4] shadow-sm transition duration-300 hover:-translate-y-2 hover:border-[#B89B72] hover:shadow-xl`}
               >
                 <img
                   src={photo.src}
                   alt={photo.title}
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-108"
                 />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/60 via-transparent to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex flex-col justify-end p-4 text-left">
+                {/* Gradient overlay */}
+                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex flex-col justify-end p-4 text-left">
                   <span className="font-sans text-[9px] uppercase tracking-wider text-[#E8D4AE]">
                     {photo.category}
                   </span>
-                  <p className="font-serif text-sm text-white drop-shadow-sm">
-                    {photo.title}
-                  </p>
+                  <p className="font-serif text-sm text-white drop-shadow-sm">{photo.title}</p>
                 </div>
-              </button>
+                {/* Subtle always-on bottom caption */}
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/40 to-transparent p-3 opacity-70">
+                  <p className="font-script text-sm text-[#F5E6CC] leading-tight">{photo.title}</p>
+                </div>
+              </div>
             ))}
           </div>
 
+          {/* Hidden 4 photos — inline expansion, smooth max-height + opacity transition */}
+          <div
+            className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:gap-6 overflow-hidden transition-all duration-700 ease-in-out"
+            style={{
+              maxHeight: showAllPhotos ? '1200px' : '0px',
+              marginTop: showAllPhotos ? '1rem' : '0px',
+              opacity: showAllPhotos ? 1 : 0,
+              pointerEvents: showAllPhotos ? 'auto' : 'none',
+            }}
+          >
+            {hiddenPhotos.map((photo, idx) => (
+              <div
+                key={photo.id}
+                className={`photo-vignette ${showAllPhotos ? `card-reveal card-reveal-${idx + 5}` : ''} group relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-[#B89B72]/30 bg-[#F0ECE4] shadow-sm transition duration-300 hover:-translate-y-2 hover:border-[#B89B72] hover:shadow-xl`}
+              >
+                <img
+                  src={photo.src}
+                  alt={photo.title}
+                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-108"
+                />
+                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex flex-col justify-end p-4 text-left">
+                  <span className="font-sans text-[9px] uppercase tracking-wider text-[#E8D4AE]">
+                    {photo.category}
+                  </span>
+                  <p className="font-serif text-sm text-white drop-shadow-sm">{photo.title}</p>
+                </div>
+                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/40 to-transparent p-3 opacity-70">
+                  <p className="font-script text-sm text-[#F5E6CC] leading-tight">{photo.title}</p>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Toggle Button */}
           <div className="mt-12 text-center">
-            <a
-              href="#gallery"
-              onClick={(e) => {
-                e.preventDefault();
-                setActivePhoto(galleryPhotos[0]);
-              }}
-              className="inline-flex items-center gap-2 rounded-full border border-[#1F1D1B]/40 px-8 py-3 font-sans text-xs uppercase tracking-[0.24em] text-[#1F1D1B] transition hover:border-[#1F1D1B] hover:bg-[#1F1D1B] hover:text-white"
+            <button
+              type="button"
+              onClick={handleToggleGallery}
+              className="inline-flex items-center gap-2.5 rounded-full border border-[#1F1D1B]/40 px-8 py-3.5 font-sans text-xs uppercase tracking-[0.24em] text-[#1F1D1B] transition hover:border-[#1F1D1B] hover:bg-[#1F1D1B] hover:text-white group"
             >
-              See More Moments
-              <ArrowRight className="h-3.5 w-3.5" />
-            </a>
+              {showAllPhotos ? (
+                <>
+                  Show Fewer Moments
+                  <ChevronUp className="h-3.5 w-3.5 transition-transform duration-300" />
+                </>
+              ) : (
+                <>
+                  See More Moments
+                  <ChevronDown className="h-3.5 w-3.5 transition-transform duration-300" />
+                </>
+              )}
+            </button>
           </div>
         </div>
       </section>
 
       {/* ================================================================
-          8. ROMANTIC BANNER: LOVE NEVER FAILS (VIDEO 00:41 - 00:46)
+          8. LOVE NEVER FAILS — CLOSING CINEMATIC BANNER
          ================================================================ */}
       <section
         className="relative overflow-hidden py-24 text-center text-white border-t border-[#1F1D1B]/10"
@@ -640,69 +636,6 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
         </div>
       </section>
 
-      {/* ================================================================
-          PHOTO LIGHTBOX MODAL (WITH KEYBOARD & ARROW NAVIGATION)
-         ================================================================ */}
-      {activePhoto && (
-        <div
-          role="dialog"
-          aria-modal="true"
-          onClick={() => setActivePhoto(null)}
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4 backdrop-blur-md animate-fade-in"
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative flex max-h-[92vh] max-w-4xl flex-col items-center overflow-hidden rounded-2xl border border-white/20 bg-[#1F1D1B] shadow-2xl"
-          >
-            {/* Close Button */}
-            <button
-              type="button"
-              onClick={() => setActivePhoto(null)}
-              className="absolute right-4 top-4 z-20 rounded-full bg-black/60 p-2.5 text-white/80 hover:text-white hover:bg-black/90 transition focus:outline-none"
-              aria-label="Close photo preview"
-            >
-              <X className="h-5 w-5" />
-            </button>
-
-            {/* Previous Photo Button */}
-            <button
-              type="button"
-              onClick={handlePrevPhoto}
-              className="absolute left-3 top-1/2 -translate-y-1/2 z-20 rounded-full bg-black/50 p-2.5 text-white/80 hover:text-white hover:bg-black/80 transition focus:outline-none"
-              aria-label="Previous photo"
-            >
-              <ChevronLeft className="h-6 w-6" />
-            </button>
-
-            {/* Next Photo Button */}
-            <button
-              type="button"
-              onClick={handleNextPhoto}
-              className="absolute right-3 top-1/2 -translate-y-1/2 z-20 rounded-full bg-black/50 p-2.5 text-white/80 hover:text-white hover:bg-black/80 transition focus:outline-none"
-              aria-label="Next photo"
-            >
-              <ChevronRight className="h-6 w-6" />
-            </button>
-
-            {/* Image Preview */}
-            <div className="relative flex max-h-[78vh] items-center justify-center overflow-hidden">
-              <img
-                src={activePhoto.src}
-                alt={activePhoto.title}
-                className="max-h-[78vh] w-auto object-contain transition-all duration-300"
-              />
-            </div>
-
-            {/* Photo Caption */}
-            <div className="w-full bg-[#181615] px-6 py-4 text-center text-white border-t border-white/10">
-              <p className="font-serif text-xl tracking-wide">{activePhoto.title}</p>
-              <p className="mt-1 font-sans text-xs uppercase tracking-[0.24em] text-[#D4B47C]">
-                {activePhoto.category}
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
     </main>
   );
 }

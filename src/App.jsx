@@ -97,12 +97,24 @@ export default function App() {
       {/* Global Footer */}
       <Footer onReplayIntro={handleReplayIntro} />
 
+      {/* Floating RSVP Pill — Desktop (bottom-right) */}
+      <div className="fixed bottom-6 right-6 z-30 hidden sm:block">
+        <button
+          type="button"
+          onClick={() => setRsvpOpen(true)}
+          className="rsvp-float inline-flex items-center gap-2.5 rounded-full bg-gradient-to-br from-[#6E7B68] to-[#4A5A43] px-6 py-3.5 font-sans text-xs font-semibold uppercase tracking-[0.24em] text-white shadow-[0_12px_36px_rgba(31,29,27,0.32)] border border-white/20 transition hover:scale-105 hover:shadow-[0_18px_48px_rgba(31,29,27,0.38)]"
+        >
+          <Sparkles className="h-3.5 w-3.5 text-[#E5C98E]" />
+          RSVP
+        </button>
+      </div>
+
       {/* Mobile Sticky RSVP Button */}
       <div className="fixed inset-x-4 bottom-4 z-30 sm:hidden">
         <button
           type="button"
           onClick={() => setRsvpOpen(true)}
-          className="flex w-full items-center justify-center gap-2 rounded-full bg-[#6E7B68] py-3.5 font-sans text-xs font-medium uppercase tracking-[0.24em] text-white shadow-[0_12px_30px_rgba(31,29,27,0.28)]"
+          className="flex w-full items-center justify-center gap-2 rounded-full bg-gradient-to-br from-[#6E7B68] to-[#4A5A43] py-3.5 font-sans text-xs font-medium uppercase tracking-[0.24em] text-white shadow-[0_12px_30px_rgba(31,29,27,0.28)] border border-white/15"
         >
           <Sparkles className="h-3.5 w-3.5 text-[#E5C98E]" />
           RSVP to {WEDDING_CONFIG.couple.names}
