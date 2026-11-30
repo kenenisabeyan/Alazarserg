@@ -360,45 +360,6 @@ export function GalleryGiftsPage({ onNavigate, onOpenRsvp, onShowToast }) {
       </section>
 
       {/* ================================================================
-          PHOTO LIGHTBOX MODAL
-         ================================================================ */}
-      {activePhoto && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#1F1D1B]/80 p-4 backdrop-blur-md animate-fade-in"
-          onClick={() => setActivePhoto(null)}
-        >
-          <div
-            onClick={(e) => e.stopPropagation()}
-            className="relative max-h-[90vh] w-full max-w-2xl overflow-hidden rounded-3xl border border-[#B89B72]/45 bg-[#FAF8F5] p-6 shadow-2xl sm:p-8"
-          >
-            <button
-              type="button"
-              onClick={() => setActivePhoto(null)}
-              className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-[#1F1D1B]/15 text-[#1F1D1B]/70 hover:bg-[#F0ECE4]"
-            >
-              <X className="h-4 w-4" />
-            </button>
-
-            <div
-              className={`flex aspect-[16/10] w-full items-center justify-center rounded-2xl bg-gradient-to-b ${activePhoto.gradient} p-6 shadow-inner`}
-            >
-              <Camera className="h-12 w-12 text-[#B89B72]" />
-            </div>
-
-            <div className="mt-5 text-center">
-              <span className="font-sans text-[10px] uppercase tracking-[0.26em] text-[#8F7347]">
-                {activePhoto.category} &bull; {activePhoto.location}
-              </span>
-              <h3 className="mt-1 font-serif text-3xl text-[#1F1D1B]">{activePhoto.title}</h3>
-              <p className="mt-3 font-serif text-base italic text-[#5C554E]">
-                "{activePhoto.caption}"
-              </p>
-            </div>
-          </div>
-        </div>
-      )}
-
-      {/* ================================================================
           GUEST UPLOAD MODAL
          ================================================================ */}
       {uploadModalOpen && (
