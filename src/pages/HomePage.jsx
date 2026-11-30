@@ -491,11 +491,11 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
           7. CAPTURED MOMENTS — MARQUEE RIBBON + INLINE GALLERY GRID
          ================================================================ */}
 
-      {/* Seamless Horizontal Photo Marquee Ribbon (Two Lines: Row 1 Left, Row 2 Right) */}
+      {/* Seamless Horizontal Photo Marquee Ribbon (Two Lines: Row 1 Moving Left, Row 2 Moving Right) */}
       <div className="relative w-full overflow-hidden border-t border-b border-[#1F1D1B]/10 bg-[#F0ECE4]/60 py-4 sm:py-6 space-y-3 sm:space-y-4">
-        {/* LINE 1 — Leftward Continuous Scroll */}
-        <div className="flex w-max animate-marquee items-center gap-3 sm:gap-4 hover:[animation-play-state:paused]">
-          {[...allGalleryPhotos, ...allGalleryPhotos, ...allGalleryPhotos].map((photo, idx) => (
+        {/* LINE 1 — Leftward Continuous Movement */}
+        <div className="marquee-track-left items-center gap-3 sm:gap-4">
+          {[...allGalleryPhotos, ...allGalleryPhotos, ...allGalleryPhotos, ...allGalleryPhotos].map((photo, idx) => (
             <div
               key={`line1-${photo.id}-${idx}`}
               className="group relative h-36 w-28 sm:h-48 sm:w-36 flex-shrink-0 overflow-hidden rounded-2xl border border-[#B89B72]/30 bg-[#FAF8F5] shadow-xs transition duration-300 hover:scale-105 hover:border-[#B89B72] hover:shadow-md"
@@ -512,9 +512,9 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
           ))}
         </div>
 
-        {/* LINE 2 — Rightward (Reverse) Continuous Scroll */}
-        <div className="flex w-max animate-marquee-reverse items-center gap-3 sm:gap-4 hover:[animation-play-state:paused]">
-          {[...allGalleryPhotos.slice().reverse(), ...allGalleryPhotos.slice().reverse(), ...allGalleryPhotos.slice().reverse()].map((photo, idx) => (
+        {/* LINE 2 — Rightward Continuous Movement */}
+        <div className="marquee-track-right items-center gap-3 sm:gap-4">
+          {[...allGalleryPhotos.slice().reverse(), ...allGalleryPhotos.slice().reverse(), ...allGalleryPhotos.slice().reverse(), ...allGalleryPhotos.slice().reverse()].map((photo, idx) => (
             <div
               key={`line2-${photo.id}-${idx}`}
               className="group relative h-36 w-28 sm:h-48 sm:w-36 flex-shrink-0 overflow-hidden rounded-2xl border border-[#B89B72]/30 bg-[#FAF8F5] shadow-xs transition duration-300 hover:scale-105 hover:border-[#B89B72] hover:shadow-md"

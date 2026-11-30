@@ -33,7 +33,7 @@ export function Side3DPortraits({ mouseOffset = { x: 0, y: 0 } }) {
           LEFT 3D PORTRAIT: THE GROOM (ALAZAR)
          ================================================================ */}
       <div
-        className="pointer-events-auto block transition-transform duration-700 ease-out"
+        className="pointer-events-auto block side-portrait-left-float transition-transform duration-700 ease-out"
         style={{
           perspective: '1200px',
           transform: `translate3d(${mouseOffset.x * -14}px, ${mouseOffset.y * -10}px, 0)`
@@ -128,7 +128,7 @@ export function Side3DPortraits({ mouseOffset = { x: 0, y: 0 } }) {
           RIGHT 3D PORTRAIT: THE BRIDE (SERG)
          ================================================================ */}
       <div
-        className="pointer-events-auto block transition-transform duration-700 ease-out"
+        className="pointer-events-auto block side-portrait-right-float transition-transform duration-700 ease-out"
         style={{
           perspective: '1200px',
           transform: `translate3d(${mouseOffset.x * 14}px, ${mouseOffset.y * 10}px, 0)`

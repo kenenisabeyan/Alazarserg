@@ -90,4 +90,69 @@
   animation: digitPop 0.3s ease-out;
 }
 
+/* Seamless Dual-Direction Marquee Tracks */
+@keyframes marqueeLeft {
+  0% {
+    transform: translate3d(0, 0, 0);
+  }
+  100% {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes marqueeRight {
+  0% {
+    transform: translate3d(-50%, 0, 0);
+  }
+  100% {
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.marquee-track-left {
+  display: flex;
+  width: max-content;
+  animation: marqueeLeft 24s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track-right {
+  display: flex;
+  width: max-content;
+  animation: marqueeRight 24s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track-left:hover,
+.marquee-track-right:hover {
+  animation-play-state: paused;
+}
+
+/* Ambient Floating 3D Side Movement for Flanking Portraits */
+@keyframes sideFloatLeft {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(-1.2deg);
+  }
+}
+
+@keyframes sideFloatRight {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-9px) rotate(1.2deg);
+  }
+}
+
+.side-portrait-left-float {
+  animation: sideFloatLeft 5.5s ease-in-out infinite;
+}
+
+.side-portrait-right-float {
+  animation: sideFloatRight 5.8s ease-in-out 0.8s infinite;
+}
+
 /* Smooth gallery expand transition handled inline via style prop */
