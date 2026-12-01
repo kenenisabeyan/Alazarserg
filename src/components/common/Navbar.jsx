@@ -98,12 +98,16 @@ export function Navbar({ activePage = 'Home', onNavigate, onOpenRsvp, onReplayIn
     },
   ];
 
+  const overDarkHero = !scrolled && activePage === 'Home';
+
   return (
     <>
       <header
         className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ${
           scrolled
             ? 'border-b border-[#1F1D1B]/10 bg-[#FAF8F5]/[0.94] py-4 shadow-[0_6px_30px_rgba(31,29,27,0.06)] backdrop-blur-md'
+            : overDarkHero
+            ? 'bg-gradient-to-b from-[#1F1D1B]/45 via-[#1F1D1B]/10 to-transparent py-6 sm:py-7'
             : 'bg-transparent py-6 sm:py-7'
         }`}
       >
@@ -123,16 +127,24 @@ export function Navbar({ activePage = 'Home', onNavigate, onOpenRsvp, onReplayIn
             }}
             className="group flex items-center gap-2 text-left focus:outline-none"
           >
-            <span className="font-serif text-xl sm:text-2xl tracking-tight text-[#1F1D1B]">
-              <span className="font-semibold text-[#B89B72]">{WEDDING_CONFIG.couple.groom}</span>
-              <span className="mx-1 font-script text-2xl sm:text-3xl text-[#8E7042]">&amp;</span>
-              <span className="font-light text-[#1F1D1B]">{WEDDING_CONFIG.couple.bride}</span>
+            <span className="font-serif text-xl sm:text-2xl tracking-tight">
+              <span className={`font-semibold transition-colors ${overDarkHero ? 'text-[#E8D4AE]' : 'text-[#B89B72]'}`}>
+                {WEDDING_CONFIG.couple.groom}
+              </span>
+              <span className={`mx-1 font-script text-2xl sm:text-3xl transition-colors ${overDarkHero ? 'text-[#D4B47C]' : 'text-[#8E7042]'}`}>
+                &amp;
+              </span>
+              <span className={`font-light transition-colors ${overDarkHero ? 'text-white' : 'text-[#1F1D1B]'}`}>
+                {WEDDING_CONFIG.couple.bride}
+              </span>
             </span>
 
             {/* Geometric Radial Star-Burst Mark (inspired by reference logo emblem) */}
             <svg
               viewBox="0 0 40 40"
-              className="h-6 w-6 text-[#B89B72] transition-transform duration-500 group-hover:rotate-45"
+              className={`h-6 w-6 transition-all duration-500 group-hover:rotate-45 ${
+                overDarkHero ? 'text-[#E8D4AE]' : 'text-[#B89B72]'
+              }`}
               fill="currentColor"
               aria-hidden="true"
             >
@@ -160,9 +172,9 @@ export function Navbar({ activePage = 'Home', onNavigate, onOpenRsvp, onReplayIn
             aria-expanded={drawerOpen}
             className="group flex flex-col items-end justify-center gap-[5px] p-2 transition hover:opacity-80 focus:outline-none"
           >
-            <span className="h-[1.5px] w-6 bg-[#B89B72] transition-all duration-300 group-hover:w-7" />
-            <span className="h-[1.5px] w-6 bg-[#B89B72] transition-all duration-300" />
-            <span className="h-[1.5px] w-6 bg-[#B89B72] transition-all duration-300 group-hover:w-5" />
+            <span className={`h-[1.5px] w-6 transition-all duration-300 group-hover:w-7 ${overDarkHero ? 'bg-[#E8D4AE]' : 'bg-[#B89B72]'}`} />
+            <span className={`h-[1.5px] w-6 transition-all duration-300 ${overDarkHero ? 'bg-[#E8D4AE]' : 'bg-[#B89B72]'}`} />
+            <span className={`h-[1.5px] w-6 transition-all duration-300 group-hover:w-5 ${overDarkHero ? 'bg-[#E8D4AE]' : 'bg-[#B89B72]'}`} />
           </button>
         </div>
       </header>
