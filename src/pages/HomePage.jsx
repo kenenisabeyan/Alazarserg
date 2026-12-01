@@ -11,12 +11,11 @@ import {
   Heart,
   ExternalLink
 } from 'lucide-react';
-import { LuminousArchHeroArt } from '../components/art/LuminousArchHeroArt';
 import { StoryArtwork } from '../components/art/StoryArtwork';
 import { GoldDustCanvas } from '../components/fx/GoldDustCanvas';
 import { TiltCard } from '../components/fx/TiltCard';
 import { GoldScratchCard } from '../components/fx/GoldScratchCard';
-import { Side3DPortraits } from '../components/fx/Side3DPortraits';
+import { HeroOrbitalShowcase } from '../components/fx/HeroOrbitalShowcase';
 import { useInView } from '../hooks/useInView';
 import { useCountdown } from '../hooks/useCountdown';
 import { downloadCalendarInvite } from '../utils/calendar';
@@ -169,50 +168,67 @@ export function HomePage({ onOpenRsvp, onShowToast }) {
     <main className="animate-fade-in bg-[#FAF8F5]">
 
       {/* ================================================================
-          1. HERO SECTION
+          1. SPLIT HERO HEADER SECTION (2-Column Editorial Layout)
          ================================================================ */}
       <section
         id="invitation"
         onMouseMove={handleHeroMouseMove}
-        className="relative flex min-h-screen flex-col items-center justify-center overflow-hidden px-5 pt-28 pb-16 text-center text-white"
-        style={{
-          backgroundImage: `linear-gradient(to bottom, rgba(31,29,27,0.48), rgba(31,29,27,0.72)), url(${heroPhoto})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center 28%'
-        }}
+        className="relative flex min-h-screen items-center overflow-hidden bg-gradient-to-br from-[#FFFFFF] via-[#FAF8F5] to-[#F3ECE0] px-6 pt-28 pb-16 sm:px-12"
       >
-        <LuminousArchHeroArt mouseOffset={mouseOffset} />
-        <GoldDustCanvas intensity={0.9} />
-        <Side3DPortraits mouseOffset={mouseOffset} />
+        <GoldDustCanvas intensity={0.45} />
 
-        <div className="relative z-20 mx-auto max-w-3xl px-4">
-          <p className="font-sans text-[11px] font-medium uppercase tracking-[0.42em] text-[#E8D4AE] drop-shadow-sm">
-            A Celebration of Love
-          </p>
+        <div className="relative z-20 mx-auto grid w-full max-w-7xl grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-8">
+          {/* Left Column: Stacked Two-Line Typographic Title + Pill CTA */}
+          <div className="lg:col-span-5 text-center lg:text-left">
+            <p className="font-sans text-[11px] font-medium uppercase tracking-[0.38em] text-[#9A7A49]">
+              Wedding Invitation &bull; {WEDDING_CONFIG.date.year}
+            </p>
 
-          <h1 className="mt-4 font-serif text-5xl font-light tracking-[0.08em] sm:text-7xl md:text-8xl drop-shadow-md">
-            <span>{WEDDING_CONFIG.couple.groom.toUpperCase()}</span>
-            <span className="mx-3 inline-block font-script text-4xl text-[#E5C98E] sm:text-7xl">
-              &amp;
-            </span>
-            <span>{WEDDING_CONFIG.couple.bride.toUpperCase()}</span>
-          </h1>
+            <h1 className="mt-4 font-serif text-6xl font-semibold leading-[1.02] tracking-tight sm:text-7xl xl:text-8xl">
+              <span className="block text-[#B89B72]">
+                {WEDDING_CONFIG.couple.groom}
+                <span className="ml-2 font-script text-5xl font-normal text-[#9A7A49] sm:text-6xl">
+                  &amp;
+                </span>
+              </span>
+              <span className="block text-[#2D2A27]">
+                {WEDDING_CONFIG.couple.bride}
+              </span>
+            </h1>
 
-          <p className="mt-4 font-serif text-sm sm:text-xl italic tracking-wider text-[#F2EAE0] drop-shadow-sm">
-            {WEDDING_CONFIG.couple.tagline}
-          </p>
+            <p className="mt-5 max-w-md mx-auto lg:mx-0 font-serif text-lg sm:text-xl italic leading-relaxed text-[#5C554E]">
+              {WEDDING_CONFIG.couple.tagline}
+            </p>
 
-          <a
-            href="#reveal-date"
-            className="mt-12 sm:mt-16 inline-flex flex-col items-center gap-2 text-[#E8D4AE] transition hover:text-white"
-          >
-            <span className="font-sans text-[10px] uppercase tracking-[0.28em] text-[#E8D4AE]">
-              Scroll down
-            </span>
-            <div className="flex h-9 w-6 items-start justify-center rounded-full border border-[#E8D4AE]/60 p-1">
-              <ChevronDown className="h-3.5 w-3.5 animate-bounce text-[#E8D4AE]" />
+            <p className="mt-2 font-sans text-xs uppercase tracking-[0.26em] text-[#8E7D6B]">
+              {WEDDING_CONFIG.date.display} &bull; {WEDDING_CONFIG.venue.city}, {WEDDING_CONFIG.venue.country}
+            </p>
+
+            {/* Primary Pill CTA Button (matching reference layout) + RSVP link */}
+            <div className="mt-9 flex flex-wrap items-center justify-center gap-4 lg:justify-start">
+              <a
+                href="#reveal-date"
+                className="inline-flex items-center gap-2.5 rounded-full bg-[#B89B72] px-8 py-3.5 font-sans text-xs font-semibold tracking-[0.16em] text-white shadow-[0_12px_28px_rgba(184,155,114,0.34)] transition duration-300 hover:-translate-y-0.5 hover:bg-[#9E7D4A] hover:shadow-[0_16px_34px_rgba(184,155,114,0.42)]"
+              >
+                Scroll down
+                <ChevronDown className="h-4 w-4" />
+              </a>
+
+              <button
+                type="button"
+                onClick={onOpenRsvp}
+                className="inline-flex items-center gap-2 rounded-full border border-[#1F1D1B]/20 bg-white/80 px-6 py-3.5 font-sans text-xs font-medium uppercase tracking-[0.2em] text-[#1F1D1B] shadow-sm transition hover:border-[#B89B72] hover:bg-[#FAF8F5]"
+              >
+                RSVP
+                <ArrowRight className="h-3.5 w-3.5 text-[#B89B72]" />
+              </button>
             </div>
-          </a>
+          </div>
+
+          {/* Right Column: 3D Isometric Architectural Orbital Showcase */}
+          <div className="lg:col-span-7">
+            <HeroOrbitalShowcase mouseOffset={mouseOffset} />
+          </div>
         </div>
       </section>
 
@@ -220,6 +236,7 @@ export function HomePage({ onOpenRsvp, onShowToast }) {
           2. BLESSING LETTER — DEAR FRIENDS & FAMILY
          ================================================================ */}
       <section
+        id="blessing"
         ref={blessingRef}
         className={`relative border-t border-[#1F1D1B]/10 bg-[#FAF8F5] px-5 py-24 transition-all duration-1000 sm:py-28 ${
           blessingVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
@@ -337,6 +354,7 @@ export function HomePage({ onOpenRsvp, onShowToast }) {
           4. CINEMATIC COUNTDOWN BANNER
          ================================================================ */}
       <section
+        id="countdown"
         ref={countdownRef}
         className={`relative overflow-hidden px-5 py-24 text-center text-white transition-all duration-1000 ${
           countdownVisible ? 'opacity-100' : 'opacity-0'
@@ -506,6 +524,7 @@ export function HomePage({ onOpenRsvp, onShowToast }) {
           6. OUR STORY
          ================================================================ */}
       <section
+        id="our-story"
         ref={storyRef}
         className={`relative border-t border-[#1F1D1B]/10 bg-[#F0ECE4]/60 px-5 py-24 transition-all duration-1000 sm:py-28 ${
           storyVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
