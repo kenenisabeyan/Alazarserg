@@ -234,7 +234,7 @@ export function TravelStayPage({ onNavigate, onOpenRsvp }) {
       >
         <div className="mx-auto max-w-5xl">
           <div className="text-center">
-            <p className="font-script text-4xl text-[#B89B72] sm:text-5xl">Explore Bishoftu</p>
+            <p className="font-script text-4xl text-[#B89B72] sm:text-5xl">Explore Hawassa</p>
             <h2 className="mt-1 font-serif text-4xl font-light text-[#1F1D1B] sm:text-5xl">
               Local Experiences
             </h2>
@@ -271,7 +271,7 @@ export function TravelStayPage({ onNavigate, onOpenRsvp }) {
             <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4">
               {[
                 { title: 'Ethiopian E-Visa', desc: 'Apply easily online at evisa.gov.et prior to your flight departure.' },
-                { title: 'Local Currency', desc: 'Ethiopian Birr (ETB). Cards widely accepted at Kuriftu Resort & hotels.' },
+                { title: 'Local Currency', desc: 'Ethiopian Birr (ETB). Cards widely accepted at Haile Resort & hotels.' },
                 { title: 'SIM Cards & WiFi', desc: 'High-speed 4G/5G Ethio Telecom e-SIMs or physical SIMs available at airport arrival.' },
                 { title: 'Mild Spring Climate', desc: 'Daytime 24°C / 75°F. Cool lakeside breezes in evenings (14°C / 57°F).' }
               ].map((tip) => (

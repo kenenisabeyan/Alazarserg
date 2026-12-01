@@ -8,9 +8,11 @@ import {
   Clock,
   Star,
   Heart,
-  ExternalLink
+  ExternalLink,
+  Copy
 } from 'lucide-react';
 import { LuminousArchHeroArt } from '../components/art/LuminousArchHeroArt';
+import { InteractiveVenueMap } from '../components/art/InteractiveVenueMap';
 import { StoryArtwork } from '../components/art/StoryArtwork';
 import { GoldDustCanvas } from '../components/fx/GoldDustCanvas';
 import { TiltCard } from '../components/fx/TiltCard';
@@ -19,6 +21,7 @@ import { Side3DPortraits } from '../components/fx/Side3DPortraits';
 import { useInView } from '../hooks/useInView';
 import { useCountdown } from '../hooks/useCountdown';
 import { downloadCalendarInvite } from '../utils/calendar';
+import { copyToClipboard } from '../utils/clipboard';
 import { WEDDING_CONFIG } from '../config/weddingConfig';
 import { STORY_MILESTONES } from '../data/storyData';
 
@@ -164,6 +167,15 @@ export function HomePage({ onShowToast }) {
     });
   };
 
+  const handleCopyVenueAddress = async () => {
+    const copied = await copyToClipboard(WEDDING_CONFIG.venue.fullAddress);
+    if (copied) {
+      onShowToast?.('Hawassa venue address copied to clipboard!');
+    } else {
+      onShowToast?.(WEDDING_CONFIG.venue.fullAddress);
+    }
+  };
+
   return (
     <main className="animate-fade-in bg-[#FAF8F5]">
 
@@ -201,9 +213,30 @@ export function HomePage({ onShowToast }) {
             {WEDDING_CONFIG.couple.tagline}
           </p>
 
+          {/* Quick-Access Date & Hawassa Location Pills */}
+          <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+            <a
+              href="#the-day"
+              className="inline-flex items-center gap-2 rounded-full border border-[#E8D4AE]/45 bg-black/35 px-4 py-2 font-sans text-[11px] tracking-wider text-[#FAF8F5] backdrop-blur-md transition hover:border-[#E8D4AE] hover:bg-black/50"
+            >
+              <Calendar className="h-3.5 w-3.5 text-[#E5C98E]" />
+              <span>{WEDDING_CONFIG.date.ethiopianDisplay}</span>
+              <span className="text-[#E5C98E]/70">&bull;</span>
+              <span className="text-[#E8D4AE]">{WEDDING_CONFIG.date.display}</span>
+            </a>
+
+            <a
+              href="#hawassa-map"
+              className="inline-flex items-center gap-2 rounded-full border border-[#E8D4AE]/45 bg-black/35 px-4 py-2 font-sans text-[11px] tracking-wider text-[#FAF8F5] backdrop-blur-md transition hover:border-[#E8D4AE] hover:bg-black/50"
+            >
+              <MapPin className="h-3.5 w-3.5 text-[#E5C98E]" />
+              <span>{WEDDING_CONFIG.venue.name}, {WEDDING_CONFIG.venue.city}</span>
+            </a>
+          </div>
+
           <a
             href="#reveal-date"
-            className="mt-12 sm:mt-16 inline-flex flex-col items-center gap-2 text-[#E8D4AE] transition hover:text-white"
+            className="mt-9 sm:mt-12 inline-flex flex-col items-center gap-2 text-[#E8D4AE] transition hover:text-white"
           >
             <span className="font-sans text-[10px] uppercase tracking-[0.28em] text-[#E8D4AE]">
               Scroll down
@@ -450,17 +483,29 @@ export function HomePage({ onShowToast }) {
 
               {/* WHERE */}
               <div className="rounded-2xl border border-[#B89B72]/30 bg-[#FAF8F5] p-6 shadow-sm sm:p-7">
-                <div className="flex items-start gap-4">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F0ECE4] text-[#8E744A]">
-                    <MapPin className="h-5 w-5" />
-                  </span>
-                  <div>
-                    <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8E744A]">Where</p>
-                    <h3 className="mt-1 font-serif text-2xl text-[#1F1D1B]">{WEDDING_CONFIG.venue.name}</h3>
-                    <p className="mt-1 font-sans text-xs text-[#6B6259]">
-                      {WEDDING_CONFIG.venue.city}, {WEDDING_CONFIG.venue.region} &bull; {WEDDING_CONFIG.venue.country}
-                    </p>
+                <div className="flex items-start justify-between gap-4">
+                  <div className="flex items-start gap-4">
+                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F0ECE4] text-[#8E744A]">
+                      <MapPin className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8E744A]">Where</p>
+                      <h3 className="mt-1 font-serif text-2xl text-[#1F1D1B]">
+                        {WEDDING_CONFIG.venue.name} &bull; {WEDDING_CONFIG.venue.subTitle}
+                      </h3>
+                      <p className="mt-1 font-sans text-xs text-[#6B6259]">
+                        {WEDDING_CONFIG.venue.city}, {WEDDING_CONFIG.venue.region} &bull; {WEDDING_CONFIG.venue.country}
+                      </p>
+                    </div>
                   </div>
+                  <button
+                    type="button"
+                    onClick={handleCopyVenueAddress}
+                    className="hidden sm:inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#B89B72]/40 bg-white px-3 py-1.5 font-sans text-[10px] font-medium uppercase tracking-[0.18em] text-[#8E744A] transition hover:border-[#B89B72] hover:text-[#1F1D1B]"
+                  >
+                    <Copy className="h-3 w-3" />
+                    Copy
+                  </button>
                 </div>
               </div>
 
@@ -506,6 +551,11 @@ export function HomePage({ onShowToast }) {
                 </button>
               </div>
             </div>
+          </div>
+
+          {/* Interactive Hawassa Venue Map */}
+          <div id="hawassa-map" className="mx-auto mt-14 max-w-3xl">
+            <InteractiveVenueMap onCopyAddress={handleCopyVenueAddress} />
           </div>
         </div>
       </section>

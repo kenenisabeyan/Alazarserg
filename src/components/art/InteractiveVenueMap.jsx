@@ -12,7 +12,7 @@ export function InteractiveVenueMap({ onCopyAddress }) {
   const active = VENUE_PINS[selectedPin] || VENUE_PINS.pavilion;
 
   return (
-    <div className="flex h-full flex-col justify-between rounded-3xl border border-[#B89B72]/35 bg-[#FAF8F5] p-4 shadow-[0_20px_50px_rgba(31,29,27,0.06)] sm:p-5">
+    <div className="flex flex-col rounded-3xl border border-[#B89B72]/35 bg-[#FAF8F5] p-4 shadow-[0_20px_50px_rgba(31,29,27,0.06)] sm:p-5">
       {/* Map Viewport */}
       <div className="relative h-64 w-full overflow-hidden rounded-2xl border border-[#B89B72]/25 bg-[#F4EFE5] sm:h-72">
         <svg viewBox="0 0 400 280" className="h-full w-full" preserveAspectRatio="xMidYMid slice">
