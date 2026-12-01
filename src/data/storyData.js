@@ -20,30 +20,30 @@ export const STORY_MILESTONES = [
     variant: 'proposal',
     year: 'Chapter III',
     title: 'Forever Begins',
-    location: 'Bishoftu Sunset • 2026',
-    text: 'At sunset overlooking the calm waters of Bishoftu, surrounded by soft candlelight and heartfelt promises, we said yes to a lifetime side by side.'
+    location: 'Hawassa Sunset • 2026',
+    text: 'At sunset overlooking the calm waters of Lake Hawassa, surrounded by soft candlelight and heartfelt promises, we said yes to a lifetime side by side.'
   }
 ];
 
 export const WEEKEND_PREVIEW_EVENTS = [
   {
-    day: 'Friday • April 23',
+    day: 'Saturday • December 19',
     time: '6:00 PM',
     title: 'Welcome Evening & Coffee Ceremony',
-    location: 'Terrace Courtyard',
+    location: 'Terrace Courtyard, Hawassa',
     description: 'An intimate sunset gathering with freshly roasted Ethiopian buna, acoustic melodies, and warm family welcomes.',
     tag: 'Smart Casual'
   },
   {
-    day: 'Saturday • April 24',
+    day: 'Sunday • December 20',
     time: '2:00 PM',
     title: 'The Wedding Ceremony',
-    location: 'Grand Pavilion Gardens',
-    description: 'Witness the vows and blessings of ALAZAR SERG beneath sunlit arches surrounded by loved ones.',
+    location: 'Grand Pavilion Gardens, Hawassa',
+    description: 'Witness the vows and blessings of ALAZAR SERG beneath sunlit arches overlooking Lake Hawassa.',
     tag: 'Main Celebration'
   },
   {
-    day: 'Saturday • April 24',
+    day: 'Sunday • December 20',
     time: '6:00 PM',
     title: 'Gala Reception & Dinner',
     location: 'Royal Lakefront Ballroom',
@@ -51,10 +51,10 @@ export const WEEKEND_PREVIEW_EVENTS = [
     tag: 'Black-Tie / Habesha'
   },
   {
-    day: 'Sunday • April 25',
+    day: 'Monday • December 21',
     time: '12:30 PM',
     title: 'Traditional Melse Celebration',
-    location: 'Family Garden Villa',
+    location: 'Family Garden Villa, Hawassa',
     description: 'A vibrant cultural finale honoring heritage, traditional dances, festive attire, and shared abundance.',
     tag: 'Traditional Attire'
   }

@@ -11,23 +11,28 @@ export const WEDDING_CONFIG = {
     tagline: 'A Celebration of Love, Heritage & Forever'
   },
   date: {
-    iso: '2027-04-24T14:00:00+03:00', // UTC+3 East Africa Time
-    display: 'April 24, 2027',
+    iso: '2026-12-20T14:00:00+03:00', // UTC+3 East Africa Time (ታህሳስ 11 ቀን 2019 ዓ.ም)
+    weekday: 'Sunday',
+    display: 'December 20, 2026',
+    shortDisplay: '20 December 2026',
+    ethiopianDisplay: 'ታህሳስ 11 ቀን 2019 ዓ.ም',
     time: '2:00 PM EAT',
-    day: '24',
-    month: 'April',
-    year: '2027',
-    rsvpDeadline: 'March 15, 2027'
+    ethiopianTime: 'at 8:00 — Ethiopian time (2:00 PM)',
+    day: '20',
+    month: 'December',
+    monthNumber: '12',
+    year: '2026',
+    rsvpDeadline: 'December 10, 2026'
   },
   venue: {
-    name: 'Kuriftu Resort & Spa',
-    subTitle: 'Lakefront Pavilion',
-    city: 'Bishoftu',
-    region: 'Oromia',
+    name: 'Hawassa Lakefront',
+    subTitle: 'Haile Resort Pavilion',
+    city: 'Hawassa',
+    region: 'Sidama',
     country: 'Ethiopia',
-    fullAddress: 'Kuriftu Resort & Spa, Lakefront Pavilion, Bishoftu, Oromia, Ethiopia',
-    googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Kuriftu+Resort+and+Spa+Bishoftu+Ethiopia',
-    appleMapsUrl: 'https://maps.apple.com/?q=Kuriftu+Resort+%26+Spa+Bishoftu+Ethiopia'
+    fullAddress: 'Haile Resort & Lakefront Pavilion, Hawassa, Sidama, Ethiopia',
+    googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Haile+Resort+Hawassa+Ethiopia',
+    appleMapsUrl: 'https://maps.apple.com/?q=Haile+Resort+Hawassa+Ethiopia'
   },
   palette: {
     alabaster: '#FAF8F5',

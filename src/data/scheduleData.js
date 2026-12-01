@@ -1,17 +1,17 @@
 /**
- * Full Multi-Day Wedding Celebration Schedules
+ * Full Multi-Day Wedding Celebration Schedules (Hawassa Weekend)
  */
 export const SCHEDULES = {
-  friday: {
-    label: 'Fri, Apr 23',
+  saturday: {
+    label: 'Sat, Dec 19',
     title: 'Welcome Evening',
-    subtitle: 'Intimate Lakeside Terrace & Ethiopian Buna Ceremony',
+    subtitle: 'Intimate Lake Hawassa Terrace & Ethiopian Buna Ceremony',
     events: [
       {
         time: '6:00 PM',
         title: 'Sunset Arrivals & Buna Ceremony',
-        location: 'Terrace Courtyard',
-        description: 'Unwind from your journey with freshly roasted Ethiopian coffee, incense warmth, and welcoming embraces.',
+        location: 'Terrace Courtyard, Hawassa',
+        description: 'Unwind from your journey with freshly roasted Sidama coffee, incense warmth, and welcoming embraces.',
         art: 'coffee'
       },
       {
@@ -23,10 +23,10 @@ export const SCHEDULES = {
       }
     ]
   },
-  saturday: {
-    label: 'Sat, Apr 24',
+  sunday: {
+    label: 'Sun, Dec 20',
     title: 'The Wedding Day',
-    subtitle: 'Kuriftu Resort & Lakefront Pavilion • Bishoftu',
+    subtitle: 'Haile Resort & Lakefront Pavilion • Hawassa (ታህሳስ 11 ቀን 2019 ዓ.ም)',
     events: [
       {
         time: '2:00 PM',
@@ -38,15 +38,15 @@ export const SCHEDULES = {
       {
         time: '2:30 PM',
         title: 'The Wedding Ceremony',
-        location: 'Lakefront Gardens',
-        description: 'Join us beneath sunlit floral arches as we exchange vows and receive our families’ blessings.',
+        location: 'Lake Hawassa Gardens',
+        description: 'Join us beneath sunlit floral arches overlooking Lake Hawassa as we exchange vows and receive our families’ blessings.',
         art: 'rings'
       },
       {
         time: '4:30 PM',
         title: 'Cocktail Hour & Golden Portraits',
         location: 'Lakeside Promenade',
-        description: 'Artisanal canapés, signature honey tej spritzers, and sunlit family photography by the crater lake.',
+        description: 'Artisanal canapés, signature honey tej spritzers, and sunlit family photography by Lake Hawassa.',
         art: 'glasses'
       },
       {
@@ -65,15 +65,15 @@ export const SCHEDULES = {
       }
     ]
   },
-  sunday: {
-    label: 'Sun, Apr 25',
+  monday: {
+    label: 'Mon, Dec 21',
     title: 'Traditional Melse',
-    subtitle: 'Heritage Finale & Cultural Celebration',
+    subtitle: 'Heritage Finale & Cultural Celebration • Hawassa',
     events: [
       {
         time: '12:30 PM',
         title: 'Traditional Welcome & Blessings',
-        location: 'Family Garden Villa',
+        location: 'Family Garden Villa, Hawassa',
         description: 'Gather in vibrant Habesha attire for traditional songs, elders’ blessings, and celebratory warmth.',
         art: 'coffee'
       },

@@ -4,23 +4,23 @@
 export const FAQ_DATA = [
   {
     q: 'When is the RSVP deadline?',
-    a: 'We kindly request that you reply by March 15, 2027 so we can finalize our banquet seating, shuttle manifests, and welcome hospitality bags.'
+    a: 'We kindly request that you reply by December 10, 2026 so we can finalize our banquet seating, shuttle manifests, and welcome hospitality bags.'
   },
   {
     q: 'What is the dress code for each celebration?',
-    a: 'Saturday Wedding: Modern Black-Tie Optional or Festive Traditional Habesha Attire. Sunday Melse: Vibrant traditional Ethiopian attire (Habesha Kemis / Traditional Tunics). Please note: Pure white/ivory is reserved for the couple, and Olive Sage is lovingly reserved for our bridal party.'
+    a: 'Sunday Wedding (ታህሳስ 11): Modern Black-Tie Optional or Festive Traditional Habesha Attire. Monday Melse: Vibrant traditional Ethiopian attire (Habesha Kemis / Traditional Tunics). Please note: Pure white/ivory is reserved for the couple, and Olive Sage is lovingly reserved for our bridal party.'
   },
   {
     q: 'Are children invited to the celebration?',
-    a: 'While we love your little ones, our Saturday ceremony and evening reception will be an adults-only celebration, except for nursing infants and our designated ring bearers. Sunday’s family Melse warmly welcomes all generations.'
+    a: 'While we love your little ones, our Sunday ceremony and evening reception will be an adults-only celebration, except for nursing infants and our designated ring bearers. Monday’s family Melse warmly welcomes all generations.'
   },
   {
-    q: 'How do I get to Bishoftu from Addis Ababa?',
-    a: 'We are providing complimentary luxury coach transfers from Addis Ababa (Bole Medhanialem) directly to Kuriftu Resort on Saturday. If driving, Bishoftu is an easy 45-minute drive on the modern Addis-Adama Expressway.'
+    q: 'How do I get to Hawassa from Addis Ababa?',
+    a: 'Hawassa Airport (AWA) offers quick 45-minute daily domestic flights from Addis Ababa Bole International Airport (ADD). Alternatively, we are providing private wedding transfers, and Hawassa is a scenic 3.5-hour drive south along the Modjo–Hawassa Expressway.'
   },
   {
     q: 'Is valet parking available at the venue?',
-    a: 'Yes, complimentary valet parking is provided at the South Arch Gate of Kuriftu Resort. Continuous golf-cart shuttles will assist guests from the arrival pavilion to the lakeside lawn.'
+    a: 'Yes, complimentary valet parking is provided at the South Arch Gate of Haile Resort Hawassa. Continuous golf-cart shuttles will assist guests from the arrival pavilion to the lakeside lawn.'
   },
   {
     q: 'Will there be options for dietary restrictions?',

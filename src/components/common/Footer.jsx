@@ -32,12 +32,12 @@ export function Footer({ onReplayIntro }) {
 
         {/* Script love line */}
         <p className="mt-2 font-script text-2xl text-[#C4A97A]">
-          Forever begins April 24
+          Forever begins {WEDDING_CONFIG.date.month} {WEDDING_CONFIG.date.day}
         </p>
 
         {/* Date and Location */}
         <p className="mt-3 font-sans text-xs uppercase tracking-[0.32em] text-[#B89B72]">
-          {WEDDING_CONFIG.date.day} . 04 . {WEDDING_CONFIG.date.year} &bull; {WEDDING_CONFIG.venue.name.toUpperCase()}, {WEDDING_CONFIG.venue.city.toUpperCase()}
+          {WEDDING_CONFIG.date.day} . {WEDDING_CONFIG.date.monthNumber} . {WEDDING_CONFIG.date.year} &bull; {WEDDING_CONFIG.venue.name.toUpperCase()}, {WEDDING_CONFIG.venue.city.toUpperCase()}
         </p>
 
         {/* Gold divider */}

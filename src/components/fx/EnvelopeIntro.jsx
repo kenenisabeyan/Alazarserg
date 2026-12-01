@@ -127,11 +127,11 @@ export function EnvelopeIntro({ onComplete }) {
             {WEDDING_CONFIG.couple.monogram}
           </h2>
           <div className="mt-4 flex items-center justify-center gap-3 font-serif text-sm tracking-[0.24em] text-[#63584E]">
-            <span>24</span>
+            <span>{WEDDING_CONFIG.date.day}</span>
             <span>&bull;</span>
-            <span>04</span>
+            <span>{WEDDING_CONFIG.date.monthNumber}</span>
             <span>&bull;</span>
-            <span>2027</span>
+            <span>{WEDDING_CONFIG.date.year}</span>
           </div>
         </div>
 

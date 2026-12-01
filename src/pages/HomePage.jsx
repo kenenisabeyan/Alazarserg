@@ -137,11 +137,11 @@ export function HomePage({ onShowToast }) {
   const allGalleryPhotos = [
     { id: 1, src: heroPhoto,       title: 'Forever Promised',         category: 'Portraits' },
     { id: 2, src: couplePortrait,  title: 'Ceremonial Elegance',      category: 'The Ceremony' },
-    { id: 3, src: momentPhoto3,    title: 'Golden Hour Reflections',  category: 'Lake Kuriftu' },
+    { id: 3, src: momentPhoto3,    title: 'Golden Hour Reflections',  category: 'Lake Hawassa' },
     { id: 4, src: momentPhoto4,    title: 'Timeless Romance',         category: 'Celebration' },
     { id: 5, src: heroPhoto,       title: 'A Serendipitous Coffee',   category: 'Addis Ababa' },
     { id: 6, src: couplePortrait,  title: 'Rift Valley Road Trip',    category: 'Lake Langano' },
-    { id: 7, src: momentPhoto3,    title: 'Under the Acacia Canopy',  category: 'Bishoftu' },
+    { id: 7, src: momentPhoto3,    title: 'Under the Acacia Canopy',  category: 'Hawassa' },
     { id: 8, src: momentPhoto4,    title: 'Joy & Sacred Traditions',  category: 'Cultural Heritage' },
   ];
 
@@ -263,13 +263,16 @@ export function HomePage({ onShowToast }) {
 
           <VintageOrnateFrame>
             <p className="font-sans text-[11px] uppercase tracking-[0.34em] text-[#9E7E49]">
-              Saturday
+              {WEDDING_CONFIG.date.weekday}
             </p>
             <p className="mt-1 font-serif text-3xl sm:text-4xl font-light text-[#1F1D1B]">
-              24 April 2027
+              {WEDDING_CONFIG.date.shortDisplay}
             </p>
-            <p className="mt-2 font-serif text-sm italic text-[#72685E]">
-              at 8:00 &mdash; Ethiopian time (2:00 PM)
+            <p className="mt-1 font-serif text-base font-medium text-[#6E7B68]">
+              {WEDDING_CONFIG.date.ethiopianDisplay}
+            </p>
+            <p className="mt-1.5 font-serif text-sm italic text-[#72685E]">
+              {WEDDING_CONFIG.date.ethiopianTime}
             </p>
           </VintageOrnateFrame>
         </div>
@@ -434,9 +437,13 @@ export function HomePage({ onShowToast }) {
                   </span>
                   <div>
                     <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8E744A]">When</p>
-                    <h3 className="mt-1 font-serif text-2xl text-[#1F1D1B]">Saturday, 24 April 2027</h3>
-                    <p className="mt-1 font-serif text-base text-[#6E7B68] font-medium">ሚያዝያ 16 ቀን 2019 ዓ.ም</p>
-                    <p className="mt-1 font-sans text-xs text-[#6B6259]">8:00 (Ethiopian time) &bull; 2:00 PM EAT</p>
+                    <h3 className="mt-1 font-serif text-2xl text-[#1F1D1B]">
+                      {WEDDING_CONFIG.date.weekday}, {WEDDING_CONFIG.date.shortDisplay}
+                    </h3>
+                    <p className="mt-1 font-serif text-base text-[#6E7B68] font-medium">
+                      {WEDDING_CONFIG.date.ethiopianDisplay}
+                    </p>
+                    <p className="mt-1 font-sans text-xs text-[#6B6259]">8:00 (Ethiopian time) &bull; {WEDDING_CONFIG.date.time}</p>
                   </div>
                 </div>
               </div>
@@ -449,7 +456,7 @@ export function HomePage({ onShowToast }) {
                   </span>
                   <div>
                     <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8E744A]">Where</p>
-                    <h3 className="mt-1 font-serif text-2xl text-[#1F1D1B]">Kuriftu Lakefront</h3>
+                    <h3 className="mt-1 font-serif text-2xl text-[#1F1D1B]">{WEDDING_CONFIG.venue.name}</h3>
                     <p className="mt-1 font-sans text-xs text-[#6B6259]">
                       {WEDDING_CONFIG.venue.city}, {WEDDING_CONFIG.venue.region} &bull; {WEDDING_CONFIG.venue.country}
                     </p>
