@@ -52,9 +52,9 @@ export const STYLE_GUIDELINES = [
     copy: 'Classic dark, espresso, or warm sand suits, timeless black-tie tuxedos, or refined traditional tunics with woven trim.'
   },
   {
-    tag: 'Sunday Melse',
+    tag: 'Monday Melse',
     title: 'Cultural Heritage',
-    copy: 'Traditional Ethiopian attire is joyfully encouraged for Sunday’s Melse celebration—colorful woven patterns are warmly welcomed.'
+    copy: 'Traditional Ethiopian attire is joyfully encouraged for Monday’s Melse celebration—colorful woven patterns are warmly welcomed.'
   }
 ];
 
@@ -65,7 +65,7 @@ export const VENUE_PINS = {
     tag: 'Ceremony & Reception',
     x: 52,
     y: 44,
-    note: 'Main wedding arch overlooking Lake Kuriftu. Follow the lantern-lined stone walkway from the main lobby.'
+    note: 'Main wedding arch overlooking Lake Hawassa. Follow the lantern-lined stone walkway from the main lobby.'
   },
   gate: {
     id: 'gate',
@@ -86,7 +86,7 @@ export const VENUE_PINS = {
   shuttle: {
     id: 'shuttle',
     label: 'Shuttle Drop-Off',
-    tag: 'Addis & Adama Coaches',
+    tag: 'Hawassa Coaches',
     x: 74,
     y: 68,
     note: 'Dedicated coach drop-off & late-evening departure lounge (10:30 PM & 12:00 AM return buses).'

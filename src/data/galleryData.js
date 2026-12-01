@@ -1,17 +1,17 @@
 /**
  * Gallery & Gifts Registry Data
  */
-export const GALLERY_CATEGORIES = ['All', 'Engagement', 'Addis Ababa', 'Travels', 'Bishoftu'];
+export const GALLERY_CATEGORIES = ['All', 'Engagement', 'Addis Ababa', 'Travels', 'Hawassa'];
 
 export const GALLERY_ITEMS = [
   {
     id: 1,
-    title: 'Golden Sunset at Lake Kuriftu',
-    category: 'Bishoftu',
-    location: 'Bishoftu, Ethiopia',
+    title: 'Golden Sunset at Lake Hawassa',
+    category: 'Hawassa',
+    location: 'Hawassa, Ethiopia',
     aspect: 'aspect-[3/4]',
     tag: 'Engagement',
-    caption: 'Quiet reflections over the volcanic caldera waters where forever was promised.',
+    caption: 'Quiet reflections over the shimmering waters of Lake Hawassa where forever was promised.',
     gradient: 'from-[#EFE4D2] via-[#E2D1B8] to-[#D0BA9B]',
     motif: 'sunset'
   },
@@ -51,8 +51,8 @@ export const GALLERY_ITEMS = [
   {
     id: 5,
     title: 'Breeze Along the Promenade',
-    category: 'Bishoftu',
-    location: 'Kuriftu Lakefront',
+    category: 'Hawassa',
+    location: 'Hawassa Lakefront',
     aspect: 'aspect-[3/4]',
     tag: 'Moments',
     caption: 'Walking hand in hand through the manicured acacia gardens.',
@@ -86,7 +86,7 @@ export const REGISTRY_FUNDS = [
     suggestedAmounts: ['$75', '$150', '$300']
   },
   {
-    title: 'Lake Kuriftu Sunset Escapade',
+    title: 'Lake Hawassa Sunset Escapade',
     description: 'A romantic lakeside candlelit dinner and private wooden boat cruise during our celebratory weekend.',
     icon: 'heart',
     suggestedAmounts: ['$50', '$100', '$200']

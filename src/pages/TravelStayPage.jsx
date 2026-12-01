@@ -54,7 +54,7 @@ export function TravelStayPage({ onNavigate, onOpenRsvp }) {
           </h1>
 
           <p className="mx-auto mt-4 max-w-xl font-sans text-sm leading-relaxed text-[#5C554E] sm:text-base">
-            Everything you need for a comfortable journey to Bishoftu and Addis Ababa—curated luxury
+            Everything you need for a comfortable journey to Hawassa and Addis Ababa—curated luxury
             accommodations, airport transfers, and local Ethiopian recommendations.
           </p>
 
@@ -93,8 +93,8 @@ export function TravelStayPage({ onNavigate, onOpenRsvp }) {
               Curated Accommodations
             </h2>
             <p className="mx-auto mt-3 max-w-xl font-sans text-sm text-[#615951]">
-              We have reserved room blocks and preferred courtesy rates at Kuriftu Resort and partner
-              hotels in Bishoftu and Addis Ababa.
+              We have reserved room blocks and preferred courtesy rates at Haile Resort Hawassa and
+              partner hotels in Hawassa and Addis Ababa.
             </p>
           </div>
 

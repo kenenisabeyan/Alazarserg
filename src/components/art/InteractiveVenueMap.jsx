@@ -18,7 +18,7 @@ export function InteractiveVenueMap({ onCopyAddress }) {
         <svg viewBox="0 0 400 280" className="h-full w-full" preserveAspectRatio="xMidYMid slice">
           <rect width="400" height="280" fill="#F6F1E7" />
 
-          {/* Lake Kuriftu Basin */}
+          {/* Lake Hawassa Basin */}
           <path
             d="M170 -10 C150 45, 195 108, 265 112 C330 116, 390 85, 415 55 L415 -10 Z"
             fill="#DCE7E4"
@@ -34,7 +34,7 @@ export function InteractiveVenueMap({ onCopyAddress }) {
             letterSpacing="3"
             fontFamily="Plus Jakarta Sans, sans-serif"
           >
-            LAKE KURIFTU
+            LAKE HAWASSA
           </text>
 
           {/* Gardens */}
