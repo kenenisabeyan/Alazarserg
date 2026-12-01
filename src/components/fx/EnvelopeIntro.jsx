@@ -194,7 +194,7 @@ export function EnvelopeIntro({ onComplete }) {
           }}
         >
           <div className="flex h-16 w-16 items-center justify-center rounded-full border border-[#FAF0D4]/70">
-            <span className="font-serif text-lg font-bold tracking-wider text-[#543F1E] drop-shadow-xs">
+            <span className="font-serif text-lg font-bold tracking-wider text-[#543F1E] drop-shadow-sm">
               {WEDDING_CONFIG.couple.monogram}
             </span>
           </div>

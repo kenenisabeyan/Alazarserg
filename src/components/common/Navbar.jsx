@@ -55,7 +55,7 @@ export function Navbar({ onOpenRsvp }) {
     <header
       className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ${
         scrolled
-          ? 'border-b border-[#1F1D1B]/10 bg-[#FAF8F5]/92 py-3.5 shadow-[0_6px_30px_rgba(31,29,27,0.06)] backdrop-blur-md'
+          ? 'border-b border-[#1F1D1B]/10 bg-[#FAF8F5]/[0.92] py-3.5 shadow-[0_6px_30px_rgba(31,29,27,0.06)] backdrop-blur-md'
           : 'bg-gradient-to-b from-[#1F1D1B]/40 via-[#1F1D1B]/10 to-transparent py-5 text-white'
       }`}
     >
@@ -76,7 +76,7 @@ export function Navbar({ onOpenRsvp }) {
             className={`flex h-9 w-9 items-center justify-center rounded-full border font-script text-lg transition-colors ${
               scrolled
                 ? 'border-[#B89B72]/50 bg-[#FAF8F5] text-[#9E7E49]'
-                : 'border-white/60 bg-black/20 text-[#F5E6CC] backdrop-blur-xs'
+                : 'border-white/60 bg-black/20 text-[#F5E6CC] backdrop-blur-sm'
             }`}
           >
             {WEDDING_CONFIG.couple.monogram}

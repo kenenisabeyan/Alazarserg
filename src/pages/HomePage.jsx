@@ -67,9 +67,57 @@ function VintageOrnateFrame({ children }) {
 }
 
 /**
+ * Reusable photo card for dual-direction horizontal marquee strip
+ */
+function MarqueePhotoCard({ photo }) {
+  return (
+    <div className="group relative h-36 w-28 sm:h-48 sm:w-36 flex-shrink-0 overflow-hidden rounded-2xl border-y border-[#B89B72]/30 border-l-[3px] border-r-[3px] border-l-[#B89B72] border-r-[#B89B72] bg-[#FAF8F5] shadow-sm transition duration-300 hover:scale-105 hover:border-l-[#D4B47C] hover:border-r-[#D4B47C] hover:shadow-lg">
+      {/* Left & Right Gold Bevel Inlay Accents */}
+      <div className="pointer-events-none absolute inset-y-1 left-1 w-[1.5px] bg-gradient-to-b from-transparent via-[#F8D994] to-transparent opacity-85 z-10" />
+      <div className="pointer-events-none absolute inset-y-1 right-1 w-[1.5px] bg-gradient-to-b from-transparent via-[#F8D994] to-transparent opacity-85 z-10" />
+
+      <img
+        src={photo.src}
+        alt={photo.title}
+        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100 flex items-end p-2.5">
+        <span className="font-serif text-[10px] text-white/95 leading-tight">{photo.title}</span>
+      </div>
+    </div>
+  );
+}
+
+/**
+ * Reusable portrait card for the inline gallery grid
+ */
+function GalleryPhotoCard({ photo, revealClass = '' }) {
+  return (
+    <div
+      className={`photo-vignette ${revealClass} group relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-[#B89B72]/30 bg-[#F0ECE4] shadow-sm transition duration-300 hover:-translate-y-2 hover:border-[#B89B72] hover:shadow-xl`}
+    >
+      <img
+        src={photo.src}
+        alt={photo.title}
+        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.08]"
+      />
+      <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex flex-col justify-end p-4 text-left">
+        <span className="font-sans text-[9px] uppercase tracking-wider text-[#E8D4AE]">
+          {photo.category}
+        </span>
+        <p className="font-serif text-sm text-white drop-shadow-sm">{photo.title}</p>
+      </div>
+      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/40 to-transparent p-3 opacity-70">
+        <p className="font-script text-sm text-[#F5E6CC] leading-tight">{photo.title}</p>
+      </div>
+    </div>
+  );
+}
+
+/**
  * Master Home Page
  */
-export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
+export function HomePage({ onOpenRsvp, onShowToast }) {
   const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
   const [revealedCount, setRevealedCount] = useState(0);
   const [forceRevealAll, setForceRevealAll] = useState(false);
@@ -98,9 +146,8 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
     { id: 8, src: momentPhoto4,    title: 'Joy & Sacred Traditions',  category: 'Cultural Heritage' },
   ];
 
-  // Show 4 initially; reveal remaining 4 inline when toggled
-  const displayedPhotos = showAllPhotos ? allGalleryPhotos : allGalleryPhotos.slice(0, 4);
-  const hiddenPhotos    = allGalleryPhotos.slice(4);
+  const initialPhotos = allGalleryPhotos.slice(0, 4);
+  const hiddenPhotos  = allGalleryPhotos.slice(4);
 
   const handleHeroMouseMove = (e) => {
     const x = (e.clientX / window.innerWidth - 0.5) * 2;
@@ -444,7 +491,7 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
                       onShowToast?.(`${WEDDING_CONFIG.couple.names} wedding added to calendar!`);
                     }
                   }}
-                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#B89B72]/60 bg-[#FAF8F5] px-7 py-3.5 font-sans text-xs font-semibold uppercase tracking-[0.24em] text-[#1F1D1B] shadow-xs transition hover:bg-[#F0ECE4] hover:border-[#1F1D1B]"
+                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#B89B72]/60 bg-[#FAF8F5] px-7 py-3.5 font-sans text-xs font-semibold uppercase tracking-[0.24em] text-[#1F1D1B] shadow-sm transition hover:bg-[#F0ECE4] hover:border-[#1F1D1B]"
                 >
                   <Calendar className="h-3.5 w-3.5 text-[#B89B72]" />
                   Add to Calendar
@@ -519,46 +566,14 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
         {/* LINE 1 — Leftward Continuous Movement */}
         <div className="marquee-track-left items-center gap-3 sm:gap-4">
           {[...allGalleryPhotos, ...allGalleryPhotos, ...allGalleryPhotos, ...allGalleryPhotos].map((photo, idx) => (
-            <div
-              key={`line1-${photo.id}-${idx}`}
-              className="group relative h-36 w-28 sm:h-48 sm:w-36 flex-shrink-0 overflow-hidden rounded-2xl border-y border-[#B89B72]/30 border-l-[3px] border-r-[3px] border-l-[#B89B72] border-r-[#B89B72] bg-[#FAF8F5] shadow-sm transition duration-300 hover:scale-105 hover:border-l-[#D4B47C] hover:border-r-[#D4B47C] hover:shadow-lg"
-            >
-              {/* Left & Right Advanced Gold Bevel Inlay Accents */}
-              <div className="pointer-events-none absolute inset-y-1 left-1 w-[1.5px] bg-gradient-to-b from-transparent via-[#F8D994] to-transparent opacity-85 z-10" />
-              <div className="pointer-events-none absolute inset-y-1 right-1 w-[1.5px] bg-gradient-to-b from-transparent via-[#F8D994] to-transparent opacity-85 z-10" />
-
-              <img
-                src={photo.src}
-                alt={photo.title}
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100 flex items-end p-2.5">
-                <span className="font-serif text-[10px] text-white/95 leading-tight">{photo.title}</span>
-              </div>
-            </div>
+            <MarqueePhotoCard key={`line1-${photo.id}-${idx}`} photo={photo} />
           ))}
         </div>
 
         {/* LINE 2 — Rightward Continuous Movement */}
         <div className="marquee-track-right items-center gap-3 sm:gap-4">
           {[...allGalleryPhotos.slice().reverse(), ...allGalleryPhotos.slice().reverse(), ...allGalleryPhotos.slice().reverse(), ...allGalleryPhotos.slice().reverse()].map((photo, idx) => (
-            <div
-              key={`line2-${photo.id}-${idx}`}
-              className="group relative h-36 w-28 sm:h-48 sm:w-36 flex-shrink-0 overflow-hidden rounded-2xl border-y border-[#B89B72]/30 border-l-[3px] border-r-[3px] border-l-[#B89B72] border-r-[#B89B72] bg-[#FAF8F5] shadow-sm transition duration-300 hover:scale-105 hover:border-l-[#D4B47C] hover:border-r-[#D4B47C] hover:shadow-lg"
-            >
-              {/* Left & Right Advanced Gold Bevel Inlay Accents */}
-              <div className="pointer-events-none absolute inset-y-1 left-1 w-[1.5px] bg-gradient-to-b from-transparent via-[#F8D994] to-transparent opacity-85 z-10" />
-              <div className="pointer-events-none absolute inset-y-1 right-1 w-[1.5px] bg-gradient-to-b from-transparent via-[#F8D994] to-transparent opacity-85 z-10" />
-
-              <img
-                src={photo.src}
-                alt={photo.title}
-                className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
-              />
-              <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100 flex items-end p-2.5">
-                <span className="font-serif text-[10px] text-white/95 leading-tight">{photo.title}</span>
-              </div>
-            </div>
+            <MarqueePhotoCard key={`line2-${photo.id}-${idx}`} photo={photo} />
           ))}
         </div>
       </div>
@@ -584,28 +599,12 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
 
           {/* First 4 photos — always visible, staggered reveal */}
           <div className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-4 lg:gap-6">
-            {allGalleryPhotos.slice(0, 4).map((photo, idx) => (
-              <div
+            {initialPhotos.map((photo, idx) => (
+              <GalleryPhotoCard
                 key={photo.id}
-                className={`photo-vignette card-reveal card-reveal-${idx + 1} group relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-[#B89B72]/30 bg-[#F0ECE4] shadow-sm transition duration-300 hover:-translate-y-2 hover:border-[#B89B72] hover:shadow-xl`}
-              >
-                <img
-                  src={photo.src}
-                  alt={photo.title}
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-108"
-                />
-                {/* Gradient overlay */}
-                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex flex-col justify-end p-4 text-left">
-                  <span className="font-sans text-[9px] uppercase tracking-wider text-[#E8D4AE]">
-                    {photo.category}
-                  </span>
-                  <p className="font-serif text-sm text-white drop-shadow-sm">{photo.title}</p>
-                </div>
-                {/* Subtle always-on bottom caption */}
-                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/40 to-transparent p-3 opacity-70">
-                  <p className="font-script text-sm text-[#F5E6CC] leading-tight">{photo.title}</p>
-                </div>
-              </div>
+                photo={photo}
+                revealClass={`card-reveal card-reveal-${idx + 1}`}
+              />
             ))}
           </div>
 
@@ -620,25 +619,11 @@ export function HomePage({ onNavigate, onOpenRsvp, onShowToast }) {
             }}
           >
             {hiddenPhotos.map((photo, idx) => (
-              <div
+              <GalleryPhotoCard
                 key={photo.id}
-                className={`photo-vignette ${showAllPhotos ? `card-reveal card-reveal-${idx + 5}` : ''} group relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-[#B89B72]/30 bg-[#F0ECE4] shadow-sm transition duration-300 hover:-translate-y-2 hover:border-[#B89B72] hover:shadow-xl`}
-              >
-                <img
-                  src={photo.src}
-                  alt={photo.title}
-                  className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-108"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex flex-col justify-end p-4 text-left">
-                  <span className="font-sans text-[9px] uppercase tracking-wider text-[#E8D4AE]">
-                    {photo.category}
-                  </span>
-                  <p className="font-serif text-sm text-white drop-shadow-sm">{photo.title}</p>
-                </div>
-                <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/40 to-transparent p-3 opacity-70">
-                  <p className="font-script text-sm text-[#F5E6CC] leading-tight">{photo.title}</p>
-                </div>
-              </div>
+                photo={photo}
+                revealClass={showAllPhotos ? `card-reveal card-reveal-${idx + 5}` : ''}
+              />
             ))}
           </div>
 
