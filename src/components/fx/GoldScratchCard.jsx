@@ -2,20 +2,31 @@ import React, { useRef, useState, useEffect, useCallback } from 'react';
 
 /**
  * Interactive Gold-Foil Scratch Card Component
- * Uses HTML5 Canvas destination-out compositing for realistic mobile/touch gold scratching.
+ * Uses HTML5 Canvas destination-out compositing with throttled live reveal detection.
  */
 export function GoldScratchCard({ value, label, forceRevealed, onReveal }) {
   const canvasRef = useRef(null);
   const isDrawingRef = useRef(false);
+  const strokeCountRef = useRef(0);
+  const hasNotifiedRef = useRef(false);
   const [scratched, setScratched] = useState(false);
+
+  const notifyRevealedOnce = useCallback(() => {
+    if (hasNotifiedRef.current) return;
+    hasNotifiedRef.current = true;
+    setScratched(true);
+    if (onReveal) onReveal();
+  }, [onReveal]);
 
   const paintFoil = useCallback(() => {
     const canvas = canvasRef.current;
     if (!canvas) return;
-    const ctx = canvas.getContext('2d');
-    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     const w = canvas.offsetWidth;
     const h = canvas.offsetHeight;
+    if (!w || !h) return;
+
+    const ctx = canvas.getContext('2d');
+    const dpr = Math.min(window.devicePixelRatio || 1, 2);
     canvas.width = w * dpr;
     canvas.height = h * dpr;
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -47,27 +58,34 @@ export function GoldScratchCard({ value, label, forceRevealed, onReveal }) {
     ctx.lineWidth = 1;
     ctx.strokeRect(7, 7, w - 14, h - 14);
 
-    ctx.fillStyle = 'rgba(122, 92, 46, 0.55)';
+    ctx.fillStyle = 'rgba(122, 92, 46, 0.58)';
     ctx.font = '500 10px "Plus Jakarta Sans", sans-serif';
     ctx.textAlign = 'center';
     ctx.fillText('SCRATCH', w / 2, h / 2 + 4);
   }, []);
 
   useEffect(() => {
-    if (!scratched && !forceRevealed) {
-      paintFoil();
-    }
+    const canvas = canvasRef.current;
+    if (scratched || forceRevealed || !canvas) return;
+    paintFoil();
+
+    const observer = new ResizeObserver(() => {
+      if (!hasNotifiedRef.current) paintFoil();
+    });
+    observer.observe(canvas);
+    return () => observer.disconnect();
   }, [paintFoil, scratched, forceRevealed]);
 
   useEffect(() => {
     if (forceRevealed && !scratched) {
+      hasNotifiedRef.current = true;
       setScratched(true);
     }
   }, [forceRevealed, scratched]);
 
-  const checkProgress = () => {
+  const checkProgress = useCallback(() => {
     const canvas = canvasRef.current;
-    if (!canvas || scratched) return;
+    if (!canvas || hasNotifiedRef.current) return;
     try {
       const ctx = canvas.getContext('2d');
       const imgData = ctx.getImageData(0, 0, canvas.width, canvas.height).data;
@@ -78,13 +96,12 @@ export function GoldScratchCard({ value, label, forceRevealed, onReveal }) {
       }
       const ratio = cleared / (imgData.length / step);
       if (ratio > 0.36) {
-        setScratched(true);
-        if (onReveal) onReveal();
+        notifyRevealedOnce();
       }
     } catch {
       // Graceful fallback
     }
-  };
+  }, [notifyRevealedOnce]);
 
   const scratchAt = (clientX, clientY) => {
     const canvas = canvasRef.current;
@@ -103,6 +120,12 @@ export function GoldScratchCard({ value, label, forceRevealed, onReveal }) {
     ctx.beginPath();
     ctx.arc(x, y, 24, 0, Math.PI * 2);
     ctx.fill();
+
+    // Live auto-reveal check during sustained dragging
+    strokeCountRef.current += 1;
+    if (strokeCountRef.current % 8 === 0) {
+      checkProgress();
+    }
   };
 
   const handlePointerDown = (e) => {
@@ -140,7 +163,13 @@ export function GoldScratchCard({ value, label, forceRevealed, onReveal }) {
 
   return (
     <div className="flex flex-col items-center">
-      <div className="relative h-32 w-28 overflow-hidden rounded-2xl border border-[#B89B72]/45 bg-[#FAF8F5] shadow-[0_12px_32px_rgba(146,120,82,0.12)] transition-transform duration-300 hover:-translate-y-0.5 sm:h-40 sm:w-36">
+      <div
+        className={`relative h-32 w-28 overflow-hidden rounded-2xl border bg-[#FAF8F5] shadow-[0_12px_32px_rgba(146,120,82,0.12)] transition-all duration-500 hover:-translate-y-0.5 sm:h-40 sm:w-36 ${
+          scratched
+            ? 'border-[#B89B72] ring-2 ring-[#D4B47C]/35 shadow-[0_14px_36px_rgba(184,155,114,0.22)]'
+            : 'border-[#B89B72]/45'
+        }`}
+      >
         {/* Underlying Revealed Card */}
         <div className="flex h-full w-full flex-col items-center justify-center p-3 text-center">
           <div className="pointer-events-none absolute inset-2 rounded-xl border border-[#B89B72]/25" />
