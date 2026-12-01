@@ -283,7 +283,7 @@ export function HeroOrbitalShowcase({ mouseOffset = { x: 0, y: 0 } }) {
                 </div>
 
                 {/* Micro Badge Icon */}
-                <span className="absolute -right-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full border border-white bg-[#FAF8F5] text-[#B89B72] shadow-xs">
+                <span className="absolute -right-0.5 -top-0.5 flex h-5 w-5 items-center justify-center rounded-full border border-white bg-[#FAF8F5] text-[#B89B72] shadow-sm">
                   {pod.id === 'bride' ? (
                     <Heart className="h-2.5 w-2.5 fill-[#B89B72]" />
                   ) : (
@@ -293,7 +293,7 @@ export function HeroOrbitalShowcase({ mouseOffset = { x: 0, y: 0 } }) {
               </div>
 
               {/* Pod Micro Label */}
-              <span className="mt-1.5 rounded-full border border-[#B89B72]/35 bg-[#FAF8F5]/92 px-2.5 py-0.5 font-sans text-[9px] font-medium uppercase tracking-[0.18em] text-[#5C554E] shadow-sm transition group-hover:border-[#B89B72] group-hover:text-[#1F1D1B]">
+              <span className="mt-1.5 rounded-full border border-[#B89B72]/35 bg-[#FAF8F5]/[0.92] px-2.5 py-0.5 font-sans text-[9px] font-medium uppercase tracking-[0.18em] text-[#5C554E] shadow-sm transition group-hover:border-[#B89B72] group-hover:text-[#1F1D1B]">
                 {pod.title}
               </span>
             </button>
