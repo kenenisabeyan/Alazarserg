@@ -29,7 +29,7 @@ export function VenueArchitecturalArt() {
         <rect width="640" height="400" fill="#F8EFE0" />
         <circle cx="320" cy="135" r="220" fill="url(#venueSun)" />
 
-        {/* Distant Hills of Bishoftu */}
+        {/* Distant Hills of Hawassa */}
         <path d="M0 245 Q140 190 310 232 T640 220 V290 H0 Z" fill="#E3D2B6" opacity="0.6" />
 
         {/* Pavilion Architecture */}
@@ -63,7 +63,7 @@ export function VenueArchitecturalArt() {
           <path d="M576 148 Q605 138 622 158 M576 148 Q545 134 526 156 M576 148 Q595 124 616 128 M576 148 Q556 122 536 128" />
         </g>
 
-        {/* Lake Kuriftu Reflection */}
+        {/* Lake Hawassa Reflection */}
         <rect x="0" y="272" width="640" height="128" fill="url(#lakeWater)" />
         <g stroke="#FFFDF6" strokeOpacity="0.65" strokeWidth="1.2">
           <line x1="220" y1="296" x2="420" y2="296" />
@@ -75,7 +75,7 @@ export function VenueArchitecturalArt() {
 
       <div className="absolute bottom-4 left-4 rounded-full border border-white/60 bg-[#FAF8F5]/85 px-4 py-1.5 backdrop-blur-md">
         <span className="font-sans text-[10px] font-medium uppercase tracking-[0.24em] text-[#7D633B]">
-          Lakefront Pavilion &bull; Bishoftu
+          Lakefront Pavilion &bull; Hawassa
         </span>
       </div>
     </div>

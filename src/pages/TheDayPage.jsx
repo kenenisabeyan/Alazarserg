@@ -28,14 +28,14 @@ import { WEDDING_CONFIG } from '../config/weddingConfig';
  * Page 2: The Day (Visual Multi-Day Timeline, Venue & Map, Dress Code)
  */
 export function TheDayPage({ onNavigate, onOpenRsvp, onShowToast }) {
-  const [activeDay, setActiveDay] = useState('saturday');
+  const [activeDay, setActiveDay] = useState('sunday');
   const [selectedSwatchIndex, setSelectedSwatchIndex] = useState(0);
 
   const [timelineRef, timelineVisible] = useInView({ threshold: 0.08 });
   const [venueRef, venueVisible] = useInView({ threshold: 0.08 });
   const [dressRef, dressVisible] = useInView({ threshold: 0.08 });
 
-  const activeSchedule = SCHEDULES[activeDay] || SCHEDULES.saturday;
+  const activeSchedule = SCHEDULES[activeDay] || SCHEDULES.sunday;
   const activeSwatch = PALETTE_SWATCHES[selectedSwatchIndex] || PALETTE_SWATCHES[0];
 
   const handleCopyVenueAddress = async () => {
@@ -246,9 +246,9 @@ export function TheDayPage({ onNavigate, onOpenRsvp, onShowToast }) {
                   About The Setting
                 </p>
                 <p className="mt-2 font-sans text-sm leading-relaxed text-[#5C554E]">
-                  Set along the serene volcanic waters of Lake Kuriftu—just 45 minutes southeast of
-                  Addis Ababa and 35 minutes from Adama—our lakefront pavilion blends warm Ethiopian
-                  craftsmanship with breezy golden-hour gardens.
+                  Set along the serene shores of Lake Hawassa in the heart of Sidama—our lakefront
+                  pavilion blends warm Ethiopian craftsmanship with breezy golden-hour gardens and
+                  panoramic rift valley vistas.
                 </p>
               </div>
             </TiltCard>

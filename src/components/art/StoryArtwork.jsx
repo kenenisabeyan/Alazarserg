@@ -19,7 +19,7 @@ export function StoryArtwork({ variant }) {
     proposal: {
       bg: 'from-[#F7E8DE] via-[#ECD2C1] to-[#DCB69F]',
       accent: '#A8644D',
-      label: 'Bishoftu Sunset • 2026'
+      label: 'Hawassa Sunset • 2026'
     }
   };
   const theme = palettes[variant] || palettes.met;
