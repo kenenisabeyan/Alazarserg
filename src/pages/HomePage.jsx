@@ -366,9 +366,9 @@ export function HomePage({ onOpenRsvp, onShowToast }) {
             ].map((unit, idx) => (
               <div
                 key={unit.label}
-                className="relative flex flex-col items-center rounded-2xl border border-white/20 bg-black/35 py-5 px-2 backdrop-blur-md sm:py-7"
+                className="relative flex flex-col items-center rounded-2xl border border-[#D4B47C]/25 bg-black/35 py-5 px-2 backdrop-blur-md transition-colors hover:border-[#D4B47C]/55 sm:py-7"
               >
-                <span className="font-serif text-3xl sm:text-5xl font-light tracking-wider text-[#F2DFC0]">
+                <span className="font-serif text-3xl sm:text-5xl font-light tracking-wider text-[#F2DFC0] tabular-nums">
                   {unit.val}
                 </span>
                 <span className="mt-2 font-sans text-[10px] uppercase tracking-[0.26em] text-[#C8BEB2]">

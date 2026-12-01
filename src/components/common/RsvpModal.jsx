@@ -1,41 +1,99 @@
-import React, { useState } from 'react';
-import { X, Check, Calendar, Music, Send } from 'lucide-react';
+import React, { useState, useEffect } from 'react';
+import { X, Check, Calendar, Music, Send, Edit3 } from 'lucide-react';
 import { downloadCalendarInvite } from '../../utils/calendar';
 import { WEDDING_CONFIG } from '../../config/weddingConfig';
 
+const RSVP_STORAGE_KEY = 'alazar_serg_rsvp_v1';
+
+const DEFAULT_FORM = {
+  fullName: '',
+  guests: '2',
+  attending: 'yes',
+  events: { ceremony: true, reception: true, melse: true },
+  meal: 'Traditional & Continental Mix',
+  song: '',
+  note: ''
+};
+
+const WEEKEND_EVENTS = [
+  { key: 'ceremony', label: 'Ceremony' },
+  { key: 'reception', label: 'Reception' },
+  { key: 'melse', label: 'Melse Brunch' }
+];
+
 /**
- * Complete Functional RSVP Modal
+ * Complete Functional RSVP Modal with Local Persistence & Keyboard Support
  */
 export function RsvpModal({ isOpen, onClose, onSuccess }) {
-  const [form, setForm] = useState({
-    fullName: '',
-    guests: '2',
-    attending: 'yes',
-    events: { ceremony: true, reception: true, melse: true },
-    meal: 'Traditional & Continental Mix',
-    song: '',
-    note: ''
-  });
+  const [form, setForm] = useState(DEFAULT_FORM);
   const [submitted, setSubmitted] = useState(false);
+
+  // Hydrate saved RSVP on mount
+  useEffect(() => {
+    try {
+      const saved = localStorage.getItem(RSVP_STORAGE_KEY);
+      if (saved) {
+        const parsed = JSON.parse(saved);
+        if (parsed?.form) {
+          setForm({ ...DEFAULT_FORM, ...parsed.form });
+          setSubmitted(Boolean(parsed.submitted));
+        }
+      }
+    } catch {
+      // Ignore storage errors
+    }
+  }, []);
+
+  // Close on Escape key
+  useEffect(() => {
+    if (!isOpen) return;
+    const handleKeyDown = (e) => {
+      if (e.key === 'Escape') onClose();
+    };
+    window.addEventListener('keydown', handleKeyDown);
+    return () => window.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
 
   if (!isOpen) return null;
 
-  const handleSubmit = (e) => {
-    e.preventDefault();
-    if (!form.fullName.trim()) return;
-    setSubmitted(true);
-    if (onSuccess) onSuccess(form.fullName);
+  const toggleEvent = (key) => {
+    setForm((prev) => ({
+      ...prev,
+      events: {
+        ...prev.events,
+        [key]: !prev.events[key]
+      }
+    }));
   };
 
-  const resetAndClose = () => {
-    setSubmitted(false);
-    onClose();
+  const handleSubmit = (e) => {
+    e.preventDefault();
+    const trimmedName = form.fullName.trim();
+    if (!trimmedName) return;
+
+    const updatedForm = { ...form, fullName: trimmedName };
+    setForm(updatedForm);
+    setSubmitted(true);
+    try {
+      localStorage.setItem(
+        RSVP_STORAGE_KEY,
+        JSON.stringify({ form: updatedForm, submitted: true, updatedAt: new Date().toISOString() })
+      );
+    } catch {
+      // Ignore storage quota errors
+    }
+    if (onSuccess) onSuccess(trimmedName);
   };
+
+  const selectedEventLabels = WEEKEND_EVENTS.filter((ev) => form.events[ev.key]).map((ev) => ev.label);
 
   return (
     <div
+      role="dialog"
+      aria-modal="true"
+      aria-label="Wedding RSVP"
       className="fixed inset-0 z-50 flex items-center justify-center bg-[#1F1D1B]/60 p-4 backdrop-blur-sm animate-fade-in"
-      onClick={resetAndClose}
+      onClick={onClose}
     >
       <div
         onClick={(e) => e.stopPropagation()}
@@ -43,7 +101,7 @@ export function RsvpModal({ isOpen, onClose, onSuccess }) {
       >
         <button
           type="button"
-          onClick={resetAndClose}
+          onClick={onClose}
           aria-label="Close RSVP modal"
           className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-[#1F1D1B]/10 text-[#1F1D1B]/70 transition hover:bg-[#F0ECE4] hover:text-[#1F1D1B]"
         >
@@ -51,7 +109,7 @@ export function RsvpModal({ isOpen, onClose, onSuccess }) {
         </button>
 
         {submitted ? (
-          <div className="py-8 text-center">
+          <div className="py-6 text-center">
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#6E7B68]/15 text-[#6E7B68]">
               <Check className="h-8 w-8" />
             </div>
@@ -66,6 +124,22 @@ export function RsvpModal({ isOpen, onClose, onSuccess }) {
                 ? `We are overjoyed that you will celebrate ${WEDDING_CONFIG.couple.names} with us. Save the date to your calendar so you never miss a moment.`
                 : 'Thank you for letting us know. You will be deeply missed and warmly held in our hearts on our special day.'}
             </p>
+
+            {form.attending === 'yes' && (
+              <div className="mx-auto mt-5 max-w-sm rounded-2xl border border-[#B89B72]/30 bg-white/80 px-4 py-3 text-left font-sans text-xs text-[#5C554E] space-y-1">
+                <p>
+                  <span className="font-semibold text-[#1F1D1B]">Party:</span> {form.guests}{' '}
+                  {Number(form.guests) === 1 ? 'Guest' : 'Guests'} &bull; {form.meal}
+                </p>
+                {selectedEventLabels.length > 0 && (
+                  <p>
+                    <span className="font-semibold text-[#1F1D1B]">Events:</span>{' '}
+                    {selectedEventLabels.join(', ')}
+                  </p>
+                )}
+              </div>
+            )}
+
             <div className="mt-7 flex flex-col justify-center gap-3 sm:flex-row">
               {form.attending === 'yes' && (
                 <button
@@ -79,12 +153,21 @@ export function RsvpModal({ isOpen, onClose, onSuccess }) {
               )}
               <button
                 type="button"
-                onClick={resetAndClose}
+                onClick={onClose}
                 className="rounded-full bg-[#6E7B68] px-6 py-2.5 font-sans text-xs font-medium uppercase tracking-[0.2em] text-white transition hover:bg-[#5B6856]"
               >
                 Return to Invitation
               </button>
             </div>
+
+            <button
+              type="button"
+              onClick={() => setSubmitted(false)}
+              className="mt-5 inline-flex items-center gap-1.5 font-sans text-[11px] uppercase tracking-[0.2em] text-[#8A7A68] transition hover:text-[#1F1D1B]"
+            >
+              <Edit3 className="h-3 w-3" />
+              Update RSVP Details
+            </button>
           </div>
         ) : (
           <div>
@@ -140,6 +223,31 @@ export function RsvpModal({ isOpen, onClose, onSuccess }) {
 
               {form.attending === 'yes' && (
                 <>
+                  <div>
+                    <label className="block font-sans text-xs uppercase tracking-[0.18em] text-[#5C554E]">
+                      Weekend Celebrations Attending
+                    </label>
+                    <div className="mt-1.5 grid grid-cols-3 gap-2">
+                      {WEEKEND_EVENTS.map((ev) => {
+                        const active = Boolean(form.events[ev.key]);
+                        return (
+                          <button
+                            key={ev.key}
+                            type="button"
+                            onClick={() => toggleEvent(ev.key)}
+                            className={`rounded-xl border px-2.5 py-2 font-sans text-[11px] font-medium transition ${
+                              active
+                                ? 'border-[#B89B72] bg-[#F5EDE0] text-[#7A5D31]'
+                                : 'border-[#1F1D1B]/12 bg-white text-[#7A6F64] hover:border-[#B89B72]/50'
+                            }`}
+                          >
+                            {ev.label}
+                          </button>
+                        );
+                      })}
+                    </div>
+                  </div>
+
                   <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div>
                       <label className="block font-sans text-xs uppercase tracking-[0.18em] text-[#5C554E]">
