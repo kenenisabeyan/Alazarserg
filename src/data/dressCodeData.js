@@ -61,34 +61,34 @@ export const STYLE_GUIDELINES = [
 export const VENUE_PINS = {
   pavilion: {
     id: 'pavilion',
-    label: 'Grand Lakefront Pavilion',
-    tag: 'Ceremony & Reception',
+    label: 'Villa Alpha Ceremony Hall',
+    tag: 'Covenant & Cake • 9:00–11:30',
     x: 52,
     y: 44,
-    note: 'Main wedding arch overlooking Lake Hawassa. Follow the lantern-lined stone walkway from the main lobby.'
+    note: 'Villa Alpha International Hotel, Haik Dar Subcity — hosting the vows, covenant ceremony, and cake & worship celebration.'
   },
   gate: {
     id: 'gate',
-    label: 'South Arch Gate',
+    label: 'Villa Alpha Main Gate',
     tag: 'Guest Check-In',
     x: 24,
     y: 74,
-    note: 'Mention "Alazar & Hirut Wedding" to the hospitality attendants for express welcome entry.'
+    note: 'Mention "Alazar Asdesach & Hirut Betiso Wedding" at the Villa Alpha International Hotel entrance for express welcome.'
   },
   valet: {
     id: 'valet',
-    label: 'Complimentary Valet',
-    tag: '80m to Pavilion',
+    label: 'Guest Parking',
+    tag: 'Villa Alpha Grounds',
     x: 38,
     y: 66,
-    note: 'Complimentary valet parking available for all guests, plus golf-cart transfers for elders.'
+    note: 'On-site guest parking available at Villa Alpha International Hotel with easy access for family and elders.'
   },
   shuttle: {
     id: 'shuttle',
-    label: 'Shuttle Drop-Off',
-    tag: 'Hawassa Coaches',
+    label: 'Haik Dar • Lake Hawassa',
+    tag: 'Near Lake Hawassa',
     x: 74,
     y: 68,
-    note: 'Dedicated coach drop-off & late-evening departure lounge (10:30 PM & 12:00 AM return buses).'
+    note: 'Conveniently located in Haik Dar Subcity, Hawassa, steps from the Lake Hawassa shoreline.'
   }
 };

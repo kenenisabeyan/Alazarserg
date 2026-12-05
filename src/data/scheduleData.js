@@ -25,42 +25,70 @@ export const SCHEDULES = {
   },
   sunday: {
     label: 'Sun, Dec 20',
-    title: 'The Wedding Day',
-    subtitle: 'Haile Resort & Lakefront Pavilion • Hawassa (ታህሳስ 11 ቀን 2019 ዓ.ም)',
+    title: 'የአጃቢዎች ፕሮግራም • Wedding Day Schedule',
+    subtitle: 'Villa Alpha International Hotel • Hawassa (ታህሳስ 11 ቀን 2019 ዓ.ም)',
     events: [
       {
-        time: '2:00 PM',
-        title: 'Guest Arrival & Welcome Drinks',
-        location: 'Grand Pavilion Arch',
-        description: 'Arrive early to enjoy chilled spiced hibiscus, sparkling elderflower, and string quartet preludes.',
-        art: 'arch'
-      },
-      {
-        time: '2:30 PM',
-        title: 'The Wedding Ceremony',
-        location: 'Lake Hawassa Gardens',
-        description: 'Join us beneath sunlit floral arches overlooking Lake Hawassa as we exchange vows and receive our families’ blessings.',
-        art: 'rings'
-      },
-      {
-        time: '4:30 PM',
-        title: 'Cocktail Hour & Golden Portraits',
-        location: 'Lakeside Promenade',
-        description: 'Artisanal canapés, signature honey tej spritzers, and sunlit family photography by Lake Hawassa.',
-        art: 'glasses'
-      },
-      {
-        time: '6:00 PM',
-        title: 'Grand Dinner & Heartfelt Toasts',
-        location: 'Royal Lakefront Ballroom',
-        description: 'A curated multi-course Ethiopian & continental gala dinner paired with joyful family speeches.',
+        time: '6:30 – 8:00 (12:30 – 2:00 PM)',
+        amharicTitle: 'ምሳ በሙሽራው ቤት',
+        title: 'ምሳ በሙሽራው ቤት • Lunch at the Groom’s House',
+        location: 'በሙሽራው ቤት • Groom’s Residence, Hawassa',
+        description:
+          'Welcoming family, bridal party, and loved ones for celebratory lunch and fellowship at the groom’s home before departure.',
         art: 'feast'
       },
       {
-        time: '8:30 PM',
-        title: 'Cake Cutting & Evening Dancing',
-        location: 'Starlight Terrace & Ballroom',
-        description: 'Our first dance, live band celebration, and traditional Eskista dancing late into the night.',
+        time: '8:00 – 8:30 (2:00 – 2:30 PM)',
+        amharicTitle: 'ጉዞ ወደ ሙሽሪት ቤት',
+        title: 'ጉዞ ወደ ሙሽሪት ቤት • Procession to the Bride’s House',
+        location: 'ወደ ሙሽሪት ቤት • En Route to Bride’s Residence',
+        description:
+          'Joyful wedding motorcade departing from the groom’s home to meet the bride and her family with traditional songs and blessings.',
+        art: 'arch'
+      },
+      {
+        time: '8:30 – 9:00 (2:30 – 3:00 PM)',
+        amharicTitle: 'ጉዞ ወደ ቪላ አልፋ',
+        title: 'ጉዞ ወደ ቪላ አልፋ • Procession to Villa Alpha',
+        location: 'Hawassa Boulevard to Villa Alpha International Hotel',
+        description:
+          'The bridal procession makes its grand arrival along Lake Hawassa toward Villa Alpha International Hotel.',
+        art: 'glasses'
+      },
+      {
+        time: '9:00 – 10:00 (3:00 – 4:00 PM)',
+        amharicTitle: 'የቃል እና የቃልኪዳን ስነስርዓት በቪላ አልፋ',
+        title: 'የቃል እና የቃልኪዳን ስነስርዓት በቪላ አልፋ • Vows & Covenant Ceremony',
+        location: 'Villa Alpha International Hotel • በቪላ አልፋ',
+        description:
+          'Join us in honoring God together as Alazar Asdesach & Hirut Betiso exchange their sacred vows and covenant ceremony at Villa Alpha.',
+        art: 'rings'
+      },
+      {
+        time: '10:00 – 11:30 (4:00 – 5:30 PM)',
+        amharicTitle: 'የኬክ ቁረሳ እና የአምልኮ ፕሮግራም',
+        title: 'የኬክ ቁረሳ እና የአምልኮ ፕሮግራም • Cake Cutting & Worship Program',
+        location: 'Villa Alpha International Hotel • በቪላ አልፋ',
+        description:
+          'Celebratory cake cutting, heartfelt worship, thanksgiving prayers, and joyful photography with family and friends.',
+        art: 'coffee'
+      },
+      {
+        time: '12:00 – 12:30 (6:00 – 6:30 PM)',
+        amharicTitle: 'ጉዞ ወደ ሙሽሪት ቤት',
+        title: 'ጉዞ ወደ ሙሽሪት ቤት • Return Procession to the Bride’s House',
+        location: 'ወደ ሙሽሪት ቤት • En Route to Bride’s Residence',
+        description:
+          'Evening procession returning from Villa Alpha International Hotel to the bride’s family home for the Melse celebration.',
+        art: 'arch'
+      },
+      {
+        time: '1:00 – 2:30 (7:00 – 8:30 PM)',
+        amharicTitle: 'የመልስ ፕሮግራም በሙሽሪት ቤት',
+        title: 'የመልስ ፕሮግራም በሙሽሪት ቤት • Melse Celebration at the Bride’s House',
+        location: 'በሙሽሪት ቤት • Bride’s Residence, Hawassa',
+        description:
+          'Traditional evening Melse celebration filled with elders’ blessings, hospitality, music, and joyful family fellowship.',
         art: 'dance'
       }
     ]

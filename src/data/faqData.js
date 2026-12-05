@@ -19,8 +19,8 @@ export const FAQ_DATA = [
     a: 'Hawassa Airport (AWA) offers quick 45-minute daily domestic flights from Addis Ababa Bole International Airport (ADD). Alternatively, we are providing private wedding transfers, and Hawassa is a scenic 3.5-hour drive south along the Modjo–Hawassa Expressway.'
   },
   {
-    q: 'Is valet parking available at the venue?',
-    a: 'Yes, complimentary valet parking is provided at the South Arch Gate of Haile Resort Hawassa. Continuous golf-cart shuttles will assist guests from the arrival pavilion to the lakeside lawn.'
+    q: 'Is parking available at Villa Alpha International Hotel?',
+    a: 'Yes, complimentary guest parking is provided right at Villa Alpha International Hotel in Haik Dar, Hawassa, with hospitality attendants assisting elders and families upon arrival.'
   },
   {
     q: 'Will there be options for dietary restrictions?',

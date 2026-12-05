@@ -13,14 +13,14 @@ export const TRAVEL_DATA = {
   ],
   accommodations: [
     {
-      name: 'Haile Resort Hawassa (Official Wedding Venue)',
-      location: 'Lake Hawassa Shoreline, Hawassa',
-      tier: 'Luxury Lakeside Resort',
+      name: 'Villa Alpha International Hotel (Official Ceremony Venue)',
+      location: 'Haik Dar Subcity, near Lake Hawassa',
+      tier: 'Official Wedding Venue',
       badge: 'Main Venue',
-      rate: 'Group Discount Available: Quote "ALAZAR-HIRUT"',
-      description: 'Signature lakeside suites overlooking the tranquil waters of Lake Hawassa, lush tropical gardens, spa sanctuaries, pools, and sunset boardwalk dining.',
-      link: 'https://haileresorts.com',
-      phone: '+251 46 212 3400'
+      rate: 'Special Wedding Guest Rate: Quote "ALAZAR-HIRUT"',
+      description: 'Our sacred wedding ceremony, cake cutting, and worship celebration venue in Haik Dar, Hawassa—offering serene lakeside surroundings, lush gardens, and warm Ethiopian hospitality.',
+      link: 'https://maps.app.goo.gl/ZQEZSsEKy4EHbFXS8?g_st=ac',
+      phone: '0916065045'
     },
     {
       name: 'Lewi Resort & Spa Hawassa',
@@ -57,7 +57,7 @@ export const TRAVEL_DATA = {
     {
       mode: 'Complimentary Wedding Coaches',
       timing: 'Saturday & Sunday schedules',
-      details: 'Air-conditioned luxury coaches will run between partner hotels in Hawassa and Haile Resort Lakefront Pavilion. Return shuttles operate continuously after 10:30 PM.'
+      details: 'Air-conditioned luxury coaches will run between partner hotels in Hawassa and Villa Alpha International Hotel. Return shuttles operate smoothly throughout the evening.'
     },
     {
       mode: 'Private Car & Local Transfers',

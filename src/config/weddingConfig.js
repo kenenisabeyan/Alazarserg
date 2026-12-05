@@ -35,7 +35,7 @@ export const WEDDING_CONFIG = {
     display: 'December 20, 2026',
     shortDisplay: '20 December 2026',
     ethiopianDisplay: 'ታህሳስ 11 ቀን 2019 ዓ.ም',
-    time: '2:00 PM EAT',
+    time: '3:00 PM EAT (Villa Alpha Ceremony)',
     ethiopianTime: 'at 8:00 — Ethiopian time (2:00 PM)',
     day: '20',
     month: 'December',
@@ -43,15 +43,30 @@ export const WEDDING_CONFIG = {
     year: '2026',
     rsvpDeadline: 'December 10, 2026'
   },
+  hosts: {
+    titleAm: 'ጠሪዎች',
+    titleEn: 'Hosted With Love By',
+    fatherAm: 'አቶ አስደሳች ቱማቻ',
+    motherAm: 'ወ/ሮ ሳቅች ጀምበራ',
+    parentsEn: 'Mr. Asdesach Tumacha & Mrs. Sakich Jembera',
+  },
+  scriptureCard: {
+    amharic: 'ይህች ከእግዚአብሔር ዘንድ ሆነች÷ ለዓይናችንም ድንቅ ናት።',
+    referenceAm: 'መዝሙረ ዳዊት 118:23',
+    english: '“This is the LORD’s doing; it is marvelous in our eyes.” — Psalm 118:23',
+  },
   venue: {
-    name: 'Hawassa Lakefront',
-    subTitle: 'Haile Resort Pavilion',
+    name: 'Villa Alpha International Hotel',
+    subTitle: 'ቪላ አልፋ ኢንተርናሽናል ሆቴል',
     city: 'Hawassa',
+    subcity: 'Haik Dar Subcity',
     region: 'Sidama',
     country: 'Ethiopia',
-    fullAddress: 'Haile Resort & Lakefront Pavilion, Hawassa, Sidama, Ethiopia',
+    fullAddress: 'Villa Alpha International Hotel, Haik Dar Subcity, Hawassa, Sidama, Ethiopia',
     googleMapsUrl: 'https://maps.app.goo.gl/ZQEZSsEKy4EHbFXS8?g_st=ac',
-    appleMapsUrl: 'https://maps.apple.com/?q=Haile+Resort+Hawassa+Ethiopia'
+    googleMapsEmbedUrl:
+      'https://maps.google.com/maps?q=Villa+Alpha+International+Hotel+Hawassa,+Ethiopia&t=&z=16&ie=UTF8&iwloc=&output=embed',
+    appleMapsUrl: 'https://maps.apple.com/?q=Villa+Alpha+International+Hotel+Hawassa+Ethiopia'
   },
   palette: {
     alabaster: '#FAF8F5',
