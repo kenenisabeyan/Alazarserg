@@ -9,11 +9,7 @@ import {
   Star,
   Heart,
   ExternalLink,
-  Copy,
-  Volume2,
-  VolumeX,
-  Play,
-  Pause
+  Copy
 } from 'lucide-react';
 import { LuminousArchHeroArt } from '../components/art/LuminousArchHeroArt';
 import { InteractiveVenueMap } from '../components/art/InteractiveVenueMap';
@@ -132,30 +128,6 @@ export function HomePage({ onShowToast }) {
   // Gallery inline expansion — NO popup, NO navigation
   const [showAllPhotos, setShowAllPhotos] = useState(false);
   const galleryGridRef = useRef(null);
-
-  // Wedding cars video controls
-  const carsVideoRef = useRef(null);
-  const [isVideoMuted, setIsVideoMuted] = useState(true);
-  const [isVideoPlaying, setIsVideoPlaying] = useState(true);
-
-  const toggleVideoPlay = () => {
-    const vid = carsVideoRef.current;
-    if (!vid) return;
-    if (vid.paused) {
-      vid.play();
-      setIsVideoPlaying(true);
-    } else {
-      vid.pause();
-      setIsVideoPlaying(false);
-    }
-  };
-
-  const toggleVideoMute = () => {
-    const vid = carsVideoRef.current;
-    if (!vid) return;
-    vid.muted = !vid.muted;
-    setIsVideoMuted(vid.muted);
-  };
 
   const timeLeft = useCountdown(WEDDING_CONFIG.date.iso);
 
@@ -443,60 +415,18 @@ export function HomePage({ onShowToast }) {
             </div>
           </div>
 
-          {/* Right Column: Cinematic Wedding Cars Video Frame */}
+          {/* Right Column: Clean Borderless Wedding Cars Video */}
           <div className="lg:col-span-6">
-            <div className="relative mx-auto max-w-xl overflow-hidden rounded-3xl border border-[#B89B72]/45 bg-[#1F1D1B] p-2 shadow-[0_24px_60px_rgba(31,29,27,0.16)]">
-              {/* Inner delicate gold frame */}
-              <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-black">
-                <video
-                  ref={carsVideoRef}
-                  src={weddingCarsVideo}
-                  autoPlay
-                  loop
-                  muted={isVideoMuted}
-                  playsInline
-                  preload="metadata"
-                  className="h-full w-full object-cover"
-                />
-
-                {/* Soft vignette */}
-                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15" />
-
-                {/* Top-right video controls (Play/Pause + Mute/Unmute) */}
-                <div className="absolute right-3 top-3 z-10 flex items-center gap-2">
-                  <button
-                    type="button"
-                    onClick={toggleVideoPlay}
-                    aria-label={isVideoPlaying ? 'Pause video' : 'Play video'}
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-black/45 text-white backdrop-blur-md transition hover:border-[#D4B47C] hover:bg-black/70"
-                  >
-                    {isVideoPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
-                  </button>
-                  <button
-                    type="button"
-                    onClick={toggleVideoMute}
-                    aria-label={isVideoMuted ? 'Unmute video' : 'Mute video'}
-                    className="flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-black/45 text-white backdrop-blur-md transition hover:border-[#D4B47C] hover:bg-black/70"
-                  >
-                    {isVideoMuted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
-                  </button>
-                </div>
-
-                {/* Bottom bilingual label */}
-                <div className="pointer-events-none absolute inset-x-4 bottom-3 z-10 flex items-end justify-between gap-2 text-left">
-                  <div>
-                    <p className="font-sans text-[9px] uppercase tracking-[0.26em] text-[#E8D4AE]">
-                      The Procession &bull; የሰርጉ ጉዞ
-                    </p>
-                    <p className="font-serif text-sm sm:text-base text-white drop-shadow-sm">
-                      {WEDDING_CONFIG.couple.names} &bull; {WEDDING_CONFIG.venue.city}
-                    </p>
-                  </div>
-                  <span className="rounded-full border border-[#D4B47C]/50 bg-black/40 px-3 py-1 font-serif text-[11px] text-[#F5E6CC] backdrop-blur-sm">
-                    {WEDDING_CONFIG.date.ethiopianDisplay}
-                  </span>
-                </div>
-              </div>
+            <div className="mx-auto max-w-xl overflow-hidden rounded-2xl">
+              <video
+                src={weddingCarsVideo}
+                autoPlay
+                loop
+                muted
+                playsInline
+                preload="metadata"
+                className="block aspect-video w-full object-cover"
+              />
             </div>
           </div>
         </div>
