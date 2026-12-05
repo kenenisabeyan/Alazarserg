@@ -754,52 +754,57 @@ export function HomePage({ onShowToast }) {
             </div>
           </div>
 
-          {/* Wedding Card Program (የአጃቢዎች ፕሮግራም) */}
-          <div className="mx-auto mt-16 max-w-4xl rounded-3xl border border-[#B89B72]/35 bg-white/85 p-6 shadow-[0_20px_50px_rgba(31,29,27,0.05)] sm:p-10">
-            <div className="text-center">
-              <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.34em] text-[#9A7A49]">
-                Order of the Day &bull; {WEDDING_CONFIG.date.ethiopianDisplay}
-              </p>
-              <h3 className="mt-2 font-serif text-3xl sm:text-4xl font-light text-[#1F1D1B]">
-                የአጃቢዎች ፕሮግራም
-              </h3>
-              <p className="mt-1 font-sans text-xs uppercase tracking-[0.24em] text-[#7A6F64]">
-                Wedding Day Program &bull; Ethiopian Time (with EAT)
-              </p>
-              <div className="mx-auto mt-4 h-px w-16 bg-[#B89B72]/50" />
-            </div>
-
-            <div className="mt-8 divide-y divide-[#B89B72]/20">
-              {SCHEDULES.sunday.events.map((item) => (
-                <div
-                  key={item.time + item.amharicTitle}
-                  className="flex flex-col gap-1.5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
-                >
-                  <div className="flex items-center gap-3 shrink-0">
-                    <span className="inline-flex items-center rounded-full border border-[#B89B72]/40 bg-[#FAF6EE] px-3.5 py-1 font-sans text-xs font-semibold tracking-wider text-[#8E744A] tabular-nums">
-                      {item.time}
-                    </span>
-                  </div>
-                  <div className="sm:text-right">
-                    <p className="font-serif text-lg sm:text-xl font-medium text-[#1F1D1B]">
-                      {item.amharicTitle}
-                    </p>
-                    <p className="font-sans text-xs text-[#6B6259]">
-                      {item.title.split('•')[1]?.trim() || item.location}
-                    </p>
-                  </div>
+          {/* Side-by-Side: Wedding Card Program (የአጃቢዎች ፕሮግራም) + Villa Alpha Google Map */}
+          <div className="mt-16 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
+            {/* Left Column: Wedding Card Program (የአጃቢዎች ፕሮግራም) */}
+            <div className="flex flex-col justify-between border border-[#E5DEC9] bg-white p-6 sm:p-8 lg:col-span-6">
+              <div>
+                <div className="text-center">
+                  <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.34em] text-[#9A7A49]">
+                    Order of the Day &bull; {WEDDING_CONFIG.date.ethiopianDisplay}
+                  </p>
+                  <h3 className="mt-2 font-serif text-3xl sm:text-4xl font-light text-[#1F1D1B]">
+                    የአጃቢዎች ፕሮግራም
+                  </h3>
+                  <p className="mt-1 font-sans text-[11px] uppercase tracking-[0.22em] text-[#7A6F64]">
+                    Wedding Day Program &bull; Ethiopian Time (with EAT)
+                  </p>
+                  <div className="mx-auto mt-4 h-px w-16 bg-[#B89B72]/50" />
                 </div>
-              ))}
-            </div>
-          </div>
 
-          {/* Interactive Hawassa Venue Map */}
-          <div id="hawassa-map" className="mx-auto mt-12 max-w-4xl">
-            <InteractiveVenueMap onCopyAddress={handleCopyVenueAddress} />
+                <div className="mt-6 divide-y divide-[#E5DEC9]">
+                  {SCHEDULES.sunday.events.map((item) => (
+                    <div
+                      key={item.time + item.amharicTitle}
+                      className="flex flex-col gap-1.5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+                    >
+                      <div className="flex items-center shrink-0">
+                        <span className="inline-flex items-center border border-[#D4C8B4] bg-[#FAF8F5] px-3 py-1 font-sans text-[11px] font-semibold tracking-wider text-[#8E744A] tabular-nums">
+                          {item.time}
+                        </span>
+                      </div>
+                      <div className="sm:text-right">
+                        <p className="font-serif text-base sm:text-lg font-medium text-[#1F1D1B]">
+                          {item.amharicTitle}
+                        </p>
+                        <p className="font-sans text-xs text-[#6B6259]">
+                          {item.title.split('•')[1]?.trim() || item.location}
+                        </p>
+                      </div>
+                    </div>
+                  ))}
+                </div>
+              </div>
+            </div>
+
+            {/* Right Column: Interactive Hawassa Venue Map */}
+            <div id="hawassa-map" className="lg:col-span-6">
+              <InteractiveVenueMap onCopyAddress={handleCopyVenueAddress} />
+            </div>
           </div>
 
           {/* Direct Couple Contact & Assistance Cards */}
-          <div className="mx-auto mt-8 max-w-4xl">
+          <div className="mt-8">
             <CoupleContacts variant="card" onShowToast={onShowToast} />
           </div>
         </div>

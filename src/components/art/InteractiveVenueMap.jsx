@@ -13,7 +13,7 @@ export function InteractiveVenueMap({ onCopyAddress }) {
   const active = VENUE_PINS[selectedPin] || VENUE_PINS.pavilion;
 
   return (
-    <div className="flex flex-col rounded-3xl border border-[#B89B72]/35 bg-[#FAF8F5] p-4 shadow-[0_20px_50px_rgba(31,29,27,0.06)] sm:p-5">
+    <div className="flex h-full flex-col border border-[#E5DEC9] bg-white p-5 sm:p-7">
       {/* Header + Mode Switch */}
       <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-1">
         <div>
@@ -52,18 +52,18 @@ export function InteractiveVenueMap({ onCopyAddress }) {
 
       {/* Map Viewport */}
       {mapMode === 'google' ? (
-        <div className="relative h-72 w-full overflow-hidden rounded-2xl border border-[#B89B72]/25 bg-[#F4EFE5] sm:h-80">
+        <div className="relative min-h-[280px] flex-1 w-full overflow-hidden border border-[#E5DEC9] bg-[#F4EFE5] sm:min-h-[340px]">
           <iframe
             title="Villa Alpha International Hotel Hawassa Google Map"
             src={WEDDING_CONFIG.venue.googleMapsEmbedUrl}
-            className="h-full w-full border-0"
+            className="h-full w-full min-h-[280px] border-0 sm:min-h-[340px]"
             loading="lazy"
             allowFullScreen
             referrerPolicy="no-referrer-when-downgrade"
           />
         </div>
       ) : (
-        <div className="relative h-72 w-full overflow-hidden rounded-2xl border border-[#B89B72]/25 bg-[#F4EFE5] sm:h-80">
+        <div className="relative min-h-[280px] flex-1 w-full overflow-hidden border border-[#E5DEC9] bg-[#F4EFE5] sm:min-h-[340px]">
           <svg viewBox="0 0 400 280" className="h-full w-full" preserveAspectRatio="xMidYMid slice">
             <rect width="400" height="280" fill="#F6F1E7" />
 
@@ -170,10 +170,10 @@ export function InteractiveVenueMap({ onCopyAddress }) {
       )}
 
       {/* Selected Pin Details */}
-      <div className="mt-4 rounded-2xl border border-[#1F1D1B]/8 bg-[#F0ECE4]/65 p-4">
+      <div className="mt-4 border border-[#E5DEC9] bg-[#FAF8F5] p-4">
         <div className="flex items-center justify-between gap-2">
           <span className="font-serif text-lg font-medium text-[#1F1D1B]">{active.label}</span>
-          <span className="rounded-full bg-[#FAF8F5] px-2.5 py-0.5 font-sans text-[10px] uppercase tracking-[0.18em] text-[#9A7A49]">
+          <span className="border border-[#D4C8B4] bg-white px-2.5 py-0.5 font-sans text-[10px] uppercase tracking-[0.18em] text-[#9A7A49]">
             {active.tag}
           </span>
         </div>
@@ -186,7 +186,7 @@ export function InteractiveVenueMap({ onCopyAddress }) {
           href={WEDDING_CONFIG.venue.googleMapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex flex-1 items-center justify-center gap-2 rounded-full bg-[#6E7B68] px-4 py-3 font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-white transition hover:bg-[#5B6856]"
+          className="inline-flex flex-1 items-center justify-center gap-2 bg-[#5A6650] px-4 py-3 font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-white transition hover:bg-[#495440]"
         >
           <Navigation className="h-3.5 w-3.5" />
           Google Maps
@@ -195,7 +195,7 @@ export function InteractiveVenueMap({ onCopyAddress }) {
           href={WEDDING_CONFIG.venue.appleMapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex flex-1 items-center justify-center gap-2 rounded-full border border-[#B89B72]/60 bg-white px-4 py-3 font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-[#7D633B] transition hover:bg-[#F0ECE4]"
+          className="inline-flex flex-1 items-center justify-center gap-2 border border-[#D4C8B4] bg-white px-4 py-3 font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-[#7D633B] transition hover:bg-[#FAF8F5]"
         >
           <ExternalLink className="h-3.5 w-3.5" />
           Apple Maps
@@ -203,7 +203,7 @@ export function InteractiveVenueMap({ onCopyAddress }) {
         <button
           type="button"
           onClick={onCopyAddress}
-          className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#1F1D1B]/15 bg-white px-4 py-3 font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#5C554E] transition hover:border-[#B89B72] hover:text-[#1F1D1B]"
+          className="inline-flex items-center justify-center gap-1.5 border border-[#D4C8B4] bg-white px-4 py-3 font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#5C554E] transition hover:border-[#1F1D1B] hover:text-[#1F1D1B]"
           title="Copy Venue Address"
         >
           <Copy className="h-3.5 w-3.5" />
