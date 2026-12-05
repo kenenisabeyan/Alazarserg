@@ -222,22 +222,13 @@ function MarqueePhotoCard({ photo }) {
 function GalleryPhotoCard({ photo, revealClass = '' }) {
   return (
     <div
-      className={`photo-vignette ${revealClass} group relative aspect-[3/4] w-full overflow-hidden rounded-2xl border border-[#B89B72]/30 bg-[#F0ECE4] shadow-sm transition duration-300 hover:-translate-y-2 hover:border-[#B89B72] hover:shadow-xl`}
+      className={`${revealClass} group relative aspect-[3/4] w-full overflow-hidden bg-[#F0ECE4]`}
     >
       <img
         src={photo.src}
         alt={photo.title}
-        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.08]"
+        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/65 via-black/10 to-transparent opacity-0 transition-opacity duration-300 group-hover:opacity-100 flex flex-col justify-end p-4 text-left">
-        <span className="font-sans text-[9px] uppercase tracking-wider text-[#E8D4AE]">
-          {photo.category}
-        </span>
-        <p className="font-serif text-sm text-white drop-shadow-sm">{photo.title}</p>
-      </div>
-      <div className="absolute bottom-0 left-0 right-0 bg-gradient-to-t from-black/40 to-transparent p-3 opacity-70">
-        <p className="font-script text-sm text-[#F5E6CC] leading-tight">{photo.title}</p>
-      </div>
     </div>
   );
 }
@@ -916,8 +907,8 @@ export function HomePage({ onShowToast }) {
             <div className="mx-auto mt-4 h-px w-16 bg-[#B89B72]/50" />
           </div>
 
-          {/* First 4 photos — always visible, staggered reveal */}
-          <div className="mt-14 grid grid-cols-2 gap-4 md:grid-cols-4 lg:gap-6">
+          {/* First 4 photos — always visible, clean sharp editorial grid */}
+          <div className="mt-14 grid grid-cols-2 gap-3.5 md:grid-cols-4 md:gap-4">
             {initialPhotos.map((photo, idx) => (
               <GalleryPhotoCard
                 key={photo.id}
@@ -927,9 +918,9 @@ export function HomePage({ onShowToast }) {
             ))}
           </div>
 
-          {/* Hidden 4 photos — inline expansion, smooth max-height + opacity transition */}
+          {/* Hidden 4 photos — inline expansion, matching tight editorial grid */}
           <div
-            className="grid grid-cols-2 gap-4 md:grid-cols-4 lg:gap-6 overflow-hidden transition-all duration-700 ease-in-out"
+            className="grid grid-cols-2 gap-3.5 md:grid-cols-4 md:gap-4 overflow-hidden transition-all duration-700 ease-in-out"
             style={{
               maxHeight: showAllPhotos ? '1200px' : '0px',
               marginTop: showAllPhotos ? '1rem' : '0px',
@@ -946,12 +937,12 @@ export function HomePage({ onShowToast }) {
             ))}
           </div>
 
-          {/* Toggle Button */}
+          {/* Toggle Button — Sharp Rectangular Hairline Outline */}
           <div className="mt-12 text-center">
             <button
               type="button"
               onClick={handleToggleGallery}
-              className="inline-flex items-center gap-2.5 rounded-full border border-[#1F1D1B]/40 px-8 py-3.5 font-sans text-xs uppercase tracking-[0.24em] text-[#1F1D1B] transition hover:border-[#1F1D1B] hover:bg-[#1F1D1B] hover:text-white group"
+              className="inline-flex items-center gap-2.5 border border-[#1F1D1B]/30 bg-white/70 px-9 py-3.5 font-sans text-[10px] font-medium uppercase tracking-[0.28em] text-[#3B3530] transition hover:border-[#1F1D1B] hover:bg-[#1F1D1B] hover:text-white group"
             >
               {showAllPhotos ? (
                 <>
