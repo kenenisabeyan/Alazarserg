@@ -62,7 +62,6 @@ export function Navbar({ activePage = 'Home', onNavigate, onOpenRsvp, onReplayIn
       children: [
         { label: 'Welcome Header', action: () => scrollToHomeAnchor('#invitation') },
         { label: 'Dear Friends & Family', action: () => scrollToHomeAnchor('#blessing') },
-        { label: 'The Date (Scratch Card)', action: () => scrollToHomeAnchor('#reveal-date') },
         { label: 'Celebration Countdown', action: () => scrollToHomeAnchor('#countdown') },
       ],
     },
