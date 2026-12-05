@@ -9,7 +9,11 @@ import {
   Star,
   Heart,
   ExternalLink,
-  Copy
+  Copy,
+  Volume2,
+  VolumeX,
+  Play,
+  Pause
 } from 'lucide-react';
 import { LuminousArchHeroArt } from '../components/art/LuminousArchHeroArt';
 import { InteractiveVenueMap } from '../components/art/InteractiveVenueMap';
@@ -25,11 +29,12 @@ import { copyToClipboard } from '../utils/clipboard';
 import { WEDDING_CONFIG } from '../config/weddingConfig';
 import { STORY_MILESTONES } from '../data/storyData';
 
-// Asset images
+// Asset images & video
 import heroPhoto from '../assets/keno.jpg';
 import couplePortrait from '../assets/kenoo.jpg';
 import momentPhoto3 from '../assets/kenooo.jpg';
 import momentPhoto4 from '../assets/about.png';
+import weddingCarsVideo from '../assets/weddingcars.mp4';
 
 /**
  * Vintage Ornate Filigree Frame SVG
@@ -127,6 +132,30 @@ export function HomePage({ onShowToast }) {
   // Gallery inline expansion — NO popup, NO navigation
   const [showAllPhotos, setShowAllPhotos] = useState(false);
   const galleryGridRef = useRef(null);
+
+  // Wedding cars video controls
+  const carsVideoRef = useRef(null);
+  const [isVideoMuted, setIsVideoMuted] = useState(true);
+  const [isVideoPlaying, setIsVideoPlaying] = useState(true);
+
+  const toggleVideoPlay = () => {
+    const vid = carsVideoRef.current;
+    if (!vid) return;
+    if (vid.paused) {
+      vid.play();
+      setIsVideoPlaying(true);
+    } else {
+      vid.pause();
+      setIsVideoPlaying(false);
+    }
+  };
+
+  const toggleVideoMute = () => {
+    const vid = carsVideoRef.current;
+    if (!vid) return;
+    vid.muted = !vid.muted;
+    setIsVideoMuted(vid.muted);
+  };
 
   const timeLeft = useCountdown(WEDDING_CONFIG.date.iso);
 
@@ -352,7 +381,7 @@ export function HomePage({ onShowToast }) {
       </section>
 
       {/* ================================================================
-          3. THE DATE (GOLD FOIL SCRATCH CARD REVEAL)
+          3. THE DATE (GOLD FOIL SCRATCH CARD REVEAL + WEDDING CARS VIDEO)
          ================================================================ */}
       <section
         id="reveal-date"
@@ -361,54 +390,114 @@ export function HomePage({ onShowToast }) {
           scratchVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
         }`}
       >
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="font-script text-4xl text-[#B89B72] sm:text-5xl">The Date</p>
-          <p className="mt-1 font-serif text-base text-[#7A6F64]">ዕለተ ሰርጉ</p>
-          <p className="mt-2 inline-flex items-center gap-2 font-sans text-xs uppercase tracking-[0.28em] text-[#7A6F64]">
-            <Sparkles className="h-3.5 w-3.5 text-[#B89B72]" />
-            Scratch the gold foil to reveal
-            <Sparkles className="h-3.5 w-3.5 text-[#B89B72]" />
-          </p>
-          <p className="mt-1 font-serif text-xs text-[#8E7D6B]">
-            ዕለቱን ለማየት ወርቁን ይፋቁ
-          </p>
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          {/* Left Column: Gold Foil Scratch Cards */}
+          <div className="text-center lg:col-span-6">
+            <p className="font-script text-4xl text-[#B89B72] sm:text-5xl">The Date</p>
+            <p className="mt-1 font-serif text-base text-[#7A6F64]">ዕለተ ሰርጉ</p>
+            <p className="mt-2 inline-flex items-center gap-2 font-sans text-xs uppercase tracking-[0.28em] text-[#7A6F64]">
+              <Sparkles className="h-3.5 w-3.5 text-[#B89B72]" />
+              Scratch the gold foil to reveal
+              <Sparkles className="h-3.5 w-3.5 text-[#B89B72]" />
+            </p>
+            <p className="mt-1 font-serif text-xs text-[#8E7D6B]">
+              ዕለቱን ለማየት ወርቁን ይፋቁ
+            </p>
 
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-5 sm:gap-8">
-            <GoldScratchCard
-              value={WEDDING_CONFIG.date.day}
-              label="Day • ቀን"
-              forceRevealed={forceRevealAll}
-              onReveal={() => setRevealedCount((c) => c + 1)}
-            />
-            <GoldScratchCard
-              value={WEDDING_CONFIG.date.month}
-              label="Month • ወር"
-              forceRevealed={forceRevealAll}
-              onReveal={() => setRevealedCount((c) => c + 1)}
-            />
-            <GoldScratchCard
-              value={WEDDING_CONFIG.date.year}
-              label="Year • ዓ.ም"
-              forceRevealed={forceRevealAll}
-              onReveal={() => setRevealedCount((c) => c + 1)}
-            />
+            <div className="mt-10 flex flex-wrap items-center justify-center gap-4 sm:gap-6">
+              <GoldScratchCard
+                value={WEDDING_CONFIG.date.day}
+                label="Day • ቀን"
+                forceRevealed={forceRevealAll}
+                onReveal={() => setRevealedCount((c) => c + 1)}
+              />
+              <GoldScratchCard
+                value={WEDDING_CONFIG.date.month}
+                label="Month • ወር"
+                forceRevealed={forceRevealAll}
+                onReveal={() => setRevealedCount((c) => c + 1)}
+              />
+              <GoldScratchCard
+                value={WEDDING_CONFIG.date.year}
+                label="Year • ዓ.ም"
+                forceRevealed={forceRevealAll}
+                onReveal={() => setRevealedCount((c) => c + 1)}
+              />
+            </div>
+
+            <div className="mt-7 flex items-center justify-center gap-4">
+              {!forceRevealAll && revealedCount < 3 ? (
+                <button
+                  type="button"
+                  onClick={() => { setForceRevealAll(true); setRevealedCount(3); }}
+                  className="font-sans text-[11px] uppercase tracking-[0.24em] text-[#9A7A49] underline decoration-[#B89B72]/50 underline-offset-4 transition hover:text-[#1F1D1B]"
+                >
+                  Or tap here to reveal all &bull; ወይም ሁሉንም ለማየት እዚህ ይጫኑ
+                </button>
+              ) : (
+                <span className="inline-flex items-center gap-2 rounded-full bg-[#FAF8F5] px-4 py-1.5 font-serif text-sm italic text-[#6E5736] shadow-sm animate-fade-in">
+                  <Star className="h-3.5 w-3.5 fill-[#B89B72] text-[#B89B72]" />
+                  Save the Date &mdash; {WEDDING_CONFIG.date.weekday}, {WEDDING_CONFIG.date.display} ({WEDDING_CONFIG.date.ethiopianDisplay})
+                </span>
+              )}
+            </div>
           </div>
 
-          <div className="mt-7 flex items-center justify-center gap-4">
-            {!forceRevealAll && revealedCount < 3 ? (
-              <button
-                type="button"
-                onClick={() => { setForceRevealAll(true); setRevealedCount(3); }}
-                className="font-sans text-[11px] uppercase tracking-[0.24em] text-[#9A7A49] underline decoration-[#B89B72]/50 underline-offset-4 transition hover:text-[#1F1D1B]"
-              >
-                Or tap here to reveal all &bull; ወይም ሁሉንም ለማየት እዚህ ይጫኑ
-              </button>
-            ) : (
-              <span className="inline-flex items-center gap-2 rounded-full bg-[#FAF8F5] px-4 py-1.5 font-serif text-sm italic text-[#6E5736] shadow-sm animate-fade-in">
-                <Star className="h-3.5 w-3.5 fill-[#B89B72] text-[#B89B72]" />
-                Save the Date &mdash; {WEDDING_CONFIG.date.weekday}, {WEDDING_CONFIG.date.display} ({WEDDING_CONFIG.date.ethiopianDisplay})
-              </span>
-            )}
+          {/* Right Column: Cinematic Wedding Cars Video Frame */}
+          <div className="lg:col-span-6">
+            <div className="relative mx-auto max-w-xl overflow-hidden rounded-3xl border border-[#B89B72]/45 bg-[#1F1D1B] p-2 shadow-[0_24px_60px_rgba(31,29,27,0.16)]">
+              {/* Inner delicate gold frame */}
+              <div className="relative aspect-video w-full overflow-hidden rounded-2xl bg-black">
+                <video
+                  ref={carsVideoRef}
+                  src={weddingCarsVideo}
+                  autoPlay
+                  loop
+                  muted={isVideoMuted}
+                  playsInline
+                  preload="metadata"
+                  className="h-full w-full object-cover"
+                />
+
+                {/* Soft vignette */}
+                <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/55 via-transparent to-black/15" />
+
+                {/* Top-right video controls (Play/Pause + Mute/Unmute) */}
+                <div className="absolute right-3 top-3 z-10 flex items-center gap-2">
+                  <button
+                    type="button"
+                    onClick={toggleVideoPlay}
+                    aria-label={isVideoPlaying ? 'Pause video' : 'Play video'}
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-black/45 text-white backdrop-blur-md transition hover:border-[#D4B47C] hover:bg-black/70"
+                  >
+                    {isVideoPlaying ? <Pause className="h-3.5 w-3.5" /> : <Play className="h-3.5 w-3.5" />}
+                  </button>
+                  <button
+                    type="button"
+                    onClick={toggleVideoMute}
+                    aria-label={isVideoMuted ? 'Unmute video' : 'Mute video'}
+                    className="flex h-8 w-8 items-center justify-center rounded-full border border-white/30 bg-black/45 text-white backdrop-blur-md transition hover:border-[#D4B47C] hover:bg-black/70"
+                  >
+                    {isVideoMuted ? <VolumeX className="h-3.5 w-3.5" /> : <Volume2 className="h-3.5 w-3.5" />}
+                  </button>
+                </div>
+
+                {/* Bottom bilingual label */}
+                <div className="pointer-events-none absolute inset-x-4 bottom-3 z-10 flex items-end justify-between gap-2 text-left">
+                  <div>
+                    <p className="font-sans text-[9px] uppercase tracking-[0.26em] text-[#E8D4AE]">
+                      The Procession &bull; የሰርጉ ጉዞ
+                    </p>
+                    <p className="font-serif text-sm sm:text-base text-white drop-shadow-sm">
+                      {WEDDING_CONFIG.couple.names} &bull; {WEDDING_CONFIG.venue.city}
+                    </p>
+                  </div>
+                  <span className="rounded-full border border-[#D4B47C]/50 bg-black/40 px-3 py-1 font-serif text-[11px] text-[#F5E6CC] backdrop-blur-sm">
+                    {WEDDING_CONFIG.date.ethiopianDisplay}
+                  </span>
+                </div>
+              </div>
+            </div>
           </div>
         </div>
       </section>
