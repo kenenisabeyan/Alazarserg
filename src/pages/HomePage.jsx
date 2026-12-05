@@ -265,8 +265,20 @@ export function HomePage({ onShowToast }) {
         }`}
       >
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          {/* Left Column: Date Frame Above Alazar & Hirut Invitation Portrait (teri.jpg) */}
-          <div className="lg:col-span-5">
+          {/* Left Column: Signature & Date Frame Above Alazar & Hirut Invitation Portrait (teri.jpg) */}
+          <div className="lg:col-span-5 text-center">
+            <div className="mb-6">
+              <p className="font-script text-3xl sm:text-4xl text-[#9A7A49]">
+                With all our love, {WEDDING_CONFIG.couple.groom} &amp; {WEDDING_CONFIG.couple.bride}
+              </p>
+              <p className="mt-1 font-sans text-[11px] uppercase tracking-[0.24em] text-[#8E7D6B]">
+                {WEDDING_CONFIG.couple.fullNames}
+              </p>
+              <p className="mt-1 font-serif text-base text-[#7A6F64]">
+                ከሙሉ ፍቅራችን ጋር፣ አላዛር እና ሂሩት
+              </p>
+            </div>
+
             <VintageOrnateFrame>
               <p className="font-sans text-[11px] uppercase tracking-[0.34em] text-[#9E7E49]">
                 {WEDDING_CONFIG.date.weekday}
@@ -359,16 +371,6 @@ export function HomePage({ onShowToast }) {
                 </p>
               </div>
             </div>
-
-            <p className="mt-8 font-script text-4xl text-[#9A7A49]">
-              With all our love, {WEDDING_CONFIG.couple.groom} &amp; {WEDDING_CONFIG.couple.bride}
-            </p>
-            <p className="mt-1 font-sans text-[11px] uppercase tracking-[0.24em] text-[#8E7D6B]">
-              {WEDDING_CONFIG.couple.fullNames}
-            </p>
-            <p className="mt-1 font-serif text-base text-[#7A6F64]">
-              ከሙሉ ፍቅራችን ጋር፣ አላዛር እና ሂሩት
-            </p>
           </div>
         </div>
       </section>
