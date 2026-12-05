@@ -90,11 +90,11 @@ export function QnAPage({ onNavigate, onOpenRsvp }) {
               your experience is seamless and unforgettable.
             </p>
             <a
-              href="mailto:celebration@alazar-serg.com"
+              href="mailto:celebration@alazar-hirut.com"
               className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#B89B72] bg-white px-6 py-2.5 font-sans text-xs font-medium uppercase tracking-[0.2em] text-[#8F7347] transition hover:bg-[#F0ECE4]"
             >
               <Mail className="h-3.5 w-3.5" />
-              celebration@alazar-serg.com
+              celebration@alazar-hirut.com
             </a>
           </div>
 

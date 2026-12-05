@@ -19,7 +19,7 @@ export function Side3DPortraits({ mouseOffset = { x: 0, y: 0 } }) {
       image: groomPhoto,
     },
     bride: {
-      title: 'Serg',
+      title: 'Hirut',
       subtitle: 'The Bride',
       quote: 'With you, every day feels like poetry and home.',
       image: bridePhoto,
@@ -124,7 +124,7 @@ export function Side3DPortraits({ mouseOffset = { x: 0, y: 0 } }) {
       </div>
 
       {/* ================================================================
-          RIGHT 3D PORTRAIT: THE BRIDE (SERG)
+          RIGHT 3D PORTRAIT: THE BRIDE (HIRUT)
          ================================================================ */}
       <div
         className="pointer-events-auto block side-portrait-right-float opacity-40 sm:opacity-55 hover:opacity-95 transition-all duration-700 ease-out"

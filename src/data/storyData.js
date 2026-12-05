@@ -45,7 +45,7 @@ export const WEEKEND_PREVIEW_EVENTS = [
     time: '2:00 PM',
     title: 'The Wedding Ceremony',
     location: 'Grand Pavilion Gardens, Hawassa',
-    description: 'Witness the vows and blessings of ALAZAR SERG beneath sunlit arches overlooking Lake Hawassa.',
+    description: 'Witness the vows and blessings of Alazar & Hirut beneath sunlit arches overlooking Lake Hawassa.',
     tag: 'Main Celebration'
   },
   {

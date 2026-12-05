@@ -73,7 +73,7 @@ export const VENUE_PINS = {
     tag: 'Guest Check-In',
     x: 24,
     y: 74,
-    note: 'Mention "ALAZAR SERG Wedding" to the hospitality attendants for express welcome entry.'
+    note: 'Mention "Alazar & Hirut Wedding" to the hospitality attendants for express welcome entry.'
   },
   valet: {
     id: 'valet',

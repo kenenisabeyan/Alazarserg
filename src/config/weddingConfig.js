@@ -1,13 +1,13 @@
 /**
- * ALAZAR SERG — Global Wedding Configuration
+ * Alazar & Hirut — Global Wedding Configuration
  * Centralized source of truth for dates, location, contacts, and calendar.
  */
 export const WEDDING_CONFIG = {
   couple: {
-    names: 'ALAZAR SERG',
+    names: 'Alazar & Hirut',
     groom: 'Alazar',
-    bride: 'Serg',
-    monogram: 'A&S',
+    bride: 'Hirut',
+    monogram: 'A&H',
     tagline: 'A Celebration of Love, Heritage & Forever'
   },
   date: {

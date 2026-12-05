@@ -68,7 +68,7 @@ export function Footer({ onReplayIntro }) {
         {/* Bottom ornament line */}
         <div className="mt-8 flex items-center gap-4">
           <span className="h-px w-20 bg-gradient-to-r from-transparent to-[#B89B72]/40" />
-          <span className="font-script text-sm text-[#B89B72]/60">A&amp;S</span>
+          <span className="font-script text-sm text-[#B89B72]/60">{WEDDING_CONFIG.couple.monogram}</span>
           <span className="h-px w-20 bg-gradient-to-l from-transparent to-[#B89B72]/40" />
         </div>
       </div>

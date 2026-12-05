@@ -3,7 +3,7 @@ import { X, Check, Calendar, Music, Send, Edit3 } from 'lucide-react';
 import { downloadCalendarInvite } from '../../utils/calendar';
 import { WEDDING_CONFIG } from '../../config/weddingConfig';
 
-const RSVP_STORAGE_KEY = 'alazar_serg_rsvp_v1';
+const RSVP_STORAGE_KEY = 'alazar_hirut_rsvp_v1';
 
 const DEFAULT_FORM = {
   fullName: '',

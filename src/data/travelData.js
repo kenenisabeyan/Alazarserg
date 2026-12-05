@@ -17,7 +17,7 @@ export const TRAVEL_DATA = {
       location: 'Lake Hawassa Shoreline, Hawassa',
       tier: 'Luxury Lakeside Resort',
       badge: 'Main Venue',
-      rate: 'Group Discount Available: Quote "ALAZAR-SERG"',
+      rate: 'Group Discount Available: Quote "ALAZAR-HIRUT"',
       description: 'Signature lakeside suites overlooking the tranquil waters of Lake Hawassa, lush tropical gardens, spa sanctuaries, pools, and sunset boardwalk dining.',
       link: 'https://haileresorts.com',
       phone: '+251 46 212 3400'

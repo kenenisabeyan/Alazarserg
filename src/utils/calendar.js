@@ -9,7 +9,7 @@ export function downloadCalendarInvite() {
     const icsContent = [
       'BEGIN:VCALENDAR',
       'VERSION:2.0',
-      'PRODID:-//Alazar Serg//Wedding Invitation//EN',
+      'PRODID:-//Alazar & Hirut//Wedding Invitation//EN',
       'CALSCALE:GREGORIAN',
       'METHOD:PUBLISH',
       'BEGIN:VEVENT',
@@ -27,7 +27,7 @@ export function downloadCalendarInvite() {
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
-    link.setAttribute('download', 'ALAZAR-SERG-Wedding.ics');
+    link.setAttribute('download', 'Alazar-Hirut-Wedding.ics');
     document.body.appendChild(link);
     link.click();
     document.body.removeChild(link);

@@ -316,7 +316,7 @@ export function HomePage({ onShowToast }) {
             {/* Ethiopian Amharic Cultural Invitation Context */}
             <div className="pt-4 mt-4 border-t border-[#B89B72]/25 space-y-3 font-serif text-base sm:text-lg leading-relaxed text-[#3B3530]">
               <p>
-                የ<strong className="font-semibold text-[#1F1D1B]">አላዛርና የሰርግን</strong> የደስታ ቀን—ፍቅርን፣
+                የ<strong className="font-semibold text-[#1F1D1B]">አላዛርና የሂሩትን</strong> የደስታ ቀን—ፍቅርን፣
                 የተከበረ ኢትዮጵያዊ ባህላችንን፣ የቤተሰቦቻችንን ምርቃትና የዘለዓለም ሕይወታችንን ጅማሬ
                 አብራችሁን እንድትካፈሉ በታላቅ አክብሮት እንጋብዛችኋለን፡፡
               </p>
@@ -332,7 +332,7 @@ export function HomePage({ onShowToast }) {
             With all our love, {WEDDING_CONFIG.couple.groom} &amp; {WEDDING_CONFIG.couple.bride}
           </p>
           <p className="mt-1 font-serif text-base text-[#7A6F64]">
-            ከሙሉ ፍቅራችን ጋር፣ አላዛር እና ሰርግ
+            ከሙሉ ፍቅራችን ጋር፣ አላዛር እና ሂሩት
           </p>
 
           <VintageOrnateFrame>
