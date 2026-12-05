@@ -77,7 +77,6 @@ export function Navbar({ activePage = 'Home', onNavigate, onOpenRsvp, onReplayIn
   ];
 
   const singleItems = [
-    { label: 'Our Story', action: () => scrollToHomeAnchor('#our-story') },
     { label: 'Our Gallery', action: () => scrollToHomeAnchor('#gallery') },
     { label: 'Gallery & Gifts', action: () => navigateToPage('Gallery & Gifts') },
     { label: 'Q + A', action: () => navigateToPage('Q+A') },

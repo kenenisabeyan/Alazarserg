@@ -14,7 +14,6 @@ import {
 import { LuminousArchHeroArt } from '../components/art/LuminousArchHeroArt';
 import { InteractiveVenueMap } from '../components/art/InteractiveVenueMap';
 import { CoupleContacts } from '../components/common/CoupleContacts';
-import { StoryArtwork } from '../components/art/StoryArtwork';
 import { GoldDustCanvas } from '../components/fx/GoldDustCanvas';
 import { TiltCard } from '../components/fx/TiltCard';
 import { Side3DPortraits } from '../components/fx/Side3DPortraits';
@@ -23,7 +22,6 @@ import { useCountdown } from '../hooks/useCountdown';
 import { downloadCalendarInvite } from '../utils/calendar';
 import { copyToClipboard } from '../utils/clipboard';
 import { WEDDING_CONFIG } from '../config/weddingConfig';
-import { STORY_MILESTONES } from '../data/storyData';
 import { SCHEDULES } from '../data/scheduleData';
 
 // Asset images & video
@@ -266,7 +264,6 @@ export function HomePage({ onShowToast }) {
   const [blessingRef, blessingVisible] = useInView();
   const [countdownRef, countdownVisible] = useInView();
   const [theDayRef, theDayVisible] = useInView();
-  const [storyRef, storyVisible] = useInView();
   const [galleryRef, galleryVisible] = useInView();
 
   const allGalleryPhotos = [
@@ -873,47 +870,7 @@ export function HomePage({ onShowToast }) {
       </section>
 
       {/* ================================================================
-          6. OUR STORY
-         ================================================================ */}
-      <section
-        id="our-story"
-        ref={storyRef}
-        className={`relative border-t border-[#1F1D1B]/10 bg-[#F0ECE4]/60 px-5 py-24 transition-all duration-1000 sm:py-28 ${
-          storyVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-        }`}
-      >
-        <div className="mx-auto max-w-6xl">
-          <div className="text-center">
-            <p className="font-sans text-[11px] uppercase tracking-[0.34em] text-[#B89B72]">How It All Began &bull; የፍቅራችን ጉዞ</p>
-            <h2 className="mt-2 font-serif text-4xl sm:text-5xl font-light text-[#1F1D1B]">Our Story</h2>
-            <p className="mt-1 font-serif text-base text-[#7A6F64]">ታሪካችን</p>
-            <div className="mx-auto mt-4 h-px w-16 bg-[#B89B72]/50" />
-          </div>
-
-          <div className="mt-16 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
-            {STORY_MILESTONES.map((item) => (
-              <TiltCard key={item.title} className="group">
-                <StoryArtwork variant={item.variant} />
-                <div className="mt-6 px-2 text-center">
-                  <p className="font-sans text-[10px] font-medium uppercase tracking-[0.26em] text-[#8E7D6B]">{item.location}</p>
-                  <p className="mt-1 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-[#B89B72]">{item.year}</p>
-                  <h3 className="mt-2 font-serif text-2xl text-[#1F1D1B]">{item.title}</h3>
-                  {item.amharicTitle && (
-                    <p className="mt-0.5 font-serif text-sm font-medium text-[#6E7B68]">{item.amharicTitle}</p>
-                  )}
-                  <p className="mt-2.5 font-sans text-sm leading-relaxed text-[#5C554E]">{item.text}</p>
-                  {item.amharicText && (
-                    <p className="mt-2 font-serif text-sm leading-relaxed text-[#463F39]">{item.amharicText}</p>
-                  )}
-                </div>
-              </TiltCard>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================
-          7. CAPTURED MOMENTS — INLINE GALLERY GRID
+          6. CAPTURED MOMENTS — INLINE GALLERY GRID
          ================================================================ */}
       <section
         id="gallery"
