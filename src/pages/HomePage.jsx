@@ -39,7 +39,7 @@ import weddingCarsVideo from '../assets/weddingcars.mp4';
  */
 function VintageOrnateFrame({ children }) {
   return (
-    <div className="relative mx-auto my-12 max-w-lg px-4 py-8 text-center sm:px-12 sm:py-10">
+    <div className="relative mx-auto mb-7 max-w-md px-4 py-7 text-center sm:px-10 sm:py-8">
       <svg
         className="pointer-events-none absolute inset-0 h-full w-full text-[#B89B72]"
         viewBox="0 0 460 220"
@@ -265,8 +265,23 @@ export function HomePage({ onShowToast }) {
         }`}
       >
         <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          {/* Left Column: Alazar & Hirut Invitation Portrait (teri.jpg) */}
+          {/* Left Column: Date Frame Above Alazar & Hirut Invitation Portrait (teri.jpg) */}
           <div className="lg:col-span-5">
+            <VintageOrnateFrame>
+              <p className="font-sans text-[11px] uppercase tracking-[0.34em] text-[#9E7E49]">
+                {WEDDING_CONFIG.date.weekday}
+              </p>
+              <p className="mt-1 font-serif text-3xl sm:text-4xl font-light text-[#1F1D1B]">
+                {WEDDING_CONFIG.date.shortDisplay}
+              </p>
+              <p className="mt-1 font-serif text-base font-medium text-[#6E7B68]">
+                {WEDDING_CONFIG.date.ethiopianDisplay}
+              </p>
+              <p className="mt-1.5 font-serif text-sm italic text-[#72685E]">
+                {WEDDING_CONFIG.date.ethiopianTime}
+              </p>
+            </VintageOrnateFrame>
+
             <TiltCard>
               <div className="mx-auto max-w-md overflow-hidden rounded-3xl border border-[#B89B72]/35 bg-white shadow-[0_24px_60px_rgba(31,29,27,0.14)]">
                 <img
@@ -354,21 +369,6 @@ export function HomePage({ onShowToast }) {
             <p className="mt-1 font-serif text-base text-[#7A6F64]">
               ከሙሉ ፍቅራችን ጋር፣ አላዛር እና ሂሩት
             </p>
-
-            <VintageOrnateFrame>
-              <p className="font-sans text-[11px] uppercase tracking-[0.34em] text-[#9E7E49]">
-                {WEDDING_CONFIG.date.weekday}
-              </p>
-              <p className="mt-1 font-serif text-3xl sm:text-4xl font-light text-[#1F1D1B]">
-                {WEDDING_CONFIG.date.shortDisplay}
-              </p>
-              <p className="mt-1 font-serif text-base font-medium text-[#6E7B68]">
-                {WEDDING_CONFIG.date.ethiopianDisplay}
-              </p>
-              <p className="mt-1.5 font-serif text-sm italic text-[#72685E]">
-                {WEDDING_CONFIG.date.ethiopianTime}
-              </p>
-            </VintageOrnateFrame>
           </div>
         </div>
       </section>
