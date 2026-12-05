@@ -537,7 +537,7 @@ export function HomePage({ onShowToast }) {
       <section
         id="countdown"
         ref={countdownRef}
-        className={`relative overflow-hidden px-5 py-28 text-center text-white transition-all duration-1000 sm:px-8 sm:py-36 lg:px-12 ${
+        className={`relative overflow-hidden text-center text-white transition-all duration-1000 ${
           countdownVisible ? 'opacity-100' : 'opacity-0'
         }`}
         style={{
@@ -548,69 +548,69 @@ export function HomePage({ onShowToast }) {
       >
         <GoldDustCanvas intensity={0.6} />
 
-        <div className="relative z-10 mx-auto grid max-w-[90rem] grid-cols-1 items-center gap-12 lg:grid-cols-12 lg:gap-14">
+        <div className="relative z-10 grid w-full grid-cols-1 lg:grid-cols-2 lg:min-h-[580px] xl:min-h-[640px]">
           {/* Left Column: Live Countdown */}
-          <div className="text-center lg:col-span-6">
-            <p className="font-sans text-xs sm:text-sm uppercase tracking-[0.38em] text-[#D4B47C]">
-              Happily Ever After &bull; በደስታ ለዘላለም
-            </p>
-            <h2 className="mt-4 font-serif text-4xl sm:text-5xl xl:text-6xl font-light tracking-wide text-white leading-tight">
-              The Celebration Begins In
-            </h2>
-            <p className="mt-2 font-serif text-xl sm:text-2xl text-[#E8D4AE]">
-              የደስታው ቀን እስኪደርስ
-            </p>
+          <div className="flex flex-col justify-center px-5 py-20 sm:px-10 sm:py-24 lg:px-12 lg:py-28 xl:px-16">
+            <div className="mx-auto w-full max-w-2xl text-center">
+              <p className="font-sans text-xs sm:text-sm uppercase tracking-[0.38em] text-[#D4B47C]">
+                Happily Ever After &bull; በደስታ ለዘላለም
+              </p>
+              <h2 className="mt-4 font-serif text-4xl sm:text-5xl xl:text-6xl font-light tracking-wide text-white leading-tight">
+                The Celebration Begins In
+              </h2>
+              <p className="mt-2 font-serif text-xl sm:text-2xl text-[#E8D4AE]">
+                የደስታው ቀን እስኪደርስ
+              </p>
 
-            <div className="mx-auto mt-10 grid max-w-2xl grid-cols-4 gap-3 sm:gap-5">
-              {[
-                { label: 'Days',    amLabel: 'ቀናት',   val: String(timeLeft.days).padStart(2, '0') },
-                { label: 'Hours',   amLabel: 'ሰዓታት',  val: String(timeLeft.hours).padStart(2, '0') },
-                { label: 'Minutes', amLabel: 'ደቂቃዎች', val: String(timeLeft.minutes).padStart(2, '0') },
-                { label: 'Seconds', amLabel: 'ሰከንዶች', val: String(timeLeft.seconds).padStart(2, '0') }
-              ].map((unit, idx) => (
-                <div
-                  key={unit.label}
-                  className="relative flex flex-col items-center border border-[#D4B47C]/30 bg-black/35 py-5 px-2.5 backdrop-blur-md transition-colors hover:border-[#D4B47C]/60 sm:py-8 sm:px-3"
-                >
-                  <span className="font-serif text-4xl sm:text-5xl xl:text-[3.5rem] font-light leading-none tracking-wider text-[#F2DFC0] tabular-nums">
-                    {unit.val}
-                  </span>
-                  <span className="mt-3 font-sans text-[11px] sm:text-xs uppercase tracking-[0.24em] text-[#C8BEB2]">
-                    {unit.label}
-                  </span>
-                  <span className="mt-1 font-serif text-sm sm:text-base text-[#D4B47C]/90">
-                    {unit.amLabel}
-                  </span>
-                  {idx < 3 && (
-                    <span className="pointer-events-none absolute -right-2 top-1/2 hidden -translate-y-1/2 font-serif text-2xl text-white/40 sm:inline sm:-right-3.5">
-                      :
+              <div className="mx-auto mt-10 grid max-w-2xl grid-cols-4 gap-3 sm:gap-5">
+                {[
+                  { label: 'Days',    amLabel: 'ቀናት',   val: String(timeLeft.days).padStart(2, '0') },
+                  { label: 'Hours',   amLabel: 'ሰዓታት',  val: String(timeLeft.hours).padStart(2, '0') },
+                  { label: 'Minutes', amLabel: 'ደቂቃዎች', val: String(timeLeft.minutes).padStart(2, '0') },
+                  { label: 'Seconds', amLabel: 'ሰከንዶች', val: String(timeLeft.seconds).padStart(2, '0') }
+                ].map((unit, idx) => (
+                  <div
+                    key={unit.label}
+                    className="relative flex flex-col items-center border border-[#D4B47C]/30 bg-black/35 py-5 px-2.5 backdrop-blur-md transition-colors hover:border-[#D4B47C]/60 sm:py-8 sm:px-3"
+                  >
+                    <span className="font-serif text-4xl sm:text-5xl xl:text-[3.5rem] font-light leading-none tracking-wider text-[#F2DFC0] tabular-nums">
+                      {unit.val}
                     </span>
-                  )}
-                </div>
-              ))}
-            </div>
+                    <span className="mt-3 font-sans text-[11px] sm:text-xs uppercase tracking-[0.24em] text-[#C8BEB2]">
+                      {unit.label}
+                    </span>
+                    <span className="mt-1 font-serif text-sm sm:text-base text-[#D4B47C]/90">
+                      {unit.amLabel}
+                    </span>
+                    {idx < 3 && (
+                      <span className="pointer-events-none absolute -right-2 top-1/2 hidden -translate-y-1/2 font-serif text-2xl text-white/40 sm:inline sm:-right-3.5">
+                        :
+                      </span>
+                    )}
+                  </div>
+                ))}
+              </div>
 
-            <p className="mt-9 font-serif text-base sm:text-lg italic text-[#E2D8CC]">
-              and counting &mdash; every second a little more in love
-            </p>
-            <p className="mt-1.5 font-serif text-sm sm:text-base text-[#D4B47C]/90">
-              እያንዳንዱ ሰከንድ ወደ ዘለዓለማዊ አንድነታችን ያቀርበናል
-            </p>
+              <p className="mt-9 font-serif text-base sm:text-lg italic text-[#E2D8CC]">
+                and counting &mdash; every second a little more in love
+              </p>
+              <p className="mt-1.5 font-serif text-sm sm:text-base text-[#D4B47C]/90">
+                እያንዳንዱ ሰከንድ ወደ ዘለዓለማዊ አንድነታችን ያቀርበናል
+              </p>
+            </div>
           </div>
 
-          {/* Right Column: Clean Borderless Sharp-Cornered Wedding Cars Video */}
-          <div className="lg:col-span-6">
-            <div className="mx-auto w-full max-w-3xl overflow-hidden">
-              <video
-                src={weddingCarsVideo}
-                autoPlay
-                loop
-                muted
-                playsInline
-                preload="metadata"
-                className="block aspect-[16/10] w-full object-cover"
-              />
-            </div>
+          {/* Right Column: Full-Bleed Edge-to-Edge Borderless Wedding Cars Video */}
+          <div className="relative w-full overflow-hidden lg:min-h-full">
+            <video
+              src={weddingCarsVideo}
+              autoPlay
+              loop
+              muted
+              playsInline
+              preload="metadata"
+              className="block aspect-[16/10] w-full object-cover lg:absolute lg:inset-0 lg:aspect-auto lg:h-full"
+            />
           </div>
         </div>
       </section>
