@@ -570,7 +570,7 @@ export function HomePage({ onShowToast }) {
           storyVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
         }`}
       >
-        <div className="mx-auto max-w-5xl">
+        <div className="mx-auto max-w-6xl">
           <div className="text-center">
             <p className="font-sans text-[11px] uppercase tracking-[0.34em] text-[#B89B72]">How It All Began</p>
             <h2 className="mt-2 font-serif text-4xl sm:text-5xl font-light text-[#1F1D1B]">Our Story</h2>
@@ -597,45 +597,47 @@ export function HomePage({ onShowToast }) {
           7. CAPTURED MOMENTS — MARQUEE RIBBON + INLINE GALLERY GRID
          ================================================================ */}
 
-      {/* Seamless Horizontal Photo Marquee Ribbon (Two Lines: Row 1 Moving Left, Row 2 Moving Right) */}
-      <div className="relative w-full overflow-hidden border-t border-b border-[#1F1D1B]/10 bg-[#F0ECE4]/60 py-4 sm:py-6 space-y-3 sm:space-y-4">
+      {/* Seamless Horizontal Photo Marquee Ribbon (Aligned to max-w-6xl section width) */}
+      <section className="border-t border-b border-[#1F1D1B]/10 bg-[#F0ECE4]/60 px-5 py-6 sm:py-8">
+        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl border border-[#B89B72]/35 bg-[#FAF8F5]/65 py-4 sm:py-5 space-y-3 sm:space-y-4 shadow-[0_12px_36px_rgba(31,29,27,0.04)]">
 
-        {/* Advanced Left-Side Architectural Frame & Gradient Fade */}
-        <div className="pointer-events-none absolute inset-y-0 left-0 z-20 flex items-center">
-          <div className="h-full w-14 sm:w-32 bg-gradient-to-r from-[#F0ECE4] via-[#F0ECE4]/85 to-transparent" />
-          <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-gradient-to-b from-transparent via-[#B89B72] to-transparent shadow-[0_0_12px_rgba(184,155,114,0.35)]" />
-          <div className="absolute left-1.5 top-1/2 -translate-y-1/2 hidden sm:flex flex-col items-center gap-1 opacity-70">
-            <span className="h-1.5 w-1.5 rotate-45 bg-[#B89B72]" />
-            <span className="h-6 w-[1px] bg-[#B89B72]/60" />
-            <span className="h-1.5 w-1.5 rotate-45 bg-[#B89B72]" />
+          {/* Advanced Left-Side Architectural Frame & Gradient Fade */}
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-20 flex items-center">
+            <div className="h-full w-12 sm:w-24 bg-gradient-to-r from-[#FAF8F5] via-[#FAF8F5]/85 to-transparent" />
+            <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-gradient-to-b from-transparent via-[#B89B72] to-transparent shadow-[0_0_12px_rgba(184,155,114,0.35)]" />
+            <div className="absolute left-1.5 top-1/2 -translate-y-1/2 hidden sm:flex flex-col items-center gap-1 opacity-70">
+              <span className="h-1.5 w-1.5 rotate-45 bg-[#B89B72]" />
+              <span className="h-6 w-[1px] bg-[#B89B72]/60" />
+              <span className="h-1.5 w-1.5 rotate-45 bg-[#B89B72]" />
+            </div>
+          </div>
+
+          {/* Advanced Right-Side Architectural Frame & Gradient Fade */}
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-20 flex items-center justify-end">
+            <div className="h-full w-12 sm:w-24 bg-gradient-to-l from-[#FAF8F5] via-[#FAF8F5]/85 to-transparent" />
+            <div className="absolute right-0 top-0 bottom-0 w-[2px] bg-gradient-to-b from-transparent via-[#B89B72] to-transparent shadow-[0_0_12px_rgba(184,155,114,0.35)]" />
+            <div className="absolute right-1.5 top-1/2 -translate-y-1/2 hidden sm:flex flex-col items-center gap-1 opacity-70">
+              <span className="h-1.5 w-1.5 rotate-45 bg-[#B89B72]" />
+              <span className="h-6 w-[1px] bg-[#B89B72]/60" />
+              <span className="h-1.5 w-1.5 rotate-45 bg-[#B89B72]" />
+            </div>
+          </div>
+
+          {/* LINE 1 — Leftward Continuous Movement */}
+          <div className="marquee-track-left items-center gap-3 sm:gap-4">
+            {[...allGalleryPhotos, ...allGalleryPhotos, ...allGalleryPhotos, ...allGalleryPhotos].map((photo, idx) => (
+              <MarqueePhotoCard key={`line1-${photo.id}-${idx}`} photo={photo} />
+            ))}
+          </div>
+
+          {/* LINE 2 — Rightward Continuous Movement */}
+          <div className="marquee-track-right items-center gap-3 sm:gap-4">
+            {[...allGalleryPhotos.slice().reverse(), ...allGalleryPhotos.slice().reverse(), ...allGalleryPhotos.slice().reverse(), ...allGalleryPhotos.slice().reverse()].map((photo, idx) => (
+              <MarqueePhotoCard key={`line2-${photo.id}-${idx}`} photo={photo} />
+            ))}
           </div>
         </div>
-
-        {/* Advanced Right-Side Architectural Frame & Gradient Fade */}
-        <div className="pointer-events-none absolute inset-y-0 right-0 z-20 flex items-center justify-end">
-          <div className="h-full w-14 sm:w-32 bg-gradient-to-l from-[#F0ECE4] via-[#F0ECE4]/85 to-transparent" />
-          <div className="absolute right-0 top-0 bottom-0 w-[2px] bg-gradient-to-b from-transparent via-[#B89B72] to-transparent shadow-[0_0_12px_rgba(184,155,114,0.35)]" />
-          <div className="absolute right-1.5 top-1/2 -translate-y-1/2 hidden sm:flex flex-col items-center gap-1 opacity-70">
-            <span className="h-1.5 w-1.5 rotate-45 bg-[#B89B72]" />
-            <span className="h-6 w-[1px] bg-[#B89B72]/60" />
-            <span className="h-1.5 w-1.5 rotate-45 bg-[#B89B72]" />
-          </div>
-        </div>
-
-        {/* LINE 1 — Leftward Continuous Movement */}
-        <div className="marquee-track-left items-center gap-3 sm:gap-4">
-          {[...allGalleryPhotos, ...allGalleryPhotos, ...allGalleryPhotos, ...allGalleryPhotos].map((photo, idx) => (
-            <MarqueePhotoCard key={`line1-${photo.id}-${idx}`} photo={photo} />
-          ))}
-        </div>
-
-        {/* LINE 2 — Rightward Continuous Movement */}
-        <div className="marquee-track-right items-center gap-3 sm:gap-4">
-          {[...allGalleryPhotos.slice().reverse(), ...allGalleryPhotos.slice().reverse(), ...allGalleryPhotos.slice().reverse(), ...allGalleryPhotos.slice().reverse()].map((photo, idx) => (
-            <MarqueePhotoCard key={`line2-${photo.id}-${idx}`} photo={photo} />
-          ))}
-        </div>
-      </div>
+      </section>
 
       {/* Gallery Grid Section */}
       <section
