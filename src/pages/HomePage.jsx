@@ -36,81 +36,85 @@ import weddingCarsVideo from '../assets/weddingcars.mp4';
 
 /**
  * Baroque 3D Sculpted Gold Scrollwork Cartouche Frame
- * Uses 4-quadrant mirrored baroque C-scrolls, fleur-de-lis crests, side pearls,
- * and layered metallic bevel lighting matching the reference invitation frame.
+ * Airy spacious aperture, 4-quadrant mirrored baroque C-scrolls, fleur-de-lis finials,
+ * soft porcelain center glow, and 3D carved metallic sheen.
  */
 function VintageOrnateFrame({ children }) {
   return (
-    <div className="relative mx-auto mb-7 w-full max-w-[460px] px-10 py-14 text-center sm:px-14 sm:py-16">
+    <div className="relative mx-auto mb-7 w-full max-w-[490px] px-12 py-14 text-center sm:px-16 sm:py-[68px]">
       <svg
         className="pointer-events-none absolute inset-0 h-full w-full"
-        viewBox="0 0 520 290"
+        viewBox="0 0 560 310"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         preserveAspectRatio="xMidYMid meet"
         aria-hidden="true"
       >
         <defs>
-          {/* Antique Champagne-Olive Gold Metallic Gradient */}
+          <radialGradient id="cartoucheCenterGlow" cx="50%" cy="50%" r="48%">
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.95" />
+            <stop offset="70%" stopColor="#FAF6EE" stopOpacity="0.55" />
+            <stop offset="100%" stopColor="#FAF6EE" stopOpacity="0" />
+          </radialGradient>
           <linearGradient id="baroqueGoldBody" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#ECE3C5" />
-            <stop offset="28%" stopColor="#BEB080" />
-            <stop offset="55%" stopColor="#E6DCBA" />
-            <stop offset="80%" stopColor="#9C8F62" />
-            <stop offset="100%" stopColor="#D6CAA1" />
+            <stop offset="0%" stopColor="#F2E9CA" />
+            <stop offset="28%" stopColor="#C2B484" />
+            <stop offset="55%" stopColor="#EAE0BE" />
+            <stop offset="82%" stopColor="#9E9062" />
+            <stop offset="100%" stopColor="#DCD0A6" />
           </linearGradient>
           <linearGradient id="baroqueGoldHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#FFFDF5" stopOpacity="0.9" />
-            <stop offset="100%" stopColor="#D8CCA2" stopOpacity="0.25" />
+            <stop offset="0%" stopColor="#FFFDF7" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#DFD3A9" stopOpacity="0.2" />
           </linearGradient>
           <filter id="baroqueRelief" x="-8%" y="-8%" width="116%" height="116%">
-            <feDropShadow dx="0.8" dy="1.8" stdDeviation="1.4" floodColor="#5C5236" floodOpacity="0.42" />
+            <feDropShadow dx="0.8" dy="1.8" stdDeviation="1.5" floodColor="#5C5236" floodOpacity="0.38" />
           </filter>
 
-          {/* Single Baroque Quadrant (Top-Left relative to center 260,145) */}
+          {/* Single Baroque Quadrant (Top-Left relative to center 280,155) */}
           <g id="baroqueQuad">
             {/* Primary Sweeping Arch Scroll */}
             <path
-              d="M 0 -92 C -46 -92, -62 -118, -104 -116 C -144 -114, -158 -84, -148 -68 C -140 -55, -124 -60, -128 -72 C -131 -80, -140 -78, -138 -70"
+              d="M 0 -98 C -52 -98, -72 -128, -122 -126 C -168 -124, -184 -92, -172 -74 C -162 -60, -144 -65, -148 -78 C -152 -87, -162 -84, -160 -75"
               strokeWidth="4.6"
               strokeLinecap="round"
             />
             {/* Secondary Outer Shoulder Curl */}
             <path
-              d="M -144 -102 C -174 -110, -204 -92, -202 -62 C -200 -36, -172 -24, -162 -40 C -154 -52, -166 -62, -174 -52"
+              d="M -166 -110 C -198 -118, -230 -98, -228 -66 C -226 -38, -196 -25, -184 -42 C -175 -55, -188 -66, -197 -55"
               strokeWidth="4.2"
               strokeLinecap="round"
             />
             {/* Side Horizontal S-Scroll & Curls */}
             <path
-              d="M -184 -68 C -206 -76, -218 -56, -204 -44 C -194 -36, -184 -44, -192 -52"
+              d="M -208 -72 C -232 -80, -244 -58, -230 -45 C -218 -36, -208 -45, -216 -54"
               strokeWidth="3.2"
               strokeLinecap="round"
             />
             <path
-              d="M -178 -30 C -194 -18, -202 -6, -196 0"
+              d="M -202 -32 C -220 -18, -228 -6, -222 0"
               strokeWidth="3.8"
               strokeLinecap="round"
             />
             {/* Delicate Inner Leaf Flourishes */}
             <path
-              d="M -78 -113 C -70 -92, -88 -82, -104 -90 C -92 -95, -84 -103, -78 -113 Z"
+              d="M -90 -122 C -82 -100, -102 -89, -120 -98 C -106 -103, -97 -112, -90 -122 Z"
               fill="currentColor"
               strokeWidth="1.2"
             />
             <path
-              d="M -28 -96 C -38 -110, -56 -110, -64 -96 C -50 -96, -38 -94, -28 -96 Z"
+              d="M -34 -102 C -46 -118, -66 -118, -76 -102 C -60 -102, -46 -100, -34 -102 Z"
               fill="currentColor"
               strokeWidth="1.2"
             />
             {/* Outer Tiny Scroll Tendrils */}
             <path
-              d="M -126 -114 C -122 -128, -106 -130, -104 -120"
+              d="M -146 -124 C -142 -139, -124 -141, -122 -130"
               strokeWidth="2.4"
               strokeLinecap="round"
             />
             <path
-              d="M -202 -78 C -218 -84, -226 -72, -216 -64"
+              d="M -228 -84 C -244 -90, -252 -77, -242 -68"
               strokeWidth="2.4"
               strokeLinecap="round"
             />
@@ -119,64 +123,65 @@ function VintageOrnateFrame({ children }) {
           {/* Top Royal Fleur-de-Lis Finial Crest */}
           <g id="baroqueCrest">
             <path
-              d="M 0 -132 C 8 -116, 12 -102, 0 -90 C -12 -102, -8 -116, 0 -132 Z"
+              d="M 0 -142 C 9 -124, 13 -109, 0 -96 C -13 -109, -9 -124, 0 -142 Z"
               fill="currentColor"
               strokeWidth="1.4"
             />
             <path
-              d="M -4 -98 C -18 -112, -32 -106, -26 -94 C -20 -86, -8 -90, -4 -96"
+              d="M -4 -105 C -20 -120, -35 -114, -29 -100 C -22 -91, -9 -96, -4 -102"
               strokeWidth="3.2"
               strokeLinecap="round"
             />
             <path
-              d="M 4 -98 C 18 -112, 32 -106, 26 -94 C 20 -86, 8 -90, 4 -96"
+              d="M 4 -105 C 20 -120, 35 -114, 29 -100 C 22 -91, 9 -96, 4 -102"
               strokeWidth="3.2"
               strokeLinecap="round"
             />
-            <circle cx="0" cy="-94" r="3.8" fill="currentColor" />
+            <circle cx="0" cy="-100" r="4" fill="currentColor" />
           </g>
         </defs>
 
-        {/* Subtle Ambient Parchment Sparkle Dots */}
-        <g fill="#C9BFA2" opacity="0.32">
-          <circle cx="48" cy="46" r="1.6" />
-          <circle cx="474" cy="52" r="1.4" />
-          <circle cx="38" cy="242" r="1.5" />
-          <circle cx="482" cy="238" r="1.7" />
-          <circle cx="155" cy="22" r="1.2" />
-          <circle cx="372" cy="266" r="1.3" />
+        {/* Soft Luminous Parchment Halo Behind Center Date */}
+        <ellipse cx="280" cy="155" rx="195" ry="96" fill="url(#cartoucheCenterGlow)" />
+
+        {/* Subtle Ambient Sparkle Dots */}
+        <g fill="#C9BFA2" opacity="0.38">
+          <circle cx="48" cy="48" r="1.6" />
+          <circle cx="514" cy="54" r="1.5" />
+          <circle cx="40" cy="260" r="1.5" />
+          <circle cx="520" cy="256" r="1.7" />
+          <circle cx="165" cy="22" r="1.3" />
+          <circle cx="395" cy="288" r="1.4" />
         </g>
 
         {/* Main 3D Relief Gold Scrollwork */}
         <g
-          transform="translate(260, 145)"
+          transform="translate(280, 155)"
           filter="url(#baroqueRelief)"
           stroke="url(#baroqueGoldBody)"
           color="#C2B585"
         >
-          {/* 4 Mirrored Quadrants */}
           <use href="#baroqueQuad" />
           <use href="#baroqueQuad" transform="scale(-1, 1)" />
           <use href="#baroqueQuad" transform="scale(1, -1)" />
           <use href="#baroqueQuad" transform="scale(-1, -1)" />
 
-          {/* Top & Bottom Fleur-de-Lis Crests */}
           <use href="#baroqueCrest" />
           <use href="#baroqueCrest" transform="scale(1, -1)" />
 
           {/* Left & Right Side Stud Medallions */}
-          <circle cx="-204" cy="0" r="4.8" fill="url(#baroqueGoldBody)" strokeWidth="1.5" />
-          <circle cx="204" cy="0" r="4.8" fill="url(#baroqueGoldBody)" strokeWidth="1.5" />
-          <circle cx="-192" cy="0" r="2.2" fill="#FFFDF5" stroke="none" />
-          <circle cx="192" cy="0" r="2.2" fill="#FFFDF5" stroke="none" />
+          <circle cx="-230" cy="0" r="5" fill="url(#baroqueGoldBody)" strokeWidth="1.5" />
+          <circle cx="230" cy="0" r="5" fill="url(#baroqueGoldBody)" strokeWidth="1.5" />
+          <circle cx="-217" cy="0" r="2.2" fill="#FFFDF5" stroke="none" />
+          <circle cx="217" cy="0" r="2.2" fill="#FFFDF5" stroke="none" />
         </g>
 
-        {/* Fine Specular Ivory Highlight Pass for 3D Carved Sheen */}
+        {/* Fine Specular Ivory Highlight Pass */}
         <g
-          transform="translate(260, 144)"
+          transform="translate(280, 154)"
           stroke="url(#baroqueGoldHighlight)"
           color="transparent"
-          opacity="0.72"
+          opacity="0.78"
         >
           <use href="#baroqueQuad" />
           <use href="#baroqueQuad" transform="scale(-1, 1)" />
@@ -378,18 +383,20 @@ export function HomePage({ onShowToast }) {
       <section
         id="blessing"
         ref={blessingRef}
-        className={`relative border-t border-[#1F1D1B]/10 bg-[#FAF8F5] px-5 py-24 transition-all duration-1000 sm:py-28 ${
+        className={`relative overflow-hidden border-t border-[#1F1D1B]/10 bg-gradient-to-b from-[#FAF8F5] via-[#FCFBF8] to-[#F6F1E8] px-5 py-24 transition-all duration-1000 sm:py-28 ${
           blessingVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
         }`}
       >
-        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-12">
+        <GoldDustCanvas intensity={0.25} />
+
+        <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-12">
           {/* Left Column: Signature & Date Frame Above Alazar & Hirut Invitation Portrait (teri.jpg) */}
           <div className="lg:col-span-5 text-center">
-            <div className="mb-6">
-              <p className="font-script text-3xl sm:text-4xl text-[#9A7A49]">
+            <div className="mb-4">
+              <p className="font-script text-4xl sm:text-5xl text-[#9A7A49] drop-shadow-sm">
                 With all our love, {WEDDING_CONFIG.couple.groom} &amp; {WEDDING_CONFIG.couple.bride}
               </p>
-              <p className="mt-1 font-sans text-[11px] uppercase tracking-[0.24em] text-[#8E7D6B]">
+              <p className="mt-1.5 font-sans text-[11px] uppercase tracking-[0.26em] text-[#8E7D6B]">
                 {WEDDING_CONFIG.couple.fullNames}
               </p>
               <p className="mt-1 font-serif text-base text-[#7A6F64]">
@@ -421,80 +428,91 @@ export function HomePage({ onShowToast }) {
             </VintageOrnateFrame>
 
             <TiltCard>
-              <div className="mx-auto max-w-md overflow-hidden rounded-3xl border border-[#B89B72]/35 bg-white shadow-[0_24px_60px_rgba(31,29,27,0.14)]">
-                <img
-                  src={teriPhoto}
-                  alt={`${WEDDING_CONFIG.couple.fullNames} — ${WEDDING_CONFIG.date.ethiopianDisplay}`}
-                  className="block h-auto w-full object-cover"
-                />
+              <div className="relative mx-auto max-w-md rounded-[30px] bg-gradient-to-br from-[#FBF7EF] via-[#EFE3CE] to-[#DECBA9] p-2 shadow-[0_28px_65px_rgba(58,44,28,0.18)]">
+                <div className="overflow-hidden rounded-[22px] border border-[#B89B72]/45 bg-white">
+                  <img
+                    src={teriPhoto}
+                    alt={`${WEDDING_CONFIG.couple.fullNames} — ${WEDDING_CONFIG.date.ethiopianDisplay}`}
+                    className="block h-auto w-full object-cover"
+                  />
+                </div>
               </div>
             </TiltCard>
           </div>
 
-          {/* Right Column: Blessing Invitation Text & Date Frame */}
-          <div className="text-center lg:col-span-7">
-            <p className="font-sans text-xs uppercase tracking-[0.38em] text-[#9A7A49]">
-              &bull; You're Invited &bull; በአክብሮት ተጋብዘዋል &bull;
-            </p>
-
-            <p className="mt-6 font-serif text-xl sm:text-2xl italic leading-relaxed text-[#554E46]">
-              "With Joyful Hearts &amp; Blessings of Our Families"
-            </p>
-            <p className="mt-1.5 font-serif text-base sm:text-lg text-[#7A6F64]">
-              “በደስታ በተሞላ ልብና በቤተሰቦቻችን ምርቃት”
-            </p>
-
-            <h2 className="mt-6 font-serif text-3xl sm:text-4xl font-light text-[#1F1D1B]">
-              Dear Friends &amp; Family
-            </h2>
-            <p className="mt-1 font-serif text-lg sm:text-xl text-[#6E7B68]">
-              የተወደዳችሁ ቤተሰቦቻችንና ወዳጆቻችን
-            </p>
-
-            <div className="mx-auto my-6 flex items-center justify-center gap-3">
-              <span className="h-px w-12 bg-[#B89B72]/40" />
-              <Heart className="h-4 w-4 text-[#B89B72]" />
-              <span className="h-px w-12 bg-[#B89B72]/40" />
-            </div>
-
-            <div className="mx-auto mb-7 max-w-2xl rounded-2xl border border-[#B89B72]/30 bg-[#F0ECE4]/55 px-6 py-5 text-center shadow-sm">
-              <p className="font-serif text-base sm:text-lg leading-relaxed text-[#1F1D1B]">
-                ስለዚህ ከእንግዲህ ሁለት አይደሉም፣ ነገር ግን አንድ ሥጋ ናቸው፡፡
-                <br />
-                ስለዚህ እግዚአብሔር ያጣመረውን ሰው አይለየው፡፡
-                <span className="mt-1.5 block font-sans text-xs font-semibold tracking-[0.18em] text-[#9A7A49]">
-                  ማቴዎስ 19:6
-                </span>
-              </p>
-              <p className="mt-2.5 font-serif text-sm italic leading-relaxed text-[#6B6259]">
-                (&ldquo;So they are no longer two, but one flesh. Therefore what God has joined together, let no one separate.&rdquo; &mdash; Matthew 19:6)
-              </p>
-            </div>
-
-            <div className="space-y-4 font-sans text-sm sm:text-base leading-relaxed text-[#5C554E] max-w-2xl mx-auto">
-              <p>
-                We are deeply honored to invite you to share in the joy of{' '}
-                <strong className="font-medium text-[#1F1D1B]">{WEDDING_CONFIG.couple.names}</strong>—a
-                weekend celebrating love, cherished traditions, and the start of our forever together.
-              </p>
-              <p>
-                Whether you are traveling across oceans or driving in from down the road, your
-                presence, laughter, and blessings mean the world to us. We have created this
-                space to share our story and every detail you need for an unforgettable weekend.
+          {/* Right Column: Letterpress Parchment Invitation Card */}
+          <div className="lg:col-span-7">
+            <div className="relative rounded-3xl border border-[#B89B72]/30 bg-white/75 px-6 py-10 text-center shadow-[0_24px_60px_rgba(31,29,27,0.05)] backdrop-blur-sm sm:px-10 sm:py-12">
+              <p className="font-sans text-xs uppercase tracking-[0.38em] text-[#9A7A49]">
+                &bull; You're Invited &bull; በአክብሮት ተጋብዘዋል &bull;
               </p>
 
-              {/* Ethiopian Amharic Cultural Invitation Context */}
-              <div className="pt-4 mt-4 border-t border-[#B89B72]/25 space-y-3 font-serif text-base sm:text-lg leading-relaxed text-[#3B3530]">
+              <p className="mt-6 font-serif text-xl sm:text-2xl italic leading-relaxed text-[#554E46]">
+                "With Joyful Hearts &amp; Blessings of Our Families"
+              </p>
+              <p className="mt-1.5 font-serif text-base sm:text-lg text-[#7A6F64]">
+                “በደስታ በተሞላ ልብና በቤተሰቦቻችን ምርቃት”
+              </p>
+
+              <h2 className="mt-6 font-serif text-3xl sm:text-4xl font-light text-[#1F1D1B]">
+                Dear Friends &amp; Family
+              </h2>
+              <p className="mt-1 font-serif text-lg sm:text-xl text-[#6E7B68]">
+                የተወደዳችሁ ቤተሰቦቻችንና ወዳጆቻችን
+              </p>
+
+              <div className="mx-auto my-6 flex items-center justify-center gap-3">
+                <span className="h-px w-12 bg-[#B89B72]/45" />
+                <Heart className="h-4 w-4 text-[#B89B72]" />
+                <span className="h-px w-12 bg-[#B89B72]/45" />
+              </div>
+
+              <div className="mx-auto mb-7 max-w-2xl rounded-2xl border border-[#B89B72]/35 bg-gradient-to-b from-[#FAF6EE] to-[#F3EBE0]/80 px-6 py-5 text-center shadow-sm">
+                <p className="font-serif text-base sm:text-lg leading-relaxed text-[#1F1D1B]">
+                  ስለዚህ ከእንግዲህ ሁለት አይደሉም፣ ነገር ግን አንድ ሥጋ ናቸው፡፡
+                  <br />
+                  ስለዚህ እግዚአብሔር ያጣመረውን ሰው አይለየው፡፡
+                  <span className="mt-1.5 block font-sans text-xs font-semibold tracking-[0.18em] text-[#9A7A49]">
+                    ማቴዎስ 19:6
+                  </span>
+                </p>
+                <p className="mt-2.5 font-serif text-sm italic leading-relaxed text-[#6B6259]">
+                  (&ldquo;So they are no longer two, but one flesh. Therefore what God has joined together, let no one separate.&rdquo; &mdash; Matthew 19:6)
+                </p>
+              </div>
+
+              <div className="space-y-4 font-sans text-sm sm:text-base leading-relaxed text-[#5C554E] max-w-2xl mx-auto">
                 <p>
-                  የ<strong className="font-semibold text-[#1F1D1B]">አላዛርና የሂሩትን</strong> የደስታ ቀን—ፍቅርን፣
-                  የተከበረ ኢትዮጵያዊ ባህላችንን፣ የቤተሰቦቻችንን ምርቃትና የዘለዓለም ሕይወታችንን ጅማሬ
-                  አብራችሁን እንድትካፈሉ በታላቅ አክብሮት እንጋብዛችኋለን፡፡
+                  We are deeply honored to invite you to share in the joy of{' '}
+                  <strong className="font-medium text-[#1F1D1B]">{WEDDING_CONFIG.couple.names}</strong>—a
+                  weekend celebrating love, cherished traditions, and the start of our forever together.
                 </p>
                 <p>
-                  ከባህር ማዶም ሆነ ከአቅራቢያችን ተጉዛችሁ ብትመጡ፣ መገኘታችሁ፣ ደስታችሁና ምርቃታችሁ
-                  ለእኛ እጅግ ታላቅ ዋጋ አለው፡፡ ታሪካችንንና በሐዋሳ ለምናሳልፈው የማይረሳ የሰርግ ቀን
-                  የሚያስፈልጉ ዝርዝሮችን ሁሉ ለማጋራት ይህንን ገጽ አዘጋጅተናል፡፡
+                  Whether you are traveling across oceans or driving in from down the road, your
+                  presence, laughter, and blessings mean the world to us. We have created this
+                  space to share our story and every detail you need for an unforgettable weekend.
                 </p>
+
+                {/* Ornamental Flourish Divider */}
+                <div className="flex items-center justify-center gap-3 pt-2">
+                  <span className="h-px w-12 bg-[#B89B72]/35" />
+                  <span className="h-1.5 w-1.5 rotate-45 bg-[#B89B72]/70" />
+                  <span className="h-px w-12 bg-[#B89B72]/35" />
+                </div>
+
+                {/* Ethiopian Amharic Cultural Invitation Context */}
+                <div className="space-y-3 font-serif text-base sm:text-lg leading-relaxed text-[#3B3530]">
+                  <p>
+                    የ<strong className="font-semibold text-[#1F1D1B]">አላዛርና የሂሩትን</strong> የደስታ ቀን—ፍቅርን፣
+                    የተከበረ ኢትዮጵያዊ ባህላችንን፣ የቤተሰቦቻችንን ምርቃትና የዘለዓለም ሕይወታችንን ጅማሬ
+                    አብራችሁን እንድትካፈሉ በታላቅ አክብሮት እንጋብዛችኋለን፡፡
+                  </p>
+                  <p>
+                    ከባህር ማዶም ሆነ ከአቅራቢያችን ተጉዛችሁ ብትመጡ፣ መገኘታችሁ፣ ደስታችሁና ምርቃታችሁ
+                    ለእኛ እጅግ ታላቅ ዋጋ አለው፡፡ ታሪካችንንና በሐዋሳ ለምናሳልፈው የማይረሳ የሰርግ ቀን
+                    የሚያስፈልጉ ዝርዝሮችን ሁሉ ለማጋራት ይህንን ገጽ አዘጋጅተናል፡፡
+                  </p>
+                </div>
               </div>
             </div>
           </div>
