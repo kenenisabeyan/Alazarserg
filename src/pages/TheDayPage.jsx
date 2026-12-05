@@ -247,9 +247,9 @@ export function TheDayPage({ onNavigate, onOpenRsvp, onShowToast }) {
                   About The Setting
                 </p>
                 <p className="mt-2 font-sans text-sm leading-relaxed text-[#5C554E]">
-                  Set along the serene shores of Lake Hawassa in the heart of Sidama—our lakefront
-                  pavilion blends warm Ethiopian craftsmanship with breezy golden-hour gardens and
-                  panoramic rift valley vistas.
+                  Set in Hawassa near the serene shores of Lake Hawassa in Haik Dar Subcity—Villa Alpha
+                  International Hotel hosts our sacred Covenant Ceremony, cake cutting, and worship
+                  celebration surrounded by lush gardens and Ethiopian hospitality.
                 </p>
               </div>
             </TiltCard>
@@ -265,8 +265,8 @@ export function TheDayPage({ onNavigate, onOpenRsvp, onShowToast }) {
               </div>
               <h3 className="mt-4 font-serif text-2xl text-[#1F1D1B]">Parking &amp; Valet</h3>
               <p className="mt-2 font-sans text-sm leading-relaxed text-[#5C554E]">
-                Complimentary valet is available at the South Arch Entrance. Dedicated golf-cart
-                transfers run continuously from parking to the pavilion for older family members.
+                Complimentary guest parking is available right at Villa Alpha International Hotel in
+                Haik Dar, with attentive hospitality staff welcoming families and elders.
               </p>
             </div>
 
@@ -276,9 +276,9 @@ export function TheDayPage({ onNavigate, onOpenRsvp, onShowToast }) {
               </div>
               <h3 className="mt-4 font-serif text-2xl text-[#1F1D1B]">Gate &amp; Arrival</h3>
               <p className="mt-2 font-sans text-sm leading-relaxed text-[#5C554E]">
-                Please state <strong className="font-medium text-[#1F1D1B]">“{WEDDING_CONFIG.couple.names} Wedding”</strong>{' '}
-                at the lakeside security gate. Welcome ushers will guide you along the floral
-                promenade starting at 1:45 PM.
+                Please mention <strong className="font-medium text-[#1F1D1B]">“{WEDDING_CONFIG.couple.names} Wedding”</strong>{' '}
+                upon arrival at Villa Alpha International Hotel. Ushers will welcome guests ahead
+                of the 9:00 Ethiopian time (3:00 PM) Covenant Ceremony.
               </p>
             </div>
 

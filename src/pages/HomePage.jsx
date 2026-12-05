@@ -23,6 +23,7 @@ import { downloadCalendarInvite } from '../utils/calendar';
 import { copyToClipboard } from '../utils/clipboard';
 import { WEDDING_CONFIG } from '../config/weddingConfig';
 import { STORY_MILESTONES } from '../data/storyData';
+import { SCHEDULES } from '../data/scheduleData';
 
 // Asset images & video
 import heroPhoto from '../assets/keno.jpg';
@@ -462,21 +463,61 @@ export function HomePage({ onShowToast }) {
                 <span className="h-px w-12 bg-[#B89B72]/45" />
               </div>
 
-              <div className="mx-auto mb-7 max-w-2xl rounded-2xl border border-[#B89B72]/35 bg-gradient-to-b from-[#FAF6EE] to-[#F3EBE0]/80 px-6 py-5 text-center shadow-sm">
-                <p className="font-serif text-base sm:text-lg leading-relaxed text-[#1F1D1B]">
-                  ስለዚህ ከእንግዲህ ሁለት አይደሉም፣ ነገር ግን አንድ ሥጋ ናቸው፡፡
-                  <br />
-                  ስለዚህ እግዚአብሔር ያጣመረውን ሰው አይለየው፡፡
-                  <span className="mt-1.5 block font-sans text-xs font-semibold tracking-[0.18em] text-[#9A7A49]">
-                    ማቴዎስ 19:6
-                  </span>
-                </p>
-                <p className="mt-2.5 font-serif text-sm italic leading-relaxed text-[#6B6259]">
-                  (&ldquo;So they are no longer two, but one flesh. Therefore what God has joined together, let no one separate.&rdquo; &mdash; Matthew 19:6)
-                </p>
+              <div className="mx-auto mb-7 max-w-2xl space-y-3 rounded-2xl border border-[#B89B72]/35 bg-gradient-to-b from-[#FAF6EE] to-[#F3EBE0]/80 px-6 py-5 text-center shadow-sm">
+                <div>
+                  <p className="font-serif text-base sm:text-lg leading-relaxed text-[#1F1D1B]">
+                    {WEDDING_CONFIG.scriptureCard.amharic}
+                    <span className="mt-1 block font-sans text-xs font-semibold tracking-[0.18em] text-[#9A7A49]">
+                      {WEDDING_CONFIG.scriptureCard.referenceAm}
+                    </span>
+                  </p>
+                  <p className="mt-1 font-serif text-xs sm:text-sm italic leading-relaxed text-[#6B6259]">
+                    {WEDDING_CONFIG.scriptureCard.english}
+                  </p>
+                </div>
+
+                <div className="mx-auto h-px w-20 bg-[#B89B72]/35" />
+
+                <div>
+                  <p className="font-serif text-base sm:text-lg leading-relaxed text-[#1F1D1B]">
+                    ስለዚህ ከእንግዲህ ሁለት አይደሉም፣ ነገር ግን አንድ ሥጋ ናቸው፡፡
+                    <br />
+                    ስለዚህ እግዚአብሔር ያጣመረውን ሰው አይለየው፡፡
+                    <span className="mt-1 block font-sans text-xs font-semibold tracking-[0.18em] text-[#9A7A49]">
+                      ማቴዎስ 19:6
+                    </span>
+                  </p>
+                  <p className="mt-1 font-serif text-xs sm:text-sm italic leading-relaxed text-[#6B6259]">
+                    (&ldquo;So they are no longer two, but one flesh. Therefore what God has joined together, let no one separate.&rdquo; &mdash; Matthew 19:6)
+                  </p>
+                </div>
               </div>
 
               <div className="space-y-4 font-sans text-sm sm:text-base leading-relaxed text-[#5C554E] max-w-2xl mx-auto">
+                {/* Official Amharic Card Wording */}
+                <div className="rounded-2xl border border-[#B89B72]/30 bg-[#FAF6EE]/85 px-5 py-5 text-center shadow-sm">
+                  <p className="font-serif text-base sm:text-lg leading-relaxed text-[#2D2823]">
+                    የማክበር ሰላምታችንን እያቀረብን የልጃችን{' '}
+                    <strong className="font-semibold text-[#1F1D1B]">አልዓዛር አስደሳች</strong> እና{' '}
+                    <strong className="font-semibold text-[#1F1D1B]">ሂሩት በጢሶ</strong> የሰርግ ቀን
+                    ጌታ ቢፈቅድ እና ብንኖር{' '}
+                    <strong className="font-semibold text-[#6E7B68]">ታህሳስ 11 2019 ዓ.ም</strong>{' '}
+                    ሲሆን የቃልኪዳን እና የኬክ ቁረሳ ፕሮግራማችን ላይ ተገኝተው እግዚአብሔርን ከእኛ ጋር
+                    እንዲያከብሩልን በአክብሮት ጠርተንዎታል።
+                  </p>
+                  <div className="mt-4 border-t border-[#B89B72]/25 pt-3">
+                    <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.26em] text-[#9A7A49]">
+                      {WEDDING_CONFIG.hosts.titleAm} &bull; {WEDDING_CONFIG.hosts.titleEn}
+                    </p>
+                    <p className="mt-1 font-serif text-base sm:text-lg font-medium text-[#1F1D1B]">
+                      {WEDDING_CONFIG.hosts.fatherAm} እና {WEDDING_CONFIG.hosts.motherAm}
+                    </p>
+                    <p className="mt-0.5 font-sans text-xs text-[#6B6259]">
+                      {WEDDING_CONFIG.hosts.parentsEn}
+                    </p>
+                  </div>
+                </div>
+
                 <p>
                   We are deeply honored to invite you to share in the joy of{' '}
                   <strong className="font-medium text-[#1F1D1B]">{WEDDING_CONFIG.couple.names}</strong>—a
@@ -649,7 +690,9 @@ export function HomePage({ onShowToast }) {
                     <p className="mt-1 font-serif text-base text-[#6E7B68] font-medium">
                       {WEDDING_CONFIG.date.ethiopianDisplay}
                     </p>
-                    <p className="mt-1 font-sans text-xs text-[#6B6259]">8:00 (Ethiopian time) &bull; {WEDDING_CONFIG.date.time}</p>
+                    <p className="mt-1 font-sans text-xs text-[#6B6259]">
+                      9:00 – 11:30 Ethiopian time (3:00 PM – 5:30 PM EAT) &bull; Vows &amp; Cake at Villa Alpha
+                    </p>
                   </div>
                 </div>
               </div>
@@ -667,7 +710,7 @@ export function HomePage({ onShowToast }) {
                         {WEDDING_CONFIG.venue.name} &bull; {WEDDING_CONFIG.venue.subTitle}
                       </h3>
                       <p className="mt-1 font-sans text-xs text-[#6B6259]">
-                        {WEDDING_CONFIG.venue.city}, {WEDDING_CONFIG.venue.region} &bull; {WEDDING_CONFIG.venue.country} (ሐዋሳ፣ ሲዳማ • ኢትዮጵያ)
+                        {WEDDING_CONFIG.venue.subcity}, {WEDDING_CONFIG.venue.city}, {WEDDING_CONFIG.venue.region} &bull; {WEDDING_CONFIG.venue.country} (ሀዋሳ፣ ሲዳማ • ኢትዮጵያ)
                       </p>
                     </div>
                   </div>
@@ -726,13 +769,52 @@ export function HomePage({ onShowToast }) {
             </div>
           </div>
 
+          {/* Wedding Card Program (የአጃቢዎች ፕሮግራም) */}
+          <div className="mx-auto mt-16 max-w-4xl rounded-3xl border border-[#B89B72]/35 bg-white/85 p-6 shadow-[0_20px_50px_rgba(31,29,27,0.05)] sm:p-10">
+            <div className="text-center">
+              <p className="font-sans text-[11px] font-semibold uppercase tracking-[0.34em] text-[#9A7A49]">
+                Order of the Day &bull; {WEDDING_CONFIG.date.ethiopianDisplay}
+              </p>
+              <h3 className="mt-2 font-serif text-3xl sm:text-4xl font-light text-[#1F1D1B]">
+                የአጃቢዎች ፕሮግራም
+              </h3>
+              <p className="mt-1 font-sans text-xs uppercase tracking-[0.24em] text-[#7A6F64]">
+                Wedding Day Program &bull; Ethiopian Time (with EAT)
+              </p>
+              <div className="mx-auto mt-4 h-px w-16 bg-[#B89B72]/50" />
+            </div>
+
+            <div className="mt-8 divide-y divide-[#B89B72]/20">
+              {SCHEDULES.sunday.events.map((item) => (
+                <div
+                  key={item.time + item.amharicTitle}
+                  className="flex flex-col gap-1.5 py-4 sm:flex-row sm:items-center sm:justify-between sm:gap-6"
+                >
+                  <div className="flex items-center gap-3 shrink-0">
+                    <span className="inline-flex items-center rounded-full border border-[#B89B72]/40 bg-[#FAF6EE] px-3.5 py-1 font-sans text-xs font-semibold tracking-wider text-[#8E744A] tabular-nums">
+                      {item.time}
+                    </span>
+                  </div>
+                  <div className="sm:text-right">
+                    <p className="font-serif text-lg sm:text-xl font-medium text-[#1F1D1B]">
+                      {item.amharicTitle}
+                    </p>
+                    <p className="font-sans text-xs text-[#6B6259]">
+                      {item.title.split('•')[1]?.trim() || item.location}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          </div>
+
           {/* Interactive Hawassa Venue Map */}
-          <div id="hawassa-map" className="mx-auto mt-14 max-w-3xl">
+          <div id="hawassa-map" className="mx-auto mt-12 max-w-4xl">
             <InteractiveVenueMap onCopyAddress={handleCopyVenueAddress} />
           </div>
 
           {/* Direct Couple Contact & Assistance Cards */}
-          <div className="mx-auto mt-8 max-w-3xl">
+          <div className="mx-auto mt-8 max-w-4xl">
             <CoupleContacts variant="card" onShowToast={onShowToast} />
           </div>
         </div>

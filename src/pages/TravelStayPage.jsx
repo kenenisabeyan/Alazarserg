@@ -94,8 +94,8 @@ export function TravelStayPage({ onNavigate, onOpenRsvp, onShowToast }) {
               Curated Accommodations
             </h2>
             <p className="mx-auto mt-3 max-w-xl font-sans text-sm text-[#615951]">
-              We have reserved room blocks and preferred courtesy rates at Haile Resort Hawassa and
-              partner hotels in Hawassa and Addis Ababa.
+              We have curated accommodations near Villa Alpha International Hotel and across
+              Hawassa and Addis Ababa for traveling friends and family.
             </p>
           </div>
 
@@ -272,7 +272,7 @@ export function TravelStayPage({ onNavigate, onOpenRsvp, onShowToast }) {
             <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 md:grid-cols-4">
               {[
                 { title: 'Ethiopian E-Visa', desc: 'Apply easily online at evisa.gov.et prior to your flight departure.' },
-                { title: 'Local Currency', desc: 'Ethiopian Birr (ETB). Cards widely accepted at Haile Resort & hotels.' },
+                { title: 'Local Currency', desc: 'Ethiopian Birr (ETB). Cards & mobile payments accepted across major Hawassa hotels.' },
                 { title: 'SIM Cards & WiFi', desc: 'High-speed 4G/5G Ethio Telecom e-SIMs or physical SIMs available at airport arrival.' },
                 { title: 'Mild Spring Climate', desc: 'Daytime 24°C / 75°F. Cool lakeside breezes in evenings (14°C / 57°F).' }
               ].map((tip) => (
