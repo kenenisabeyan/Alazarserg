@@ -1,27 +1,33 @@
 /**
- * Story Milestones & Timeline Data
+ * Story Milestones & Timeline Data (Bilingual English + Authentic Ethiopian Amharic)
  */
 export const STORY_MILESTONES = [
   {
     variant: 'met',
     year: 'Chapter I',
     title: 'A Serendipitous Coffee',
+    amharicTitle: 'ያልታሰበው የቡና ቀጠሮ',
     location: 'Addis Ababa • 2023',
-    text: 'What began as a brief afternoon conversation over freshly poured buna turned into four effortless hours—and the quiet certainty that something extraordinary had started.'
+    text: 'What began as a brief afternoon conversation over freshly poured buna turned into four effortless hours—and the quiet certainty that something extraordinary had started.',
+    amharicText: 'በአንድ ከሰዓት በአዲስ አበባ ትኩስ ቡና እየጠጣን የተጀመረው አጭር ጨዋታ ወደ አራት ሰዓታት የዘለቀ ጣፋጭ ወግ ተቀይሮ፣ ልባችን ግን ልዩ ነገር እንደተጀመረ ወዲያውኑ አወቀ፡፡'
   },
   {
     variant: 'trip',
     year: 'Chapter II',
     title: 'Golden Shores & Shared Dreams',
+    amharicTitle: 'የላንጋኖ ዳርቻና የጋራ ህልሞች',
     location: 'Lake Langano • 2024',
-    text: 'From weekend road trips through the Great Rift Valley to late-night laughter under starlit skies, every journey together felt like coming home.'
+    text: 'From weekend road trips through the Great Rift Valley to late-night laughter under starlit skies, every journey together felt like coming home.',
+    amharicText: 'በታላቁ ስምጥ ሸለቆ ካደረግናቸው የጉዞ ትዝታዎች ጀምሮ በከዋክብት ሥር እስካሳለፍናቸው የደስታ ምሽቶች ድረስ፣ አብረን የተጓዝንበት እያንዳንዱ እርምጃ ወደ ቤታችን እንደመመለስ ያህል ነበር፡፡'
   },
   {
     variant: 'proposal',
     year: 'Chapter III',
     title: 'Forever Begins',
+    amharicTitle: 'የዘለዓለም ቃል ኪዳን',
     location: 'Hawassa Sunset • 2026',
-    text: 'At sunset overlooking the calm waters of Lake Hawassa, surrounded by soft candlelight and heartfelt promises, we said yes to a lifetime side by side.'
+    text: 'At sunset overlooking the calm waters of Lake Hawassa, surrounded by soft candlelight and heartfelt promises, we said yes to a lifetime side by side.',
+    amharicText: 'በሐዋሳ ሐይቅ ዳርቻ ፀሐይ ስትጠልቅ፣ በሚያምር የሻማ ብርሃንና በልብ ቃል ኪዳን ተከበን፣ ዕድሜ ልካችንን አብረን ለመኖር እሺ ተባባልን፡፡'
   }
 ];
 

@@ -198,7 +198,7 @@ export function HomePage({ onShowToast }) {
 
         <div className="relative z-20 mx-auto max-w-3xl px-4">
           <p className="font-sans text-[11px] font-medium uppercase tracking-[0.42em] text-[#E8D4AE] drop-shadow-sm">
-            A Celebration of Love
+            A Celebration of Love &bull; የፍቅርና የቃል ኪዳን በዓል
           </p>
 
           <h1 className="mt-4 font-serif text-5xl font-light tracking-[0.08em] sm:text-7xl md:text-8xl drop-shadow-md">
@@ -211,6 +211,9 @@ export function HomePage({ onShowToast }) {
 
           <p className="mt-4 font-serif text-sm sm:text-xl italic tracking-wider text-[#F2EAE0] drop-shadow-sm">
             {WEDDING_CONFIG.couple.tagline}
+          </p>
+          <p className="mt-1.5 font-serif text-xs sm:text-base tracking-wide text-[#E8D4AE]/90 drop-shadow-sm">
+            የፍቅር፣ የባህልና የዘለዓለም ቃል ኪዳን በዓል
           </p>
 
           {/* Quick-Access Date & Hawassa Location Pills */}
@@ -260,16 +263,22 @@ export function HomePage({ onShowToast }) {
       >
         <div className="mx-auto max-w-3xl text-center">
           <p className="font-sans text-xs uppercase tracking-[0.38em] text-[#9A7A49]">
-            &bull; You're Invited &bull;
+            &bull; You're Invited &bull; በአክብሮት ተጋብዘዋል &bull;
           </p>
 
           <p className="mt-6 font-serif text-xl sm:text-2xl italic leading-relaxed text-[#554E46]">
             "With Joyful Hearts &amp; Blessings of Our Families"
           </p>
+          <p className="mt-1.5 font-serif text-base sm:text-lg text-[#7A6F64]">
+            “በደስታ በተሞላ ልብና በቤተሰቦቻችን ምርቃት”
+          </p>
 
           <h2 className="mt-6 font-serif text-3xl sm:text-4xl font-light text-[#1F1D1B]">
             Dear Friends &amp; Family
           </h2>
+          <p className="mt-1 font-serif text-lg sm:text-xl text-[#6E7B68]">
+            የተወደዳችሁ ቤተሰቦቻችንና ወዳጆቻችን
+          </p>
 
           <div className="mx-auto my-6 flex items-center justify-center gap-3">
             <span className="h-px w-12 bg-[#B89B72]/40" />
@@ -321,6 +330,9 @@ export function HomePage({ onShowToast }) {
           <p className="mt-8 font-script text-4xl text-[#9A7A49]">
             With all our love, {WEDDING_CONFIG.couple.groom} &amp; {WEDDING_CONFIG.couple.bride}
           </p>
+          <p className="mt-1 font-serif text-base text-[#7A6F64]">
+            ከሙሉ ፍቅራችን ጋር፣ አላዛር እና ሰርግ
+          </p>
 
           <VintageOrnateFrame>
             <p className="font-sans text-[11px] uppercase tracking-[0.34em] text-[#9E7E49]">
@@ -351,28 +363,32 @@ export function HomePage({ onShowToast }) {
       >
         <div className="mx-auto max-w-3xl text-center">
           <p className="font-script text-4xl text-[#B89B72] sm:text-5xl">The Date</p>
+          <p className="mt-1 font-serif text-base text-[#7A6F64]">ዕለተ ሰርጉ</p>
           <p className="mt-2 inline-flex items-center gap-2 font-sans text-xs uppercase tracking-[0.28em] text-[#7A6F64]">
             <Sparkles className="h-3.5 w-3.5 text-[#B89B72]" />
             Scratch the gold foil to reveal
             <Sparkles className="h-3.5 w-3.5 text-[#B89B72]" />
           </p>
+          <p className="mt-1 font-serif text-xs text-[#8E7D6B]">
+            ዕለቱን ለማየት ወርቁን ይፋቁ
+          </p>
 
           <div className="mt-10 flex flex-wrap items-center justify-center gap-5 sm:gap-8">
             <GoldScratchCard
               value={WEDDING_CONFIG.date.day}
-              label="Day"
+              label="Day • ቀን"
               forceRevealed={forceRevealAll}
               onReveal={() => setRevealedCount((c) => c + 1)}
             />
             <GoldScratchCard
               value={WEDDING_CONFIG.date.month}
-              label="Month"
+              label="Month • ወር"
               forceRevealed={forceRevealAll}
               onReveal={() => setRevealedCount((c) => c + 1)}
             />
             <GoldScratchCard
               value={WEDDING_CONFIG.date.year}
-              label="Year"
+              label="Year • ዓ.ም"
               forceRevealed={forceRevealAll}
               onReveal={() => setRevealedCount((c) => c + 1)}
             />
@@ -385,12 +401,12 @@ export function HomePage({ onShowToast }) {
                 onClick={() => { setForceRevealAll(true); setRevealedCount(3); }}
                 className="font-sans text-[11px] uppercase tracking-[0.24em] text-[#9A7A49] underline decoration-[#B89B72]/50 underline-offset-4 transition hover:text-[#1F1D1B]"
               >
-                Or tap here to reveal all
+                Or tap here to reveal all &bull; ወይም ሁሉንም ለማየት እዚህ ይጫኑ
               </button>
             ) : (
               <span className="inline-flex items-center gap-2 rounded-full bg-[#FAF8F5] px-4 py-1.5 font-serif text-sm italic text-[#6E5736] shadow-sm animate-fade-in">
                 <Star className="h-3.5 w-3.5 fill-[#B89B72] text-[#B89B72]" />
-                Save the Date &mdash; Saturday, {WEDDING_CONFIG.date.display}
+                Save the Date &mdash; {WEDDING_CONFIG.date.weekday}, {WEDDING_CONFIG.date.display} ({WEDDING_CONFIG.date.ethiopianDisplay})
               </span>
             )}
           </div>
