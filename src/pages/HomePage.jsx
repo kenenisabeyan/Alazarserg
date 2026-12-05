@@ -302,6 +302,20 @@ export function HomePage({ onShowToast }) {
               presence, laughter, and blessings mean the world to us. We have created this
               space to share our story and every detail you need for an unforgettable weekend.
             </p>
+
+            {/* Ethiopian Amharic Cultural Invitation Context */}
+            <div className="pt-4 mt-4 border-t border-[#B89B72]/25 space-y-3 font-serif text-base sm:text-lg leading-relaxed text-[#3B3530]">
+              <p>
+                የ<strong className="font-semibold text-[#1F1D1B]">አላዛርና የሰርግን</strong> የደስታ ቀን—ፍቅርን፣
+                የተከበረ ኢትዮጵያዊ ባህላችንን፣ የቤተሰቦቻችንን ምርቃትና የዘለዓለም ሕይወታችንን ጅማሬ
+                አብራችሁን እንድትካፈሉ በታላቅ አክብሮት እንጋብዛችኋለን፡፡
+              </p>
+              <p>
+                ከባህር ማዶም ሆነ ከአቅራቢያችን ተጉዛችሁ ብትመጡ፣ መገኘታችሁ፣ ደስታችሁና ምርቃታችሁ
+                ለእኛ እጅግ ታላቅ ዋጋ አለው፡፡ ታሪካችንንና በሐዋሳ ለምናሳልፈው የማይረሳ የሰርግ ቀን
+                የሚያስፈልጉ ዝርዝሮችን ሁሉ ለማጋራት ይህንን ገጽ አዘጋጅተናል፡፡
+              </p>
+            </div>
           </div>
 
           <p className="mt-8 font-script text-4xl text-[#9A7A49]">
