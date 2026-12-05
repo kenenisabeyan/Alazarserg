@@ -561,45 +561,10 @@ export function HomePage({ onShowToast }) {
       </section>
 
       {/* ================================================================
-          6. OUR STORY
+          INTERLUDE — TWO-LINE PHOTO MARQUEE RIBBON (BETWEEN THE DAY & OUR STORY)
          ================================================================ */}
-      <section
-        id="our-story"
-        ref={storyRef}
-        className={`relative border-t border-[#1F1D1B]/10 bg-[#F0ECE4]/60 px-5 py-24 transition-all duration-1000 sm:py-28 ${
-          storyVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-        }`}
-      >
-        <div className="mx-auto max-w-6xl">
-          <div className="text-center">
-            <p className="font-sans text-[11px] uppercase tracking-[0.34em] text-[#B89B72]">How It All Began</p>
-            <h2 className="mt-2 font-serif text-4xl sm:text-5xl font-light text-[#1F1D1B]">Our Story</h2>
-            <div className="mx-auto mt-4 h-px w-16 bg-[#B89B72]/50" />
-          </div>
-
-          <div className="mt-16 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
-            {STORY_MILESTONES.map((item) => (
-              <TiltCard key={item.title} className="group">
-                <StoryArtwork variant={item.variant} />
-                <div className="mt-6 px-2 text-center">
-                  <p className="font-sans text-[10px] font-medium uppercase tracking-[0.26em] text-[#8E7D6B]">{item.location}</p>
-                  <p className="mt-1 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-[#B89B72]">{item.year}</p>
-                  <h3 className="mt-2 font-serif text-2xl text-[#1F1D1B]">{item.title}</h3>
-                  <p className="mt-2.5 font-sans text-sm leading-relaxed text-[#5C554E]">{item.text}</p>
-                </div>
-              </TiltCard>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================
-          7. CAPTURED MOMENTS — MARQUEE RIBBON + INLINE GALLERY GRID
-         ================================================================ */}
-
-      {/* Seamless Horizontal Photo Marquee Ribbon (Aligned to max-w-6xl section width) */}
-      <section className="border-t border-b border-[#1F1D1B]/10 bg-[#F0ECE4]/60 px-5 py-6 sm:py-8">
-        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl border border-[#B89B72]/35 bg-[#FAF8F5]/65 py-4 sm:py-5 space-y-3 sm:space-y-4 shadow-[0_12px_36px_rgba(31,29,27,0.04)]">
+      <section className="border-t border-[#1F1D1B]/10 bg-[#FAF8F5] px-5 py-8 sm:py-10">
+        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl border border-[#B89B72]/35 bg-[#F0ECE4]/55 py-4 sm:py-5 space-y-3 sm:space-y-4 shadow-[0_12px_36px_rgba(31,29,27,0.04)]">
 
           {/* Advanced Left-Side Architectural Frame & Gradient Fade */}
           <div className="pointer-events-none absolute inset-y-0 left-0 z-20 flex items-center">
@@ -639,11 +604,46 @@ export function HomePage({ onShowToast }) {
         </div>
       </section>
 
-      {/* Gallery Grid Section */}
+      {/* ================================================================
+          6. OUR STORY
+         ================================================================ */}
+      <section
+        id="our-story"
+        ref={storyRef}
+        className={`relative border-t border-[#1F1D1B]/10 bg-[#F0ECE4]/60 px-5 py-24 transition-all duration-1000 sm:py-28 ${
+          storyVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
+        }`}
+      >
+        <div className="mx-auto max-w-6xl">
+          <div className="text-center">
+            <p className="font-sans text-[11px] uppercase tracking-[0.34em] text-[#B89B72]">How It All Began</p>
+            <h2 className="mt-2 font-serif text-4xl sm:text-5xl font-light text-[#1F1D1B]">Our Story</h2>
+            <div className="mx-auto mt-4 h-px w-16 bg-[#B89B72]/50" />
+          </div>
+
+          <div className="mt-16 grid grid-cols-1 gap-10 md:grid-cols-3 md:gap-8">
+            {STORY_MILESTONES.map((item) => (
+              <TiltCard key={item.title} className="group">
+                <StoryArtwork variant={item.variant} />
+                <div className="mt-6 px-2 text-center">
+                  <p className="font-sans text-[10px] font-medium uppercase tracking-[0.26em] text-[#8E7D6B]">{item.location}</p>
+                  <p className="mt-1 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-[#B89B72]">{item.year}</p>
+                  <h3 className="mt-2 font-serif text-2xl text-[#1F1D1B]">{item.title}</h3>
+                  <p className="mt-2.5 font-sans text-sm leading-relaxed text-[#5C554E]">{item.text}</p>
+                </div>
+              </TiltCard>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================
+          7. CAPTURED MOMENTS — INLINE GALLERY GRID
+         ================================================================ */}
       <section
         id="gallery"
         ref={galleryRef}
-        className={`relative bg-[#FAF8F5] px-5 py-20 transition-all duration-1000 sm:py-24 ${
+        className={`relative border-t border-[#1F1D1B]/10 bg-[#FAF8F5] px-5 py-20 transition-all duration-1000 sm:py-24 ${
           galleryVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
         }`}
       >
