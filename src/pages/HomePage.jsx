@@ -508,36 +508,27 @@ export function HomePage({ onShowToast }) {
                 </div>
 
                 <p>
-                  We are deeply honored to invite you to share in the joy of{' '}
-                  <strong className="font-medium text-[#1F1D1B]">{WEDDING_CONFIG.couple.names}</strong>—a
-                  weekend celebrating love, cherished traditions, and the start of our forever together.
-                </p>
-                <p>
-                  Whether you are traveling across oceans or driving in from down the road, your
-                  presence, laughter, and blessings mean the world to us. We have created this
-                  space to share our story and every detail you need for an unforgettable weekend.
+                  With heartfelt joy, we invite you to celebrate{' '}
+                  <strong className="font-medium text-[#1F1D1B]">{WEDDING_CONFIG.couple.names}</strong> in
+                  Hawassa—honoring love, cherished traditions, family blessings, and the start of our
+                  forever. Whether near or far, your presence and prayers mean the world to us; here
+                  you&apos;ll find our story and every detail for our special day.
                 </p>
 
                 {/* Ornamental Flourish Divider */}
-                <div className="flex items-center justify-center gap-3 pt-2">
+                <div className="flex items-center justify-center gap-3 pt-1">
                   <span className="h-px w-12 bg-[#B89B72]/35" />
                   <span className="h-1.5 w-1.5 rotate-45 bg-[#B89B72]/70" />
                   <span className="h-px w-12 bg-[#B89B72]/35" />
                 </div>
 
                 {/* Ethiopian Amharic Cultural Invitation Context */}
-                <div className="space-y-3 font-serif text-base sm:text-lg leading-relaxed text-[#3B3530]">
-                  <p>
-                    የ<strong className="font-semibold text-[#1F1D1B]">አላዛርና የሂሩትን</strong> የደስታ ቀን—ፍቅርን፣
-                    የተከበረ ኢትዮጵያዊ ባህላችንን፣ የቤተሰቦቻችንን ምርቃትና የዘለዓለም ሕይወታችንን ጅማሬ
-                    አብራችሁን እንድትካፈሉ በታላቅ አክብሮት እንጋብዛችኋለን፡፡
-                  </p>
-                  <p>
-                    ከባህር ማዶም ሆነ ከአቅራቢያችን ተጉዛችሁ ብትመጡ፣ መገኘታችሁ፣ ደስታችሁና ምርቃታችሁ
-                    ለእኛ እጅግ ታላቅ ዋጋ አለው፡፡ ታሪካችንንና በሐዋሳ ለምናሳልፈው የማይረሳ የሰርግ ቀን
-                    የሚያስፈልጉ ዝርዝሮችን ሁሉ ለማጋራት ይህንን ገጽ አዘጋጅተናል፡፡
-                  </p>
-                </div>
+                <p className="font-serif text-base sm:text-lg leading-relaxed text-[#3B3530]">
+                  የ<strong className="font-semibold text-[#1F1D1B]">አላዛርና የሂሩትን</strong> የደስታ ቀን—ፍቅርን፣
+                  ኢትዮጵያዊ ባህላችንን፣ የቤተሰቦቻችንን ምርቃትና የዘለዓለም ሕይወታችንን ጅማሬ አብራችሁን
+                  እንድትካፈሉ በአክብሮት እንጋብዛችኋለን። ከሩቅም ሆነ ከቅርብ መገኘታችሁና ምርቃታችሁ ለእኛ
+                  ታላቅ ዋጋ አለው፤ የሐዋሳ የሰርግ ቀናችንን ዝርዝሮች ሁሉ እዚህ ያገኛሉ።
+                </p>
               </div>
             </div>
           </div>
