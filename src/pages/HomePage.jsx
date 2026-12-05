@@ -294,6 +294,75 @@ export function HomePage({ onShowToast }) {
             With all our love, {WEDDING_CONFIG.couple.groom} &amp; {WEDDING_CONFIG.couple.bride}
           </p>
 
+          {/* Integrated Traditional Amharic Wedding Invitation Card */}
+          <div
+            className="relative mx-auto mt-12 max-w-2xl overflow-hidden rounded-3xl border border-[#B89B72]/45 bg-gradient-to-b from-[#FAF6EE] via-[#F6EFE2] to-[#EFE5D4] px-6 py-9 text-center shadow-[0_18px_45px_rgba(31,29,27,0.06)] sm:px-12 sm:py-11"
+            style={{ fontFamily: '"Noto Serif Ethiopic", "Cormorant Garamond", serif' }}
+          >
+            {/* Subtle Left & Right Ethiopian Filigree Diamond Borders */}
+            <div className="pointer-events-none absolute inset-y-6 left-2.5 flex flex-col items-center justify-between opacity-45">
+              <span className="h-2.5 w-2.5 rotate-45 border border-[#7C2D2D]" />
+              <span className="h-full w-[1px] my-2 bg-gradient-to-b from-[#7C2D2D]/60 via-[#B89B72]/40 to-[#7C2D2D]/60" />
+              <span className="h-2.5 w-2.5 rotate-45 border border-[#7C2D2D]" />
+            </div>
+            <div className="pointer-events-none absolute inset-y-6 right-2.5 flex flex-col items-center justify-between opacity-45">
+              <span className="h-2.5 w-2.5 rotate-45 border border-[#7C2D2D]" />
+              <span className="h-full w-[1px] my-2 bg-gradient-to-b from-[#7C2D2D]/60 via-[#B89B72]/40 to-[#7C2D2D]/60" />
+              <span className="h-2.5 w-2.5 rotate-45 border border-[#7C2D2D]" />
+            </div>
+
+            {/* Scripture Header */}
+            <div className="space-y-1 text-sm sm:text-base font-semibold leading-relaxed text-[#1F1D1B]">
+              <p>ስለዚህ ከእንግዲህ ሁለት አይደሉም፣ ነገር ግን አንድ ሥጋ ናቸው፡፡</p>
+              <p>ስለዚህ እግዚአብሔር ያጣመረውን ሰው አይለየው፡፡</p>
+              <p className="pt-0.5 text-xs sm:text-sm font-bold tracking-wide text-[#5C554E]">
+                ማቴዎስ 19:6
+              </p>
+            </div>
+
+            <div className="mx-auto my-5 h-px w-20 bg-[#B89B72]/45" />
+
+            {/* Salutation */}
+            <p className="text-sm sm:text-base font-medium text-[#3A3530]">
+              የማክበር ሰላምታችንን እያቀረብን የልጆቻችን
+            </p>
+
+            {/* Highlighted Couple Names */}
+            <div className="my-4 space-y-1 text-lg sm:text-xl font-bold text-[#7C2D2D]">
+              <p>የአቶ ናትናኤል ደምሴ</p>
+              <p className="text-base font-semibold">እና</p>
+              <p>የወ/ሪት ቤተልሄም አበበ</p>
+            </div>
+
+            {/* Invitation Body */}
+            <div className="mx-auto max-w-xl space-y-2 text-xs sm:text-sm leading-loose text-[#2E2A26]">
+              <p>የሰርግ ስነ-ስርአት የሚፈፀመው ቅዳሜ ጥር 50 2017 ዓ.ም. ስለሆነ</p>
+              <p>በዚህ ዕለት ከቀኑ 6:00 ሰዓት ላይ በ ______________________</p>
+              <p>በምናዘጋጀው የቃል ኪዳን እና የምሳ ግብዣ</p>
+              <p>ከ _________________________ ጋር ተገኝተው</p>
+              <p>የደስታችን ተካፋይ ይሆኑ ዘንድ በአክብሮት ጠርተንዎታል፡፡</p>
+            </div>
+
+            {/* Card Footer: Address (Left) & Host Signature (Right) */}
+            <div className="mt-8 grid grid-cols-1 gap-6 border-t border-[#B89B72]/30 pt-6 text-xs sm:grid-cols-2 sm:text-sm">
+              <div className="text-left space-y-1 text-[#2E2A26]">
+                <p className="font-semibold text-[#5C554E]">አድራሻ</p>
+                <p className="font-medium">ቦሌ፣ ስካይ ላይት ሆቴል</p>
+                <p className="pt-2 text-[11px] sm:text-xs text-[#6B6259]">
+                  የጥሪ ካርድ እንዳይለይዎት
+                </p>
+              </div>
+
+              <div className="text-left sm:text-right space-y-1 text-[#2E2A26]">
+                <p className="font-bold text-[#7C2D2D] underline underline-offset-4">
+                  ጥሪ አክባሪዎ
+                </p>
+                <p className="font-medium pt-0.5">የአቶ ናትናኤል ደምሴ</p>
+                <p className="font-medium">የወ/ሪት ቤተልሄም አበበ</p>
+              </div>
+            </div>
+          </div>
+
           <VintageOrnateFrame>
             <p className="font-sans text-[11px] uppercase tracking-[0.34em] text-[#9E7E49]">
               {WEDDING_CONFIG.date.weekday}
