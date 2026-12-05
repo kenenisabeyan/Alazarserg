@@ -575,7 +575,7 @@ export function HomePage({ onShowToast }) {
               ].map((unit, idx) => (
                 <div
                   key={unit.label}
-                  className="relative flex flex-col items-center rounded-2xl border border-[#D4B47C]/25 bg-black/35 py-5 px-2.5 backdrop-blur-md transition-colors hover:border-[#D4B47C]/55 sm:py-8 sm:px-3"
+                  className="relative flex flex-col items-center border border-[#D4B47C]/30 bg-black/35 py-5 px-2.5 backdrop-blur-md transition-colors hover:border-[#D4B47C]/60 sm:py-8 sm:px-3"
                 >
                   <span className="font-serif text-4xl sm:text-5xl xl:text-[3.5rem] font-light leading-none tracking-wider text-[#F2DFC0] tabular-nums">
                     {unit.val}
@@ -603,9 +603,9 @@ export function HomePage({ onShowToast }) {
             </p>
           </div>
 
-          {/* Right Column: Clean Borderless Wedding Cars Video */}
+          {/* Right Column: Clean Borderless Sharp-Cornered Wedding Cars Video */}
           <div className="lg:col-span-6">
-            <div className="mx-auto w-full max-w-3xl overflow-hidden rounded-3xl">
+            <div className="mx-auto w-full max-w-3xl overflow-hidden">
               <video
                 src={weddingCarsVideo}
                 autoPlay
