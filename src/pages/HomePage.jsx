@@ -759,12 +759,12 @@ export function HomePage({ onShowToast }) {
             >
               {showAllPhotos ? (
                 <>
-                  Show Fewer Moments
+                  Show Fewer Moments &bull; ጥቂት ፎቶዎች
                   <ChevronUp className="h-3.5 w-3.5 transition-transform duration-300" />
                 </>
               ) : (
                 <>
-                  See More Moments
+                  See More Moments &bull; ተጨማሪ ፎቶዎች
                   <ChevronDown className="h-3.5 w-3.5 transition-transform duration-300" />
                 </>
               )}
