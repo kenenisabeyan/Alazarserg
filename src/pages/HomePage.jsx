@@ -277,6 +277,20 @@ export function HomePage({ onShowToast }) {
             <span className="h-px w-12 bg-[#B89B72]/40" />
           </div>
 
+          <div className="mx-auto mb-7 max-w-2xl rounded-2xl border border-[#B89B72]/30 bg-[#F0ECE4]/55 px-6 py-5 text-center shadow-sm">
+            <p className="font-serif text-base sm:text-lg leading-relaxed text-[#1F1D1B]">
+              ስለዚህ ከእንግዲህ ሁለት አይደሉም፣ ነገር ግን አንድ ሥጋ ናቸው፡፡
+              <br />
+              ስለዚህ እግዚአብሔር ያጣመረውን ሰው አይለየው፡፡
+              <span className="mt-1.5 block font-sans text-xs font-semibold tracking-[0.18em] text-[#9A7A49]">
+                ማቴዎስ 19:6
+              </span>
+            </p>
+            <p className="mt-2.5 font-serif text-sm italic leading-relaxed text-[#6B6259]">
+              (&ldquo;So they are no longer two, but one flesh. Therefore what God has joined together, let no one separate.&rdquo; &mdash; Matthew 19:6)
+            </p>
+          </div>
+
           <div className="space-y-4 font-sans text-sm sm:text-base leading-relaxed text-[#5C554E] max-w-2xl mx-auto">
             <p>
               We are deeply honored to invite you to share in the joy of{' '}
