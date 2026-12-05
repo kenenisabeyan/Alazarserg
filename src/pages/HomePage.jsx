@@ -239,20 +239,31 @@ function GalleryPhotoCard({ photo, revealClass = '' }) {
 export function HomePage({ onShowToast }) {
   const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
 
-  // Gallery & Map inline expansion — NO popup, NO navigation
+  // Gallery, Schedule & Map inline expansion — NO popup, NO navigation
   const [showAllPhotos, setShowAllPhotos] = useState(false);
   const [showVenueMap, setShowVenueMap] = useState(false);
+  const [showProgram, setShowProgram] = useState(false);
   const galleryGridRef = useRef(null);
-  const mapContainerRef = useRef(null);
+  const detailsContainerRef = useRef(null);
+
+  const scrollToDetails = () => {
+    setTimeout(() => {
+      detailsContainerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+    }, 80);
+  };
 
   const handleToggleVenueMap = () => {
     setShowVenueMap((prev) => {
       const next = !prev;
-      if (next) {
-        setTimeout(() => {
-          mapContainerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-        }, 80);
-      }
+      if (next) scrollToDetails();
+      return next;
+    });
+  };
+
+  const handleToggleProgram = () => {
+    setShowProgram((prev) => {
+      const next = !prev;
+      if (next) scrollToDetails();
       return next;
     });
   };
@@ -755,79 +766,99 @@ export function HomePage({ onShowToast }) {
 
                 <button
                   type="button"
-                  onClick={() => {
-                    if (downloadCalendarInvite()) {
-                      onShowToast?.(`${WEDDING_CONFIG.couple.names} wedding added to calendar!`);
-                    }
-                  }}
+                  onClick={handleToggleProgram}
+                  aria-expanded={showProgram}
+                  aria-controls="wedding-program"
                   className="flex w-full items-center justify-center gap-2 border border-[#D4C8B4] bg-white py-3.5 font-sans text-[11px] font-medium uppercase tracking-[0.26em] text-[#4F4840] transition hover:border-[#1F1D1B] hover:bg-[#FAF8F5]"
                 >
-                  <Calendar className="h-3.5 w-3.5 text-[#8E7D65]" strokeWidth={1.5} />
-                  Add to Calendar
+                  <Clock className="h-3.5 w-3.5 text-[#8E7D65]" strokeWidth={1.5} />
+                  {showProgram
+                    ? 'Hide Program • ፕሮግራሙን ደብቅ'
+                    : 'Wedding Day Program • የአጃቢዎች ፕሮግራም'}
                 </button>
               </div>
             </div>
           </div>
 
-          {/* Wedding Card Program (የአጃቢዎች ፕሮግራም) & Toggle-Revealed Villa Alpha Google Map */}
-          <div
-            ref={mapContainerRef}
-            className={`mt-16 grid grid-cols-1 items-stretch gap-8 ${
-              showVenueMap ? 'lg:grid-cols-12' : 'mx-auto max-w-4xl'
-            }`}
-          >
-            {/* Wedding Card Program (የአጃቢዎች ፕሮግራም) */}
+          {/* Toggle-Revealed Wedding Card Program (የአጃቢዎች ፕሮግራም) & Villa Alpha Google Map */}
+          {(showProgram || showVenueMap) && (
             <div
-              className={`flex flex-col justify-between border border-[#E5DEC9] bg-white p-6 sm:p-8 ${
-                showVenueMap ? 'lg:col-span-6' : ''
+              ref={detailsContainerRef}
+              className={`mt-14 grid grid-cols-1 items-stretch gap-8 animate-fade-in ${
+                showProgram && showVenueMap ? 'lg:grid-cols-12' : 'mx-auto max-w-4xl'
               }`}
             >
-              <div>
-                <div className="text-center">
-                  <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.34em] text-[#9A7A49]">
-                    Order of the Day &bull; {WEDDING_CONFIG.date.ethiopianDisplay}
-                  </p>
-                  <h3 className="mt-2 font-serif text-3xl sm:text-4xl font-light text-[#1F1D1B]">
-                    የአጃቢዎች ፕሮግራም
-                  </h3>
-                  <p className="mt-1 font-sans text-[11px] uppercase tracking-[0.22em] text-[#7A6F64]">
-                    Wedding Day Program &bull; Ethiopian Time (with EAT)
-                  </p>
-                  <div className="mx-auto mt-4 h-px w-16 bg-[#B89B72]/50" />
-                </div>
-
-                <div className="mt-6 divide-y divide-[#E5DEC9]">
-                  {SCHEDULES.sunday.events.map((item) => (
-                    <div
-                      key={item.time + item.amharicTitle}
-                      className="flex flex-col gap-1.5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
-                    >
-                      <div className="flex items-center shrink-0">
-                        <span className="inline-flex items-center border border-[#D4C8B4] bg-[#FAF8F5] px-3 py-1 font-sans text-[11px] font-semibold tracking-wider text-[#8E744A] tabular-nums">
-                          {item.time}
-                        </span>
-                      </div>
-                      <div className="sm:text-right">
-                        <p className="font-serif text-base sm:text-lg font-medium text-[#1F1D1B]">
-                          {item.amharicTitle}
-                        </p>
-                        <p className="font-sans text-xs text-[#6B6259]">
-                          {item.title.split('•')[1]?.trim() || item.location}
-                        </p>
-                      </div>
+              {/* Wedding Card Program (የአጃቢዎች ፕሮግራም) — Hidden until button clicked */}
+              {showProgram && (
+                <div
+                  id="wedding-program"
+                  className={`flex flex-col justify-between border border-[#E5DEC9] bg-white p-6 sm:p-8 ${
+                    showVenueMap ? 'lg:col-span-6' : ''
+                  }`}
+                >
+                  <div>
+                    <div className="text-center">
+                      <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.34em] text-[#9A7A49]">
+                        Order of the Day &bull; {WEDDING_CONFIG.date.ethiopianDisplay}
+                      </p>
+                      <h3 className="mt-2 font-serif text-3xl sm:text-4xl font-light text-[#1F1D1B]">
+                        የአጃቢዎች ፕሮግራም
+                      </h3>
+                      <p className="mt-1 font-sans text-[11px] uppercase tracking-[0.22em] text-[#7A6F64]">
+                        Wedding Day Program &bull; Ethiopian Time (with EAT)
+                      </p>
+                      <div className="mx-auto mt-4 h-px w-16 bg-[#B89B72]/50" />
                     </div>
-                  ))}
-                </div>
-              </div>
-            </div>
 
-            {/* Right Column: Interactive Hawassa Venue Map — Hidden until Get Directions is clicked */}
-            {showVenueMap && (
-              <div id="hawassa-map" className="animate-fade-in lg:col-span-6">
-                <InteractiveVenueMap onCopyAddress={handleCopyVenueAddress} />
-              </div>
-            )}
-          </div>
+                    <div className="mt-6 divide-y divide-[#E5DEC9]">
+                      {SCHEDULES.sunday.events.map((item) => (
+                        <div
+                          key={item.time + item.amharicTitle}
+                          className="flex flex-col gap-1.5 py-3.5 sm:flex-row sm:items-center sm:justify-between sm:gap-4"
+                        >
+                          <div className="flex items-center shrink-0">
+                            <span className="inline-flex items-center border border-[#D4C8B4] bg-[#FAF8F5] px-3 py-1 font-sans text-[11px] font-semibold tracking-wider text-[#8E744A] tabular-nums">
+                              {item.time}
+                            </span>
+                          </div>
+                          <div className="sm:text-right">
+                            <p className="font-serif text-base sm:text-lg font-medium text-[#1F1D1B]">
+                              {item.amharicTitle}
+                            </p>
+                            <p className="font-sans text-xs text-[#6B6259]">
+                              {item.title.split('•')[1]?.trim() || item.location}
+                            </p>
+                          </div>
+                        </div>
+                      ))}
+                    </div>
+                  </div>
+
+                  <div className="mt-6 border-t border-[#E5DEC9] pt-4 text-center">
+                    <button
+                      type="button"
+                      onClick={() => {
+                        if (downloadCalendarInvite()) {
+                          onShowToast?.(`${WEDDING_CONFIG.couple.names} wedding added to calendar!`);
+                        }
+                      }}
+                      className="inline-flex items-center justify-center gap-2 border border-[#D4C8B4] bg-[#FAF8F5] px-5 py-2.5 font-sans text-[10px] font-medium uppercase tracking-[0.24em] text-[#4F4840] transition hover:border-[#1F1D1B] hover:bg-white"
+                    >
+                      <Calendar className="h-3.5 w-3.5 text-[#8E7D65]" strokeWidth={1.5} />
+                      Add to Calendar
+                    </button>
+                  </div>
+                </div>
+              )}
+
+              {/* Interactive Hawassa Venue Map — Hidden until Get Directions is clicked */}
+              {showVenueMap && (
+                <div id="hawassa-map" className={showProgram ? 'lg:col-span-6' : ''}>
+                  <InteractiveVenueMap onCopyAddress={handleCopyVenueAddress} />
+                </div>
+              )}
+            </div>
+          )}
 
           {/* Direct Couple Contact & Assistance Cards */}
           <div className="mt-8">
