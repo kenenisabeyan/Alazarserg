@@ -784,16 +784,16 @@ export function HomePage({ onShowToast }) {
           {(showProgram || showVenueMap) && (
             <div
               ref={detailsContainerRef}
-              className={`mt-14 grid grid-cols-1 items-stretch gap-8 animate-fade-in ${
-                showProgram && showVenueMap ? 'lg:grid-cols-12' : 'mx-auto max-w-4xl'
+              className={`mt-14 grid w-full grid-cols-1 items-stretch gap-8 animate-fade-in ${
+                showProgram && showVenueMap ? 'lg:grid-cols-12' : ''
               }`}
             >
               {/* Wedding Card Program (የአጃቢዎች ፕሮግራም) — Hidden until button clicked */}
               {showProgram && (
                 <div
                   id="wedding-program"
-                  className={`flex flex-col justify-between border border-[#E5DEC9] bg-white p-6 sm:p-8 ${
-                    showVenueMap ? 'lg:col-span-6' : ''
+                  className={`flex w-full flex-col justify-between border border-[#E5DEC9] bg-white p-6 ${
+                    showVenueMap ? 'sm:p-8 lg:col-span-6' : 'sm:px-12 sm:py-10'
                   }`}
                 >
                   <div>
