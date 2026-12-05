@@ -35,36 +35,154 @@ import teriPhoto from '../assets/teri.jpg';
 import weddingCarsVideo from '../assets/weddingcars.mp4';
 
 /**
- * Vintage Ornate Filigree Frame SVG
+ * Baroque 3D Sculpted Gold Scrollwork Cartouche Frame
+ * Uses 4-quadrant mirrored baroque C-scrolls, fleur-de-lis crests, side pearls,
+ * and layered metallic bevel lighting matching the reference invitation frame.
  */
 function VintageOrnateFrame({ children }) {
   return (
-    <div className="relative mx-auto mb-7 max-w-md px-4 py-7 text-center sm:px-10 sm:py-8">
+    <div className="relative mx-auto mb-7 w-full max-w-[460px] px-10 py-14 text-center sm:px-14 sm:py-16">
       <svg
-        className="pointer-events-none absolute inset-0 h-full w-full text-[#B89B72]"
-        viewBox="0 0 460 220"
+        className="pointer-events-none absolute inset-0 h-full w-full"
+        viewBox="0 0 520 290"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
-        preserveAspectRatio="none"
+        preserveAspectRatio="xMidYMid meet"
+        aria-hidden="true"
       >
-        <rect x="12" y="12" width="436" height="196" rx="16" stroke="currentColor" strokeWidth="1.2" strokeOpacity="0.45" />
-        <rect x="18" y="18" width="424" height="184" rx="12" stroke="currentColor" strokeWidth="0.8" strokeDasharray="3 3" strokeOpacity="0.5" />
-        <path d="M12 40 C12 25, 25 12, 40 12 C28 20, 20 28, 12 40 Z" fill="currentColor" fillOpacity="0.75" />
-        <path d="M22 22 Q35 15 48 22 Q40 32 22 22 Z" fill="currentColor" fillOpacity="0.65" />
-        <circle cx="34" cy="34" r="3" fill="currentColor" fillOpacity="0.8" />
-        <path d="M448 40 C448 25, 435 12, 420 12 C432 20, 440 28, 448 40 Z" fill="currentColor" fillOpacity="0.75" />
-        <path d="M438 22 Q425 15 412 22 Q420 32 438 22 Z" fill="currentColor" fillOpacity="0.65" />
-        <circle cx="426" cy="34" r="3" fill="currentColor" fillOpacity="0.8" />
-        <path d="M12 180 C12 195, 25 208, 40 208 C28 200, 20 192, 12 180 Z" fill="currentColor" fillOpacity="0.75" />
-        <path d="M22 198 Q35 205 48 198 Q40 188 22 198 Z" fill="currentColor" fillOpacity="0.65" />
-        <circle cx="34" cy="186" r="3" fill="currentColor" fillOpacity="0.8" />
-        <path d="M448 180 C448 195, 435 208, 420 208 C432 200, 440 192, 448 180 Z" fill="currentColor" fillOpacity="0.75" />
-        <path d="M438 198 Q425 205 412 198 Q420 188 438 198 Z" fill="currentColor" fillOpacity="0.65" />
-        <circle cx="426" cy="186" r="3" fill="currentColor" fillOpacity="0.8" />
-        <path d="M210 12 Q230 4 250 12 Q230 18 210 12 Z" fill="currentColor" fillOpacity="0.7" />
-        <circle cx="230" cy="12" r="3.5" fill="currentColor" />
-        <path d="M210 208 Q230 216 250 208 Q230 202 210 208 Z" fill="currentColor" fillOpacity="0.7" />
-        <circle cx="230" cy="208" r="3.5" fill="currentColor" />
+        <defs>
+          {/* Antique Champagne-Olive Gold Metallic Gradient */}
+          <linearGradient id="baroqueGoldBody" x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#ECE3C5" />
+            <stop offset="28%" stopColor="#BEB080" />
+            <stop offset="55%" stopColor="#E6DCBA" />
+            <stop offset="80%" stopColor="#9C8F62" />
+            <stop offset="100%" stopColor="#D6CAA1" />
+          </linearGradient>
+          <linearGradient id="baroqueGoldHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stopColor="#FFFDF5" stopOpacity="0.9" />
+            <stop offset="100%" stopColor="#D8CCA2" stopOpacity="0.25" />
+          </linearGradient>
+          <filter id="baroqueRelief" x="-8%" y="-8%" width="116%" height="116%">
+            <feDropShadow dx="0.8" dy="1.8" stdDeviation="1.4" floodColor="#5C5236" floodOpacity="0.42" />
+          </filter>
+
+          {/* Single Baroque Quadrant (Top-Left relative to center 260,145) */}
+          <g id="baroqueQuad">
+            {/* Primary Sweeping Arch Scroll */}
+            <path
+              d="M 0 -92 C -46 -92, -62 -118, -104 -116 C -144 -114, -158 -84, -148 -68 C -140 -55, -124 -60, -128 -72 C -131 -80, -140 -78, -138 -70"
+              strokeWidth="4.6"
+              strokeLinecap="round"
+            />
+            {/* Secondary Outer Shoulder Curl */}
+            <path
+              d="M -144 -102 C -174 -110, -204 -92, -202 -62 C -200 -36, -172 -24, -162 -40 C -154 -52, -166 -62, -174 -52"
+              strokeWidth="4.2"
+              strokeLinecap="round"
+            />
+            {/* Side Horizontal S-Scroll & Curls */}
+            <path
+              d="M -184 -68 C -206 -76, -218 -56, -204 -44 C -194 -36, -184 -44, -192 -52"
+              strokeWidth="3.2"
+              strokeLinecap="round"
+            />
+            <path
+              d="M -178 -30 C -194 -18, -202 -6, -196 0"
+              strokeWidth="3.8"
+              strokeLinecap="round"
+            />
+            {/* Delicate Inner Leaf Flourishes */}
+            <path
+              d="M -78 -113 C -70 -92, -88 -82, -104 -90 C -92 -95, -84 -103, -78 -113 Z"
+              fill="currentColor"
+              strokeWidth="1.2"
+            />
+            <path
+              d="M -28 -96 C -38 -110, -56 -110, -64 -96 C -50 -96, -38 -94, -28 -96 Z"
+              fill="currentColor"
+              strokeWidth="1.2"
+            />
+            {/* Outer Tiny Scroll Tendrils */}
+            <path
+              d="M -126 -114 C -122 -128, -106 -130, -104 -120"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+            />
+            <path
+              d="M -202 -78 C -218 -84, -226 -72, -216 -64"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+            />
+          </g>
+
+          {/* Top Royal Fleur-de-Lis Finial Crest */}
+          <g id="baroqueCrest">
+            <path
+              d="M 0 -132 C 8 -116, 12 -102, 0 -90 C -12 -102, -8 -116, 0 -132 Z"
+              fill="currentColor"
+              strokeWidth="1.4"
+            />
+            <path
+              d="M -4 -98 C -18 -112, -32 -106, -26 -94 C -20 -86, -8 -90, -4 -96"
+              strokeWidth="3.2"
+              strokeLinecap="round"
+            />
+            <path
+              d="M 4 -98 C 18 -112, 32 -106, 26 -94 C 20 -86, 8 -90, 4 -96"
+              strokeWidth="3.2"
+              strokeLinecap="round"
+            />
+            <circle cx="0" cy="-94" r="3.8" fill="currentColor" />
+          </g>
+        </defs>
+
+        {/* Subtle Ambient Parchment Sparkle Dots */}
+        <g fill="#C9BFA2" opacity="0.32">
+          <circle cx="48" cy="46" r="1.6" />
+          <circle cx="474" cy="52" r="1.4" />
+          <circle cx="38" cy="242" r="1.5" />
+          <circle cx="482" cy="238" r="1.7" />
+          <circle cx="155" cy="22" r="1.2" />
+          <circle cx="372" cy="266" r="1.3" />
+        </g>
+
+        {/* Main 3D Relief Gold Scrollwork */}
+        <g
+          transform="translate(260, 145)"
+          filter="url(#baroqueRelief)"
+          stroke="url(#baroqueGoldBody)"
+          color="#C2B585"
+        >
+          {/* 4 Mirrored Quadrants */}
+          <use href="#baroqueQuad" />
+          <use href="#baroqueQuad" transform="scale(-1, 1)" />
+          <use href="#baroqueQuad" transform="scale(1, -1)" />
+          <use href="#baroqueQuad" transform="scale(-1, -1)" />
+
+          {/* Top & Bottom Fleur-de-Lis Crests */}
+          <use href="#baroqueCrest" />
+          <use href="#baroqueCrest" transform="scale(1, -1)" />
+
+          {/* Left & Right Side Stud Medallions */}
+          <circle cx="-204" cy="0" r="4.8" fill="url(#baroqueGoldBody)" strokeWidth="1.5" />
+          <circle cx="204" cy="0" r="4.8" fill="url(#baroqueGoldBody)" strokeWidth="1.5" />
+          <circle cx="-192" cy="0" r="2.2" fill="#FFFDF5" stroke="none" />
+          <circle cx="192" cy="0" r="2.2" fill="#FFFDF5" stroke="none" />
+        </g>
+
+        {/* Fine Specular Ivory Highlight Pass for 3D Carved Sheen */}
+        <g
+          transform="translate(260, 144)"
+          stroke="url(#baroqueGoldHighlight)"
+          color="transparent"
+          opacity="0.72"
+        >
+          <use href="#baroqueQuad" />
+          <use href="#baroqueQuad" transform="scale(-1, 1)" />
+          <use href="#baroqueQuad" transform="scale(1, -1)" />
+          <use href="#baroqueQuad" transform="scale(-1, -1)" />
+        </g>
       </svg>
       <div className="relative z-10">{children}</div>
     </div>
@@ -280,17 +398,25 @@ export function HomePage({ onShowToast }) {
             </div>
 
             <VintageOrnateFrame>
-              <p className="font-sans text-[11px] uppercase tracking-[0.34em] text-[#9E7E49]">
+              <p className="font-sans text-[10px] font-medium uppercase tracking-[0.42em] text-[#7A7058]">
                 {WEDDING_CONFIG.date.weekday}
               </p>
-              <p className="mt-1 font-serif text-3xl sm:text-4xl font-light text-[#1F1D1B]">
-                {WEDDING_CONFIG.date.shortDisplay}
+              <p className="mt-2 flex items-baseline justify-center gap-2 sm:gap-2.5 leading-none">
+                <span className="font-serif text-3xl sm:text-4xl font-light text-[#1F1D1B]">
+                  {WEDDING_CONFIG.date.day}
+                </span>
+                <span className="font-script text-4xl sm:text-5xl text-[#6A7158]">
+                  {WEDDING_CONFIG.date.month}
+                </span>
+                <span className="font-serif text-3xl sm:text-4xl font-light text-[#1F1D1B]">
+                  {WEDDING_CONFIG.date.year}
+                </span>
               </p>
-              <p className="mt-1 font-serif text-base font-medium text-[#6E7B68]">
+              <p className="mt-2 font-serif text-sm sm:text-base font-medium text-[#6A7158]">
                 {WEDDING_CONFIG.date.ethiopianDisplay}
               </p>
-              <p className="mt-1.5 font-serif text-sm italic text-[#72685E]">
-                {WEDDING_CONFIG.date.ethiopianTime}
+              <p className="mt-1 font-serif text-xs sm:text-sm italic text-[#5C554E]">
+                at 8:00 &middot; Ethiopian time (2:00 PM)
               </p>
             </VintageOrnateFrame>
 
