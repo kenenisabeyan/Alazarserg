@@ -43,13 +43,6 @@ export const WEDDING_CONFIG = {
     year: '2026',
     rsvpDeadline: 'December 10, 2026'
   },
-  hosts: {
-    titleAm: 'ጠሪዎች',
-    titleEn: 'Hosted With Love By',
-    fatherAm: 'አቶ አስደሳች ቱማቻ',
-    motherAm: 'ወ/ሮ ሳቅች ጀምበራ',
-    parentsEn: 'Mr. Asdesach Tumacha & Mrs. Sakich Jembera',
-  },
   scriptureCard: {
     amharic: 'ይህች ከእግዚአብሔር ዘንድ ሆነች÷ ለዓይናችንም ድንቅ ናት።',
     referenceAm: 'መዝሙረ ዳዊት 118:23',

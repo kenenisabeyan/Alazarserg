@@ -505,17 +505,6 @@ export function HomePage({ onShowToast }) {
                     ሲሆን የቃልኪዳን እና የኬክ ቁረሳ ፕሮግራማችን ላይ ተገኝተው እግዚአብሔርን ከእኛ ጋር
                     እንዲያከብሩልን በአክብሮት ጠርተንዎታል።
                   </p>
-                  <div className="mt-4 border-t border-[#B89B72]/25 pt-3">
-                    <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.26em] text-[#9A7A49]">
-                      {WEDDING_CONFIG.hosts.titleAm} &bull; {WEDDING_CONFIG.hosts.titleEn}
-                    </p>
-                    <p className="mt-1 font-serif text-base sm:text-lg font-medium text-[#1F1D1B]">
-                      {WEDDING_CONFIG.hosts.fatherAm} እና {WEDDING_CONFIG.hosts.motherAm}
-                    </p>
-                    <p className="mt-0.5 font-sans text-xs text-[#6B6259]">
-                      {WEDDING_CONFIG.hosts.parentsEn}
-                    </p>
-                  </div>
                 </div>
 
                 <p>
