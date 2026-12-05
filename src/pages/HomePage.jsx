@@ -432,18 +432,21 @@ export function HomePage({ onShowToast }) {
 
         <div className="relative z-10 mx-auto max-w-4xl">
           <p className="font-sans text-xs uppercase tracking-[0.36em] text-[#D4B47C]">
-            Happily Ever After
+            Happily Ever After &bull; በደስታ ለዘላለም
           </p>
           <h2 className="mt-3 font-serif text-4xl sm:text-5xl md:text-6xl font-light tracking-wide text-white">
             The Celebration Begins In
           </h2>
+          <p className="mt-1.5 font-serif text-lg sm:text-xl text-[#E8D4AE]">
+            የደስታው ቀን እስኪደርስ
+          </p>
 
           <div className="mx-auto mt-10 grid max-w-2xl grid-cols-4 gap-3 sm:gap-6">
             {[
-              { label: 'Days',    val: String(timeLeft.days).padStart(2, '0') },
-              { label: 'Hours',   val: String(timeLeft.hours).padStart(2, '0') },
-              { label: 'Minutes', val: String(timeLeft.minutes).padStart(2, '0') },
-              { label: 'Seconds', val: String(timeLeft.seconds).padStart(2, '0') }
+              { label: 'Days',    amLabel: 'ቀናት',   val: String(timeLeft.days).padStart(2, '0') },
+              { label: 'Hours',   amLabel: 'ሰዓታት',  val: String(timeLeft.hours).padStart(2, '0') },
+              { label: 'Minutes', amLabel: 'ደቂቃዎች', val: String(timeLeft.minutes).padStart(2, '0') },
+              { label: 'Seconds', amLabel: 'ሰከንዶች', val: String(timeLeft.seconds).padStart(2, '0') }
             ].map((unit, idx) => (
               <div
                 key={unit.label}
@@ -454,6 +457,9 @@ export function HomePage({ onShowToast }) {
                 </span>
                 <span className="mt-2 font-sans text-[10px] uppercase tracking-[0.26em] text-[#C8BEB2]">
                   {unit.label}
+                </span>
+                <span className="mt-0.5 font-serif text-xs text-[#D4B47C]/90">
+                  {unit.amLabel}
                 </span>
                 {idx < 3 && (
                   <span className="pointer-events-none absolute -right-2.5 top-1/2 hidden -translate-y-1/2 font-serif text-2xl text-white/40 sm:inline sm:-right-4">
@@ -466,6 +472,9 @@ export function HomePage({ onShowToast }) {
 
           <p className="mt-8 font-serif text-sm sm:text-base italic text-[#E2D8CC]">
             and counting &mdash; every second a little more in love
+          </p>
+          <p className="mt-1 font-serif text-xs sm:text-sm text-[#D4B47C]/90">
+            እያንዳንዱ ሰከንድ ወደ ዘለዓለማዊ አንድነታችን ያቀርበናል
           </p>
         </div>
       </section>
@@ -483,11 +492,12 @@ export function HomePage({ onShowToast }) {
         <div className="mx-auto max-w-6xl">
           <div className="text-center">
             <p className="font-sans text-[11px] uppercase tracking-[0.38em] text-[#9A7A49]">
-              The Celebration
+              The Celebration &bull; የሰርጉ ዕለት
             </p>
             <h2 className="mt-2 font-serif text-4xl sm:text-5xl font-light text-[#1F1D1B]">
               The Day
             </h2>
+            <p className="mt-1 font-serif text-base text-[#7A6F64]">የደስታው ቀን</p>
             <div className="mx-auto mt-4 h-px w-16 bg-[#B89B72]/50" />
           </div>
 
@@ -513,7 +523,7 @@ export function HomePage({ onShowToast }) {
                     <Clock className="h-5 w-5" />
                   </span>
                   <div>
-                    <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8E744A]">When</p>
+                    <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8E744A]">When &bull; ቀንና ሰዓት</p>
                     <h3 className="mt-1 font-serif text-2xl text-[#1F1D1B]">
                       {WEDDING_CONFIG.date.weekday}, {WEDDING_CONFIG.date.shortDisplay}
                     </h3>
@@ -533,12 +543,12 @@ export function HomePage({ onShowToast }) {
                       <MapPin className="h-5 w-5" />
                     </span>
                     <div>
-                      <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8E744A]">Where</p>
+                      <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8E744A]">Where &bull; ቦታ</p>
                       <h3 className="mt-1 font-serif text-2xl text-[#1F1D1B]">
                         {WEDDING_CONFIG.venue.name} &bull; {WEDDING_CONFIG.venue.subTitle}
                       </h3>
                       <p className="mt-1 font-sans text-xs text-[#6B6259]">
-                        {WEDDING_CONFIG.venue.city}, {WEDDING_CONFIG.venue.region} &bull; {WEDDING_CONFIG.venue.country}
+                        {WEDDING_CONFIG.venue.city}, {WEDDING_CONFIG.venue.region} &bull; {WEDDING_CONFIG.venue.country} (ሐዋሳ፣ ሲዳማ • ኢትዮጵያ)
                       </p>
                     </div>
                   </div>
@@ -560,10 +570,10 @@ export function HomePage({ onShowToast }) {
                     <Sparkles className="h-5 w-5" />
                   </span>
                   <div>
-                    <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8E744A]">Dress Code</p>
+                    <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8E744A]">Dress Code &bull; የአለባበስ ሥርዓት</p>
                     <h3 className="mt-1 font-serif text-2xl text-[#1F1D1B]">Formal &amp; Habesha</h3>
                     <p className="mt-1 font-sans text-xs text-[#6B6259]">
-                      Warm champagne, sage &amp; soft neutrals
+                      Warm champagne, sage &amp; soft neutrals &bull; የክብር ልብስና የሀበሻ ጥበብ
                     </p>
                   </div>
                 </div>
@@ -660,8 +670,9 @@ export function HomePage({ onShowToast }) {
       >
         <div className="mx-auto max-w-6xl">
           <div className="text-center">
-            <p className="font-sans text-[11px] uppercase tracking-[0.34em] text-[#B89B72]">How It All Began</p>
+            <p className="font-sans text-[11px] uppercase tracking-[0.34em] text-[#B89B72]">How It All Began &bull; የፍቅራችን ጉዞ</p>
             <h2 className="mt-2 font-serif text-4xl sm:text-5xl font-light text-[#1F1D1B]">Our Story</h2>
+            <p className="mt-1 font-serif text-base text-[#7A6F64]">ታሪካችን</p>
             <div className="mx-auto mt-4 h-px w-16 bg-[#B89B72]/50" />
           </div>
 
@@ -673,7 +684,13 @@ export function HomePage({ onShowToast }) {
                   <p className="font-sans text-[10px] font-medium uppercase tracking-[0.26em] text-[#8E7D6B]">{item.location}</p>
                   <p className="mt-1 font-sans text-xs font-semibold uppercase tracking-[0.2em] text-[#B89B72]">{item.year}</p>
                   <h3 className="mt-2 font-serif text-2xl text-[#1F1D1B]">{item.title}</h3>
+                  {item.amharicTitle && (
+                    <p className="mt-0.5 font-serif text-sm font-medium text-[#6E7B68]">{item.amharicTitle}</p>
+                  )}
                   <p className="mt-2.5 font-sans text-sm leading-relaxed text-[#5C554E]">{item.text}</p>
+                  {item.amharicText && (
+                    <p className="mt-2 font-serif text-sm leading-relaxed text-[#463F39]">{item.amharicText}</p>
+                  )}
                 </div>
               </TiltCard>
             ))}
@@ -694,11 +711,12 @@ export function HomePage({ onShowToast }) {
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-2xl text-center" ref={galleryGridRef}>
             <p className="font-sans text-[11px] uppercase tracking-[0.34em] text-[#B89B72]">
-              Captured Moments
+              Captured Moments &bull; የፍቅር ትዝታዎች
             </p>
             <h2 className="mt-2 font-serif text-4xl sm:text-5xl font-light text-[#1F1D1B]">
               Our Gallery
             </h2>
+            <p className="mt-1 font-serif text-base text-[#7A6F64]">የተቀረጹ ፎቶዎች</p>
             <div className="mx-auto mt-4 h-px w-16 bg-[#B89B72]/50" />
           </div>
 
@@ -771,8 +789,11 @@ export function HomePage({ onShowToast }) {
           <p className="font-script text-5xl sm:text-7xl text-[#F5E6CC] drop-shadow-md">
             Love never fails
           </p>
+          <p className="mt-2 font-serif text-lg sm:text-2xl text-[#E8D4AE] drop-shadow-sm">
+            ፍቅር ለዘወትር አይወድቅም
+          </p>
           <p className="mt-4 font-serif text-xs uppercase tracking-[0.32em] text-[#D8CDC0]">
-            {WEDDING_CONFIG.couple.names} &bull; {WEDDING_CONFIG.date.year}
+            {WEDDING_CONFIG.couple.names} &bull; {WEDDING_CONFIG.date.ethiopianDisplay}
           </p>
         </div>
       </section>

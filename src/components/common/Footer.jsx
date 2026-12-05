@@ -34,6 +34,9 @@ export function Footer({ onReplayIntro }) {
         <p className="mt-2 font-script text-2xl text-[#C4A97A]">
           Forever begins {WEDDING_CONFIG.date.month} {WEDDING_CONFIG.date.day}
         </p>
+        <p className="mt-1 font-serif text-sm text-[#B89B72]/90">
+          ዘለዓለማዊ አንድነታችን ታህሳስ 11 ይጀምራል
+        </p>
 
         {/* Date and Location */}
         <p className="mt-3 font-sans text-xs uppercase tracking-[0.32em] text-[#B89B72]">
