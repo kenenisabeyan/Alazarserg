@@ -520,7 +520,7 @@ export function HomePage({ onShowToast }) {
       </section>
 
       {/* ================================================================
-          3. THE DATE (GOLD FOIL SCRATCH CARD REVEAL + WEDDING CARS VIDEO)
+          3. THE DATE (GOLD FOIL SCRATCH CARD REVEAL)
          ================================================================ */}
       <section
         id="reveal-date"
@@ -529,57 +529,123 @@ export function HomePage({ onShowToast }) {
           scratchVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
         }`}
       >
-        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-12">
-          {/* Left Column: Gold Foil Scratch Cards */}
+        <div className="mx-auto max-w-3xl text-center">
+          <p className="font-script text-4xl text-[#B89B72] sm:text-5xl">The Date</p>
+          <p className="mt-1 font-serif text-base text-[#7A6F64]">ዕለተ ሰርጉ</p>
+          <p className="mt-2 inline-flex items-center gap-2 font-sans text-xs uppercase tracking-[0.28em] text-[#7A6F64]">
+            <Sparkles className="h-3.5 w-3.5 text-[#B89B72]" />
+            Scratch the gold foil to reveal
+            <Sparkles className="h-3.5 w-3.5 text-[#B89B72]" />
+          </p>
+          <p className="mt-1 font-serif text-xs text-[#8E7D6B]">
+            ዕለቱን ለማየት ወርቁን ይፋቁ
+          </p>
+
+          <div className="mt-10 flex flex-wrap items-center justify-center gap-5 sm:gap-8">
+            <GoldScratchCard
+              value={WEDDING_CONFIG.date.day}
+              label="Day • ቀን"
+              forceRevealed={forceRevealAll}
+              onReveal={() => setRevealedCount((c) => c + 1)}
+            />
+            <GoldScratchCard
+              value={WEDDING_CONFIG.date.month}
+              label="Month • ወር"
+              forceRevealed={forceRevealAll}
+              onReveal={() => setRevealedCount((c) => c + 1)}
+            />
+            <GoldScratchCard
+              value={WEDDING_CONFIG.date.year}
+              label="Year • ዓ.ም"
+              forceRevealed={forceRevealAll}
+              onReveal={() => setRevealedCount((c) => c + 1)}
+            />
+          </div>
+
+          <div className="mt-7 flex items-center justify-center gap-4">
+            {!forceRevealAll && revealedCount < 3 ? (
+              <button
+                type="button"
+                onClick={() => { setForceRevealAll(true); setRevealedCount(3); }}
+                className="font-sans text-[11px] uppercase tracking-[0.24em] text-[#9A7A49] underline decoration-[#B89B72]/50 underline-offset-4 transition hover:text-[#1F1D1B]"
+              >
+                Or tap here to reveal all &bull; ወይም ሁሉንም ለማየት እዚህ ይጫኑ
+              </button>
+            ) : (
+              <span className="inline-flex items-center gap-2 rounded-full bg-[#FAF8F5] px-4 py-1.5 font-serif text-sm italic text-[#6E5736] shadow-sm animate-fade-in">
+                <Star className="h-3.5 w-3.5 fill-[#B89B72] text-[#B89B72]" />
+                Save the Date &mdash; {WEDDING_CONFIG.date.weekday}, {WEDDING_CONFIG.date.display} ({WEDDING_CONFIG.date.ethiopianDisplay})
+              </span>
+            )}
+          </div>
+        </div>
+      </section>
+
+      {/* ================================================================
+          4. CINEMATIC COUNTDOWN BANNER + WEDDING CARS VIDEO
+         ================================================================ */}
+      <section
+        id="countdown"
+        ref={countdownRef}
+        className={`relative overflow-hidden px-5 py-24 text-center text-white transition-all duration-1000 ${
+          countdownVisible ? 'opacity-100' : 'opacity-0'
+        }`}
+        style={{
+          backgroundImage: `linear-gradient(to bottom, rgba(31,29,27,0.76), rgba(31,29,27,0.85)), url(${couplePortrait})`,
+          backgroundSize: 'cover',
+          backgroundPosition: 'center 40%'
+        }}
+      >
+        <GoldDustCanvas intensity={0.6} />
+
+        <div className="relative z-10 mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          {/* Left Column: Live Countdown */}
           <div className="text-center lg:col-span-6">
-            <p className="font-script text-4xl text-[#B89B72] sm:text-5xl">The Date</p>
-            <p className="mt-1 font-serif text-base text-[#7A6F64]">ዕለተ ሰርጉ</p>
-            <p className="mt-2 inline-flex items-center gap-2 font-sans text-xs uppercase tracking-[0.28em] text-[#7A6F64]">
-              <Sparkles className="h-3.5 w-3.5 text-[#B89B72]" />
-              Scratch the gold foil to reveal
-              <Sparkles className="h-3.5 w-3.5 text-[#B89B72]" />
+            <p className="font-sans text-xs uppercase tracking-[0.36em] text-[#D4B47C]">
+              Happily Ever After &bull; በደስታ ለዘላለም
             </p>
-            <p className="mt-1 font-serif text-xs text-[#8E7D6B]">
-              ዕለቱን ለማየት ወርቁን ይፋቁ
+            <h2 className="mt-3 font-serif text-4xl sm:text-5xl font-light tracking-wide text-white">
+              The Celebration Begins In
+            </h2>
+            <p className="mt-1.5 font-serif text-lg sm:text-xl text-[#E8D4AE]">
+              የደስታው ቀን እስኪደርስ
             </p>
 
-            <div className="mt-10 flex flex-wrap items-center justify-center gap-4 sm:gap-6">
-              <GoldScratchCard
-                value={WEDDING_CONFIG.date.day}
-                label="Day • ቀን"
-                forceRevealed={forceRevealAll}
-                onReveal={() => setRevealedCount((c) => c + 1)}
-              />
-              <GoldScratchCard
-                value={WEDDING_CONFIG.date.month}
-                label="Month • ወር"
-                forceRevealed={forceRevealAll}
-                onReveal={() => setRevealedCount((c) => c + 1)}
-              />
-              <GoldScratchCard
-                value={WEDDING_CONFIG.date.year}
-                label="Year • ዓ.ም"
-                forceRevealed={forceRevealAll}
-                onReveal={() => setRevealedCount((c) => c + 1)}
-              />
-            </div>
-
-            <div className="mt-7 flex items-center justify-center gap-4">
-              {!forceRevealAll && revealedCount < 3 ? (
-                <button
-                  type="button"
-                  onClick={() => { setForceRevealAll(true); setRevealedCount(3); }}
-                  className="font-sans text-[11px] uppercase tracking-[0.24em] text-[#9A7A49] underline decoration-[#B89B72]/50 underline-offset-4 transition hover:text-[#1F1D1B]"
+            <div className="mx-auto mt-9 grid max-w-xl grid-cols-4 gap-2.5 sm:gap-4">
+              {[
+                { label: 'Days',    amLabel: 'ቀናት',   val: String(timeLeft.days).padStart(2, '0') },
+                { label: 'Hours',   amLabel: 'ሰዓታት',  val: String(timeLeft.hours).padStart(2, '0') },
+                { label: 'Minutes', amLabel: 'ደቂቃዎች', val: String(timeLeft.minutes).padStart(2, '0') },
+                { label: 'Seconds', amLabel: 'ሰከንዶች', val: String(timeLeft.seconds).padStart(2, '0') }
+              ].map((unit, idx) => (
+                <div
+                  key={unit.label}
+                  className="relative flex flex-col items-center rounded-2xl border border-[#D4B47C]/25 bg-black/35 py-4 px-2 backdrop-blur-md transition-colors hover:border-[#D4B47C]/55 sm:py-6"
                 >
-                  Or tap here to reveal all &bull; ወይም ሁሉንም ለማየት እዚህ ይጫኑ
-                </button>
-              ) : (
-                <span className="inline-flex items-center gap-2 rounded-full bg-[#FAF8F5] px-4 py-1.5 font-serif text-sm italic text-[#6E5736] shadow-sm animate-fade-in">
-                  <Star className="h-3.5 w-3.5 fill-[#B89B72] text-[#B89B72]" />
-                  Save the Date &mdash; {WEDDING_CONFIG.date.weekday}, {WEDDING_CONFIG.date.display} ({WEDDING_CONFIG.date.ethiopianDisplay})
-                </span>
-              )}
+                  <span className="font-serif text-3xl sm:text-4xl font-light tracking-wider text-[#F2DFC0] tabular-nums">
+                    {unit.val}
+                  </span>
+                  <span className="mt-2 font-sans text-[10px] uppercase tracking-[0.22em] text-[#C8BEB2]">
+                    {unit.label}
+                  </span>
+                  <span className="mt-0.5 font-serif text-xs text-[#D4B47C]/90">
+                    {unit.amLabel}
+                  </span>
+                  {idx < 3 && (
+                    <span className="pointer-events-none absolute -right-2 top-1/2 hidden -translate-y-1/2 font-serif text-xl text-white/40 sm:inline sm:-right-3">
+                      :
+                    </span>
+                  )}
+                </div>
+              ))}
             </div>
+
+            <p className="mt-8 font-serif text-sm sm:text-base italic text-[#E2D8CC]">
+              and counting &mdash; every second a little more in love
+            </p>
+            <p className="mt-1 font-serif text-xs sm:text-sm text-[#D4B47C]/90">
+              እያንዳንዱ ሰከንድ ወደ ዘለዓለማዊ አንድነታችን ያቀርበናል
+            </p>
           </div>
 
           {/* Right Column: Clean Borderless Wedding Cars Video */}
@@ -596,72 +662,6 @@ export function HomePage({ onShowToast }) {
               />
             </div>
           </div>
-        </div>
-      </section>
-
-      {/* ================================================================
-          4. CINEMATIC COUNTDOWN BANNER
-         ================================================================ */}
-      <section
-        id="countdown"
-        ref={countdownRef}
-        className={`relative overflow-hidden px-5 py-24 text-center text-white transition-all duration-1000 ${
-          countdownVisible ? 'opacity-100' : 'opacity-0'
-        }`}
-        style={{
-          backgroundImage: `linear-gradient(to bottom, rgba(31,29,27,0.76), rgba(31,29,27,0.85)), url(${couplePortrait})`,
-          backgroundSize: 'cover',
-          backgroundPosition: 'center 40%'
-        }}
-      >
-        <GoldDustCanvas intensity={0.6} />
-
-        <div className="relative z-10 mx-auto max-w-4xl">
-          <p className="font-sans text-xs uppercase tracking-[0.36em] text-[#D4B47C]">
-            Happily Ever After &bull; በደስታ ለዘላለም
-          </p>
-          <h2 className="mt-3 font-serif text-4xl sm:text-5xl md:text-6xl font-light tracking-wide text-white">
-            The Celebration Begins In
-          </h2>
-          <p className="mt-1.5 font-serif text-lg sm:text-xl text-[#E8D4AE]">
-            የደስታው ቀን እስኪደርስ
-          </p>
-
-          <div className="mx-auto mt-10 grid max-w-2xl grid-cols-4 gap-3 sm:gap-6">
-            {[
-              { label: 'Days',    amLabel: 'ቀናት',   val: String(timeLeft.days).padStart(2, '0') },
-              { label: 'Hours',   amLabel: 'ሰዓታት',  val: String(timeLeft.hours).padStart(2, '0') },
-              { label: 'Minutes', amLabel: 'ደቂቃዎች', val: String(timeLeft.minutes).padStart(2, '0') },
-              { label: 'Seconds', amLabel: 'ሰከንዶች', val: String(timeLeft.seconds).padStart(2, '0') }
-            ].map((unit, idx) => (
-              <div
-                key={unit.label}
-                className="relative flex flex-col items-center rounded-2xl border border-[#D4B47C]/25 bg-black/35 py-5 px-2 backdrop-blur-md transition-colors hover:border-[#D4B47C]/55 sm:py-7"
-              >
-                <span className="font-serif text-3xl sm:text-5xl font-light tracking-wider text-[#F2DFC0] tabular-nums">
-                  {unit.val}
-                </span>
-                <span className="mt-2 font-sans text-[10px] uppercase tracking-[0.26em] text-[#C8BEB2]">
-                  {unit.label}
-                </span>
-                <span className="mt-0.5 font-serif text-xs text-[#D4B47C]/90">
-                  {unit.amLabel}
-                </span>
-                {idx < 3 && (
-                  <span className="pointer-events-none absolute -right-2.5 top-1/2 hidden -translate-y-1/2 font-serif text-2xl text-white/40 sm:inline sm:-right-4">
-                    :
-                  </span>
-                )}
-              </div>
-            ))}
-          </div>
-
-          <p className="mt-8 font-serif text-sm sm:text-base italic text-[#E2D8CC]">
-            and counting &mdash; every second a little more in love
-          </p>
-          <p className="mt-1 font-serif text-xs sm:text-sm text-[#D4B47C]/90">
-            እያንዳንዱ ሰከንድ ወደ ዘለዓለማዊ አንድነታችን ያቀርበናል
-          </p>
         </div>
       </section>
 
