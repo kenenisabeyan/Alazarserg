@@ -31,6 +31,7 @@ import heroPhoto from '../assets/keno.jpg';
 import couplePortrait from '../assets/kenoo.jpg';
 import momentPhoto3 from '../assets/kenooo.jpg';
 import momentPhoto4 from '../assets/about.png';
+import teriPhoto from '../assets/teri.jpg';
 import weddingCarsVideo from '../assets/weddingcars.mp4';
 
 /**
@@ -254,7 +255,7 @@ export function HomePage({ onShowToast }) {
       </section>
 
       {/* ================================================================
-          2. BLESSING LETTER — DEAR FRIENDS & FAMILY
+          2. BLESSING LETTER — DEAR FRIENDS & FAMILY + TERI INVITATION PHOTO
          ================================================================ */}
       <section
         id="blessing"
@@ -263,96 +264,112 @@ export function HomePage({ onShowToast }) {
           blessingVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
         }`}
       >
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="font-sans text-xs uppercase tracking-[0.38em] text-[#9A7A49]">
-            &bull; You're Invited &bull; በአክብሮት ተጋብዘዋል &bull;
-          </p>
-
-          <p className="mt-6 font-serif text-xl sm:text-2xl italic leading-relaxed text-[#554E46]">
-            "With Joyful Hearts &amp; Blessings of Our Families"
-          </p>
-          <p className="mt-1.5 font-serif text-base sm:text-lg text-[#7A6F64]">
-            “በደስታ በተሞላ ልብና በቤተሰቦቻችን ምርቃት”
-          </p>
-
-          <h2 className="mt-6 font-serif text-3xl sm:text-4xl font-light text-[#1F1D1B]">
-            Dear Friends &amp; Family
-          </h2>
-          <p className="mt-1 font-serif text-lg sm:text-xl text-[#6E7B68]">
-            የተወደዳችሁ ቤተሰቦቻችንና ወዳጆቻችን
-          </p>
-
-          <div className="mx-auto my-6 flex items-center justify-center gap-3">
-            <span className="h-px w-12 bg-[#B89B72]/40" />
-            <Heart className="h-4 w-4 text-[#B89B72]" />
-            <span className="h-px w-12 bg-[#B89B72]/40" />
+        <div className="mx-auto grid max-w-6xl grid-cols-1 items-center gap-12 lg:grid-cols-12">
+          {/* Left Column: Alazar & Hirut Invitation Portrait (teri.jpg) */}
+          <div className="lg:col-span-5">
+            <TiltCard>
+              <div className="mx-auto max-w-md overflow-hidden rounded-3xl border border-[#B89B72]/35 bg-white shadow-[0_24px_60px_rgba(31,29,27,0.14)]">
+                <img
+                  src={teriPhoto}
+                  alt={`${WEDDING_CONFIG.couple.fullNames} — ${WEDDING_CONFIG.date.ethiopianDisplay}`}
+                  className="block h-auto w-full object-cover"
+                />
+              </div>
+            </TiltCard>
           </div>
 
-          <div className="mx-auto mb-7 max-w-2xl rounded-2xl border border-[#B89B72]/30 bg-[#F0ECE4]/55 px-6 py-5 text-center shadow-sm">
-            <p className="font-serif text-base sm:text-lg leading-relaxed text-[#1F1D1B]">
-              ስለዚህ ከእንግዲህ ሁለት አይደሉም፣ ነገር ግን አንድ ሥጋ ናቸው፡፡
-              <br />
-              ስለዚህ እግዚአብሔር ያጣመረውን ሰው አይለየው፡፡
-              <span className="mt-1.5 block font-sans text-xs font-semibold tracking-[0.18em] text-[#9A7A49]">
-                ማቴዎስ 19:6
-              </span>
-            </p>
-            <p className="mt-2.5 font-serif text-sm italic leading-relaxed text-[#6B6259]">
-              (&ldquo;So they are no longer two, but one flesh. Therefore what God has joined together, let no one separate.&rdquo; &mdash; Matthew 19:6)
-            </p>
-          </div>
-
-          <div className="space-y-4 font-sans text-sm sm:text-base leading-relaxed text-[#5C554E] max-w-2xl mx-auto">
-            <p>
-              We are deeply honored to invite you to share in the joy of{' '}
-              <strong className="font-medium text-[#1F1D1B]">{WEDDING_CONFIG.couple.names}</strong>—a
-              weekend celebrating love, cherished traditions, and the start of our forever together.
-            </p>
-            <p>
-              Whether you are traveling across oceans or driving in from down the road, your
-              presence, laughter, and blessings mean the world to us. We have created this
-              space to share our story and every detail you need for an unforgettable weekend.
+          {/* Right Column: Blessing Invitation Text & Date Frame */}
+          <div className="text-center lg:col-span-7">
+            <p className="font-sans text-xs uppercase tracking-[0.38em] text-[#9A7A49]">
+              &bull; You're Invited &bull; በአክብሮት ተጋብዘዋል &bull;
             </p>
 
-            {/* Ethiopian Amharic Cultural Invitation Context */}
-            <div className="pt-4 mt-4 border-t border-[#B89B72]/25 space-y-3 font-serif text-base sm:text-lg leading-relaxed text-[#3B3530]">
-              <p>
-                የ<strong className="font-semibold text-[#1F1D1B]">አላዛርና የሂሩትን</strong> የደስታ ቀን—ፍቅርን፣
-                የተከበረ ኢትዮጵያዊ ባህላችንን፣ የቤተሰቦቻችንን ምርቃትና የዘለዓለም ሕይወታችንን ጅማሬ
-                አብራችሁን እንድትካፈሉ በታላቅ አክብሮት እንጋብዛችኋለን፡፡
+            <p className="mt-6 font-serif text-xl sm:text-2xl italic leading-relaxed text-[#554E46]">
+              "With Joyful Hearts &amp; Blessings of Our Families"
+            </p>
+            <p className="mt-1.5 font-serif text-base sm:text-lg text-[#7A6F64]">
+              “በደስታ በተሞላ ልብና በቤተሰቦቻችን ምርቃት”
+            </p>
+
+            <h2 className="mt-6 font-serif text-3xl sm:text-4xl font-light text-[#1F1D1B]">
+              Dear Friends &amp; Family
+            </h2>
+            <p className="mt-1 font-serif text-lg sm:text-xl text-[#6E7B68]">
+              የተወደዳችሁ ቤተሰቦቻችንና ወዳጆቻችን
+            </p>
+
+            <div className="mx-auto my-6 flex items-center justify-center gap-3">
+              <span className="h-px w-12 bg-[#B89B72]/40" />
+              <Heart className="h-4 w-4 text-[#B89B72]" />
+              <span className="h-px w-12 bg-[#B89B72]/40" />
+            </div>
+
+            <div className="mx-auto mb-7 max-w-2xl rounded-2xl border border-[#B89B72]/30 bg-[#F0ECE4]/55 px-6 py-5 text-center shadow-sm">
+              <p className="font-serif text-base sm:text-lg leading-relaxed text-[#1F1D1B]">
+                ስለዚህ ከእንግዲህ ሁለት አይደሉም፣ ነገር ግን አንድ ሥጋ ናቸው፡፡
+                <br />
+                ስለዚህ እግዚአብሔር ያጣመረውን ሰው አይለየው፡፡
+                <span className="mt-1.5 block font-sans text-xs font-semibold tracking-[0.18em] text-[#9A7A49]">
+                  ማቴዎስ 19:6
+                </span>
               </p>
-              <p>
-                ከባህር ማዶም ሆነ ከአቅራቢያችን ተጉዛችሁ ብትመጡ፣ መገኘታችሁ፣ ደስታችሁና ምርቃታችሁ
-                ለእኛ እጅግ ታላቅ ዋጋ አለው፡፡ ታሪካችንንና በሐዋሳ ለምናሳልፈው የማይረሳ የሰርግ ቀን
-                የሚያስፈልጉ ዝርዝሮችን ሁሉ ለማጋራት ይህንን ገጽ አዘጋጅተናል፡፡
+              <p className="mt-2.5 font-serif text-sm italic leading-relaxed text-[#6B6259]">
+                (&ldquo;So they are no longer two, but one flesh. Therefore what God has joined together, let no one separate.&rdquo; &mdash; Matthew 19:6)
               </p>
             </div>
+
+            <div className="space-y-4 font-sans text-sm sm:text-base leading-relaxed text-[#5C554E] max-w-2xl mx-auto">
+              <p>
+                We are deeply honored to invite you to share in the joy of{' '}
+                <strong className="font-medium text-[#1F1D1B]">{WEDDING_CONFIG.couple.names}</strong>—a
+                weekend celebrating love, cherished traditions, and the start of our forever together.
+              </p>
+              <p>
+                Whether you are traveling across oceans or driving in from down the road, your
+                presence, laughter, and blessings mean the world to us. We have created this
+                space to share our story and every detail you need for an unforgettable weekend.
+              </p>
+
+              {/* Ethiopian Amharic Cultural Invitation Context */}
+              <div className="pt-4 mt-4 border-t border-[#B89B72]/25 space-y-3 font-serif text-base sm:text-lg leading-relaxed text-[#3B3530]">
+                <p>
+                  የ<strong className="font-semibold text-[#1F1D1B]">አላዛርና የሂሩትን</strong> የደስታ ቀን—ፍቅርን፣
+                  የተከበረ ኢትዮጵያዊ ባህላችንን፣ የቤተሰቦቻችንን ምርቃትና የዘለዓለም ሕይወታችንን ጅማሬ
+                  አብራችሁን እንድትካፈሉ በታላቅ አክብሮት እንጋብዛችኋለን፡፡
+                </p>
+                <p>
+                  ከባህር ማዶም ሆነ ከአቅራቢያችን ተጉዛችሁ ብትመጡ፣ መገኘታችሁ፣ ደስታችሁና ምርቃታችሁ
+                  ለእኛ እጅግ ታላቅ ዋጋ አለው፡፡ ታሪካችንንና በሐዋሳ ለምናሳልፈው የማይረሳ የሰርግ ቀን
+                  የሚያስፈልጉ ዝርዝሮችን ሁሉ ለማጋራት ይህንን ገጽ አዘጋጅተናል፡፡
+                </p>
+              </div>
+            </div>
+
+            <p className="mt-8 font-script text-4xl text-[#9A7A49]">
+              With all our love, {WEDDING_CONFIG.couple.groom} &amp; {WEDDING_CONFIG.couple.bride}
+            </p>
+            <p className="mt-1 font-sans text-[11px] uppercase tracking-[0.24em] text-[#8E7D6B]">
+              {WEDDING_CONFIG.couple.fullNames}
+            </p>
+            <p className="mt-1 font-serif text-base text-[#7A6F64]">
+              ከሙሉ ፍቅራችን ጋር፣ አላዛር እና ሂሩት
+            </p>
+
+            <VintageOrnateFrame>
+              <p className="font-sans text-[11px] uppercase tracking-[0.34em] text-[#9E7E49]">
+                {WEDDING_CONFIG.date.weekday}
+              </p>
+              <p className="mt-1 font-serif text-3xl sm:text-4xl font-light text-[#1F1D1B]">
+                {WEDDING_CONFIG.date.shortDisplay}
+              </p>
+              <p className="mt-1 font-serif text-base font-medium text-[#6E7B68]">
+                {WEDDING_CONFIG.date.ethiopianDisplay}
+              </p>
+              <p className="mt-1.5 font-serif text-sm italic text-[#72685E]">
+                {WEDDING_CONFIG.date.ethiopianTime}
+              </p>
+            </VintageOrnateFrame>
           </div>
-
-          <p className="mt-8 font-script text-4xl text-[#9A7A49]">
-            With all our love, {WEDDING_CONFIG.couple.groom} &amp; {WEDDING_CONFIG.couple.bride}
-          </p>
-          <p className="mt-1 font-sans text-[11px] uppercase tracking-[0.24em] text-[#8E7D6B]">
-            {WEDDING_CONFIG.couple.fullNames}
-          </p>
-          <p className="mt-1 font-serif text-base text-[#7A6F64]">
-            ከሙሉ ፍቅራችን ጋር፣ አላዛር እና ሂሩት
-          </p>
-
-          <VintageOrnateFrame>
-            <p className="font-sans text-[11px] uppercase tracking-[0.34em] text-[#9E7E49]">
-              {WEDDING_CONFIG.date.weekday}
-            </p>
-            <p className="mt-1 font-serif text-3xl sm:text-4xl font-light text-[#1F1D1B]">
-              {WEDDING_CONFIG.date.shortDisplay}
-            </p>
-            <p className="mt-1 font-serif text-base font-medium text-[#6E7B68]">
-              {WEDDING_CONFIG.date.ethiopianDisplay}
-            </p>
-            <p className="mt-1.5 font-serif text-sm italic text-[#72685E]">
-              {WEDDING_CONFIG.date.ethiopianTime}
-            </p>
-          </VintageOrnateFrame>
         </div>
       </section>
 

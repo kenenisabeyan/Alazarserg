@@ -50,7 +50,7 @@ export const WEDDING_CONFIG = {
     region: 'Sidama',
     country: 'Ethiopia',
     fullAddress: 'Haile Resort & Lakefront Pavilion, Hawassa, Sidama, Ethiopia',
-    googleMapsUrl: 'https://www.google.com/maps/search/?api=1&query=Haile+Resort+Hawassa+Ethiopia',
+    googleMapsUrl: 'https://maps.app.goo.gl/ZQEZSsEKy4EHbFXS8?g_st=ac',
     appleMapsUrl: 'https://maps.apple.com/?q=Haile+Resort+Hawassa+Ethiopia'
   },
   palette: {
