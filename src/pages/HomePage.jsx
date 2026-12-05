@@ -8,7 +8,8 @@ import {
   Clock,
   Heart,
   ExternalLink,
-  Copy
+  Copy,
+  Star
 } from 'lucide-react';
 import { LuminousArchHeroArt } from '../components/art/LuminousArchHeroArt';
 import { InteractiveVenueMap } from '../components/art/InteractiveVenueMap';
@@ -641,63 +642,69 @@ export function HomePage({ onShowToast }) {
             <div className="mx-auto mt-4 h-px w-16 bg-[#B89B72]/50" />
           </div>
 
-          <div className="mt-16 grid grid-cols-1 items-center gap-12 lg:grid-cols-12">
-            {/* Portrait photo */}
+          <div className="mt-16 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+            {/* Portrait photo — Clean Architectural Frame with Offset Hairline Border */}
             <div className="lg:col-span-5">
-              <div className="relative mx-auto max-w-sm overflow-hidden rounded-[28px] border border-[#B89B72]/40 shadow-xl">
-                <img
-                  src={couplePortrait}
-                  alt={`${WEDDING_CONFIG.couple.names} Portrait`}
-                  className="h-full w-full object-cover transition-transform duration-700 hover:scale-105 aspect-[3/4]"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+              <div className="relative mx-auto max-w-md pr-3.5 pb-3.5">
+                <div className="pointer-events-none absolute top-3.5 left-3.5 right-0 bottom-0 border border-[#C6B89E]/75" />
+                <div className="relative overflow-hidden bg-[#F0ECE4]">
+                  <img
+                    src={couplePortrait}
+                    alt={`${WEDDING_CONFIG.couple.names} Portrait`}
+                    className="block h-full w-full object-cover transition-transform duration-700 hover:scale-[1.03] aspect-[3/4]"
+                  />
+                </div>
               </div>
             </div>
 
-            {/* Detail cards */}
-            <div className="space-y-6 lg:col-span-7">
+            {/* Detail cards — Sharp Editorial White Cards & Sage Bar */}
+            <div className="space-y-4 lg:col-span-7">
               {/* WHEN */}
-              <div className="rounded-2xl border border-[#B89B72]/30 bg-[#FAF8F5] p-6 shadow-sm sm:p-7">
-                <div className="flex items-start gap-4">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F0ECE4] text-[#8E744A]">
-                    <Clock className="h-5 w-5" />
+              <div className="border border-[#E5DEC9] bg-white px-6 py-6 sm:px-8 sm:py-7">
+                <div className="flex items-start gap-5">
+                  <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#D4C8B4] text-[#8E7D65]">
+                    <Calendar className="h-4 w-4" strokeWidth={1.35} />
                   </span>
                   <div>
-                    <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8E744A]">When &bull; ቀንና ሰዓት</p>
-                    <h3 className="mt-1 font-serif text-2xl text-[#1F1D1B]">
+                    <p className="font-sans text-[10px] font-medium uppercase tracking-[0.28em] text-[#8E7D65]">
+                      When &bull; ቀንና ሰዓት
+                    </p>
+                    <h3 className="mt-1.5 font-serif text-2xl sm:text-[1.7rem] font-light text-[#1F1D1B]">
                       {WEDDING_CONFIG.date.weekday}, {WEDDING_CONFIG.date.shortDisplay}
                     </h3>
-                    <p className="mt-1 font-serif text-base text-[#6E7B68] font-medium">
+                    <p className="mt-1 font-serif text-lg text-[#2F2B26]">
                       {WEDDING_CONFIG.date.ethiopianDisplay}
                     </p>
-                    <p className="mt-1 font-sans text-xs text-[#6B6259]">
-                      9:00 – 11:30 Ethiopian time (3:00 PM – 5:30 PM EAT) &bull; Vows &amp; Cake at Villa Alpha
+                    <p className="mt-1 font-sans text-xs text-[#7A7167]">
+                      9:00 – 11:30 (Ethiopian time) &middot; 3:00 PM – 5:30 PM
                     </p>
                   </div>
                 </div>
               </div>
 
               {/* WHERE */}
-              <div className="rounded-2xl border border-[#B89B72]/30 bg-[#FAF8F5] p-6 shadow-sm sm:p-7">
+              <div className="border border-[#E5DEC9] bg-white px-6 py-6 sm:px-8 sm:py-7">
                 <div className="flex items-start justify-between gap-4">
-                  <div className="flex items-start gap-4">
-                    <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F0ECE4] text-[#8E744A]">
-                      <MapPin className="h-5 w-5" />
+                  <div className="flex items-start gap-5">
+                    <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#D4C8B4] text-[#8E7D65]">
+                      <MapPin className="h-4 w-4" strokeWidth={1.35} />
                     </span>
                     <div>
-                      <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8E744A]">Where &bull; ቦታ</p>
-                      <h3 className="mt-1 font-serif text-2xl text-[#1F1D1B]">
-                        {WEDDING_CONFIG.venue.name} &bull; {WEDDING_CONFIG.venue.subTitle}
+                      <p className="font-sans text-[10px] font-medium uppercase tracking-[0.28em] text-[#8E7D65]">
+                        Where &bull; ቦታ
+                      </p>
+                      <h3 className="mt-1.5 font-serif text-2xl sm:text-[1.7rem] font-light text-[#1F1D1B]">
+                        {WEDDING_CONFIG.venue.subTitle}
                       </h3>
-                      <p className="mt-1 font-sans text-xs text-[#6B6259]">
-                        {WEDDING_CONFIG.venue.subcity}, {WEDDING_CONFIG.venue.city}, {WEDDING_CONFIG.venue.region} &bull; {WEDDING_CONFIG.venue.country} (ሀዋሳ፣ ሲዳማ • ኢትዮጵያ)
+                      <p className="mt-1 font-sans text-xs leading-relaxed text-[#7A7167]">
+                        {WEDDING_CONFIG.venue.name} &middot; {WEDDING_CONFIG.venue.subcity}, {WEDDING_CONFIG.venue.city}, {WEDDING_CONFIG.venue.country}
                       </p>
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={handleCopyVenueAddress}
-                    className="hidden sm:inline-flex shrink-0 items-center gap-1.5 rounded-full border border-[#B89B72]/40 bg-white px-3 py-1.5 font-sans text-[10px] font-medium uppercase tracking-[0.18em] text-[#8E744A] transition hover:border-[#B89B72] hover:text-[#1F1D1B]"
+                    className="hidden sm:inline-flex shrink-0 items-center gap-1.5 border border-[#D4C8B4] bg-[#FAF8F5] px-3 py-1.5 font-sans text-[10px] font-medium uppercase tracking-[0.18em] text-[#7A6B54] transition hover:border-[#1F1D1B] hover:text-[#1F1D1B]"
                   >
                     <Copy className="h-3 w-3" />
                     Copy
@@ -706,31 +713,34 @@ export function HomePage({ onShowToast }) {
               </div>
 
               {/* DRESS CODE */}
-              <div className="rounded-2xl border border-[#B89B72]/30 bg-[#FAF8F5] p-6 shadow-sm sm:p-7">
-                <div className="flex items-start gap-4">
-                  <span className="flex h-11 w-11 shrink-0 items-center justify-center rounded-xl bg-[#F0ECE4] text-[#8E744A]">
-                    <Sparkles className="h-5 w-5" />
+              <div className="border border-[#E5DEC9] bg-white px-6 py-6 sm:px-8 sm:py-7">
+                <div className="flex items-start gap-5">
+                  <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#D4C8B4] text-[#8E7D65]">
+                    <Star className="h-4 w-4" strokeWidth={1.35} />
                   </span>
                   <div>
-                    <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.28em] text-[#8E744A]">Dress Code &bull; የአለባበስ ሥርዓት</p>
-                    <h3 className="mt-1 font-serif text-2xl text-[#1F1D1B]">Formal &amp; Habesha</h3>
-                    <p className="mt-1 font-sans text-xs text-[#6B6259]">
-                      Warm champagne, sage &amp; soft neutrals &bull; የክብር ልብስና የሀበሻ ጥበብ
+                    <p className="font-sans text-[10px] font-medium uppercase tracking-[0.28em] text-[#8E7D65]">
+                      Dress Code &bull; የአለባበስ ሥርዓት
+                    </p>
+                    <h3 className="mt-1.5 font-serif text-2xl sm:text-[1.7rem] font-light text-[#1F1D1B]">
+                      Formal &amp; Habesha
+                    </h3>
+                    <p className="mt-1 font-sans text-xs text-[#7A7167]">
+                      Warm champagne, sage &amp; soft neutrals &middot; የክብር ልብስና የሀበሻ ጥበብ
                     </p>
                   </div>
                 </div>
               </div>
 
-              {/* CTA Buttons */}
-              <div className="flex flex-wrap items-center gap-3 pt-2">
+              {/* Full-Width Architectural CTA Bars */}
+              <div className="pt-1 space-y-2.5">
                 <a
                   href={WEDDING_CONFIG.venue.googleMapsUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full bg-[#4A5A43] px-7 py-3.5 font-sans text-xs font-semibold uppercase tracking-[0.24em] text-white shadow-md transition hover:bg-[#3B4835] hover:scale-105"
+                  className="flex w-full items-center justify-center gap-2.5 bg-[#5A6650] py-4 font-sans text-[11px] font-medium uppercase tracking-[0.3em] text-white transition hover:bg-[#495440]"
                 >
                   Get Directions
-                  <ExternalLink className="h-3.5 w-3.5" />
                 </a>
 
                 <button
@@ -740,9 +750,9 @@ export function HomePage({ onShowToast }) {
                       onShowToast?.(`${WEDDING_CONFIG.couple.names} wedding added to calendar!`);
                     }
                   }}
-                  className="inline-flex w-full sm:w-auto items-center justify-center gap-2 rounded-full border border-[#B89B72]/60 bg-[#FAF8F5] px-7 py-3.5 font-sans text-xs font-semibold uppercase tracking-[0.24em] text-[#1F1D1B] shadow-sm transition hover:bg-[#F0ECE4] hover:border-[#1F1D1B]"
+                  className="flex w-full items-center justify-center gap-2 border border-[#D4C8B4] bg-white py-3.5 font-sans text-[11px] font-medium uppercase tracking-[0.26em] text-[#4F4840] transition hover:border-[#1F1D1B] hover:bg-[#FAF8F5]"
                 >
-                  <Calendar className="h-3.5 w-3.5 text-[#B89B72]" />
+                  <Calendar className="h-3.5 w-3.5 text-[#8E7D65]" strokeWidth={1.5} />
                   Add to Calendar
                 </button>
               </div>
