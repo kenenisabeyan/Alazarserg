@@ -75,7 +75,7 @@ export function VenueArchitecturalArt() {
 
       <div className="absolute bottom-4 left-4 rounded-full border border-white/60 bg-[#FAF8F5]/85 px-4 py-1.5 backdrop-blur-md">
         <span className="font-sans text-[10px] font-medium uppercase tracking-[0.24em] text-[#7D633B]">
-          Lakefront Pavilion &bull; Hawassa
+          Villa Alpha International Hotel &bull; Hawassa
         </span>
       </div>
     </div>
