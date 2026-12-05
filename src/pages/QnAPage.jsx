@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { ChevronDown, Sparkles, HelpCircle, ArrowLeft, ArrowRight, Mail } from 'lucide-react';
 import { GoldDustCanvas } from '../components/fx/GoldDustCanvas';
+import { CoupleContacts } from '../components/common/CoupleContacts';
 import { FAQ_DATA } from '../data/faqData';
 import { WEDDING_CONFIG } from '../config/weddingConfig';
 
@@ -89,9 +90,13 @@ export function QnAPage({ onNavigate, onOpenRsvp }) {
               Feel free to reach out directly to our wedding coordination team. We are here to ensure
               your experience is seamless and unforgettable.
             </p>
+            <div className="mt-5">
+              <CoupleContacts variant="pills" />
+            </div>
+
             <a
               href="mailto:celebration@alazar-hirut.com"
-              className="mt-5 inline-flex items-center gap-2 rounded-full border border-[#B89B72] bg-white px-6 py-2.5 font-sans text-xs font-medium uppercase tracking-[0.2em] text-[#8F7347] transition hover:bg-[#F0ECE4]"
+              className="mt-4 inline-flex items-center gap-2 rounded-full border border-[#B89B72] bg-white px-6 py-2.5 font-sans text-xs font-medium uppercase tracking-[0.2em] text-[#8F7347] transition hover:bg-[#F0ECE4]"
             >
               <Mail className="h-3.5 w-3.5" />
               celebration@alazar-hirut.com

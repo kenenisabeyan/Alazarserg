@@ -15,6 +15,7 @@ import {
   Sparkles
 } from 'lucide-react';
 import { GoldDustCanvas } from '../components/fx/GoldDustCanvas';
+import { CoupleContacts } from '../components/common/CoupleContacts';
 import { TiltCard } from '../components/fx/TiltCard';
 import { useInView } from '../hooks/useInView';
 import { TRAVEL_DATA } from '../data/travelData';
@@ -23,7 +24,7 @@ import { WEDDING_CONFIG } from '../config/weddingConfig';
 /**
  * Page 3: Travel & Stay
  */
-export function TravelStayPage({ onNavigate, onOpenRsvp }) {
+export function TravelStayPage({ onNavigate, onOpenRsvp, onShowToast }) {
   const [heroRef, heroVisible] = useInView({ threshold: 0.1 });
   const [stayRef, stayVisible] = useInView({ threshold: 0.1 });
   const [transitRef, transitVisible] = useInView({ threshold: 0.1 });
@@ -286,6 +287,10 @@ export function TravelStayPage({ onNavigate, onOpenRsvp }) {
                 </div>
               ))}
             </div>
+          </div>
+
+          <div className="mt-10">
+            <CoupleContacts variant="card" onShowToast={onShowToast} />
           </div>
 
           {/* Navigation Strip */}

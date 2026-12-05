@@ -107,9 +107,15 @@ export const BANK_TRANSFER_DETAILS = [
     branch: 'Kazanchis Executive Branch'
   },
   {
-    bankName: 'Telebirr Mobile Payment',
-    accountName: 'Alazar Wedding Reception',
-    accountNumber: '+251 91 123 4567',
+    bankName: 'Telebirr Mobile Payment (Groom)',
+    accountName: 'Alazar Asdesach',
+    accountNumber: '0916065045',
+    branch: 'Instant Mobile Transfer'
+  },
+  {
+    bankName: 'Telebirr Mobile Payment (Bride)',
+    accountName: 'Hirut Betiso',
+    accountNumber: '0968656875',
     branch: 'Instant Mobile Transfer'
   }
 ];

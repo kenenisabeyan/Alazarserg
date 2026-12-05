@@ -13,6 +13,7 @@ import {
   Footprints
 } from 'lucide-react';
 import { GoldDustCanvas } from '../components/fx/GoldDustCanvas';
+import { CoupleContacts } from '../components/common/CoupleContacts';
 import { TiltCard } from '../components/fx/TiltCard';
 import { TimelineArtwork } from '../components/art/TimelineArtwork';
 import { VenueArchitecturalArt } from '../components/art/VenueArchitecturalArt';
@@ -450,6 +451,10 @@ export function TheDayPage({ onNavigate, onOpenRsvp, onShowToast }) {
                 </p>
               </div>
             </div>
+          </div>
+
+          <div className="mt-10">
+            <CoupleContacts variant="card" onShowToast={onShowToast} />
           </div>
 
           {/* Bottom Navigation */}

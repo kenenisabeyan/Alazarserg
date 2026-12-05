@@ -160,6 +160,23 @@ export function RsvpModal({ isOpen, onClose, onSuccess }) {
               </button>
             </div>
 
+            <div className="mt-6 rounded-2xl border border-[#B89B72]/25 bg-[#F0ECE4]/55 px-4 py-3 text-xs text-[#5C554E]">
+              <p className="font-sans text-[10px] uppercase tracking-[0.2em] text-[#8E744A]">
+                Questions or Updates? Contact Us Directly
+              </p>
+              <p className="mt-1 font-sans">
+                {WEDDING_CONFIG.couple.groomFullName}:{' '}
+                <a href={`tel:${WEDDING_CONFIG.couple.groomPhone}`} className="font-semibold text-[#4A5A43] hover:underline">
+                  {WEDDING_CONFIG.couple.groomPhone}
+                </a>
+                {' '}&bull;{' '}
+                {WEDDING_CONFIG.couple.brideFullName}:{' '}
+                <a href={`tel:${WEDDING_CONFIG.couple.bridePhone}`} className="font-semibold text-[#4A5A43] hover:underline">
+                  {WEDDING_CONFIG.couple.bridePhone}
+                </a>
+              </p>
+            </div>
+
             <button
               type="button"
               onClick={() => setSubmitted(false)}

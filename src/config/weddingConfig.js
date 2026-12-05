@@ -5,11 +5,30 @@
 export const WEDDING_CONFIG = {
   couple: {
     names: 'Alazar & Hirut',
+    fullNames: 'Alazar Asdesach & Hirut Betiso',
     groom: 'Alazar',
+    groomFullName: 'Alazar Asdesach',
+    groomPhone: '0916065045',
     bride: 'Hirut',
+    brideFullName: 'Hirut Betiso',
+    bridePhone: '0968656875',
     monogram: 'A&H',
     tagline: 'A Celebration of Love, Heritage & Forever'
   },
+  contacts: [
+    {
+      name: 'Alazar Asdesach',
+      role: 'The Groom • ሙሽራው',
+      phone: '0916065045',
+      tel: 'tel:0916065045',
+    },
+    {
+      name: 'Hirut Betiso',
+      role: 'The Bride • ሙሽሪት',
+      phone: '0968656875',
+      tel: 'tel:0968656875',
+    }
+  ],
   date: {
     iso: '2026-12-20T14:00:00+03:00', // UTC+3 East Africa Time (ታህሳስ 11 ቀን 2019 ዓ.ም)
     weekday: 'Sunday',

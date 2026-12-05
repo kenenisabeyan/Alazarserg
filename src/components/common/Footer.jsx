@@ -1,5 +1,5 @@
 import React from 'react';
-import { RotateCcw, Heart, Star } from 'lucide-react';
+import { RotateCcw, Heart, Star, Phone } from 'lucide-react';
 import { GoldDustCanvas } from '../fx/GoldDustCanvas';
 import { WEDDING_CONFIG } from '../../config/weddingConfig';
 
@@ -29,6 +29,9 @@ export function Footer({ onReplayIntro }) {
         <h3 className="mt-5 font-serif text-3xl tracking-[0.18em] text-[#FAF8F5] sm:text-4xl font-light">
           {WEDDING_CONFIG.couple.groom} &amp; {WEDDING_CONFIG.couple.bride}
         </h3>
+        <p className="mt-1 font-sans text-[11px] uppercase tracking-[0.26em] text-[#C8BEB2]">
+          {WEDDING_CONFIG.couple.fullNames}
+        </p>
 
         {/* Script love line */}
         <p className="mt-2 font-script text-2xl text-[#C4A97A]">
@@ -42,6 +45,21 @@ export function Footer({ onReplayIntro }) {
         <p className="mt-3 font-sans text-xs uppercase tracking-[0.32em] text-[#B89B72]">
           {WEDDING_CONFIG.date.day} . {WEDDING_CONFIG.date.monthNumber} . {WEDDING_CONFIG.date.year} &bull; {WEDDING_CONFIG.venue.name.toUpperCase()}, {WEDDING_CONFIG.venue.city.toUpperCase()}
         </p>
+
+        {/* Direct Phone Contacts */}
+        <div className="mt-5 flex flex-wrap items-center justify-center gap-4 text-xs text-[#E8DFD1]">
+          {WEDDING_CONFIG.contacts.map((person) => (
+            <a
+              key={person.phone}
+              href={person.tel}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#B89B72]/30 bg-white/5 px-4 py-1.5 font-sans text-[11px] tracking-wider transition hover:border-[#D4B47C] hover:text-white"
+            >
+              <Phone className="h-3 w-3 text-[#D4B47C]" />
+              <span>{person.name}:</span>
+              <span className="font-semibold text-[#E8D4AE]">{person.phone}</span>
+            </a>
+          ))}
+        </div>
 
         {/* Gold divider */}
         <div className="my-8 flex items-center gap-3">

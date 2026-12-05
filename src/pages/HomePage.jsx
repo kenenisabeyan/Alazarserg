@@ -13,6 +13,7 @@ import {
 } from 'lucide-react';
 import { LuminousArchHeroArt } from '../components/art/LuminousArchHeroArt';
 import { InteractiveVenueMap } from '../components/art/InteractiveVenueMap';
+import { CoupleContacts } from '../components/common/CoupleContacts';
 import { StoryArtwork } from '../components/art/StoryArtwork';
 import { GoldDustCanvas } from '../components/fx/GoldDustCanvas';
 import { TiltCard } from '../components/fx/TiltCard';
@@ -331,6 +332,9 @@ export function HomePage({ onShowToast }) {
           <p className="mt-8 font-script text-4xl text-[#9A7A49]">
             With all our love, {WEDDING_CONFIG.couple.groom} &amp; {WEDDING_CONFIG.couple.bride}
           </p>
+          <p className="mt-1 font-sans text-[11px] uppercase tracking-[0.24em] text-[#8E7D6B]">
+            {WEDDING_CONFIG.couple.fullNames}
+          </p>
           <p className="mt-1 font-serif text-base text-[#7A6F64]">
             ከሙሉ ፍቅራችን ጋር፣ አላዛር እና ሂሩት
           </p>
@@ -629,6 +633,11 @@ export function HomePage({ onShowToast }) {
           {/* Interactive Hawassa Venue Map */}
           <div id="hawassa-map" className="mx-auto mt-14 max-w-3xl">
             <InteractiveVenueMap onCopyAddress={handleCopyVenueAddress} />
+          </div>
+
+          {/* Direct Couple Contact & Assistance Cards */}
+          <div className="mx-auto mt-8 max-w-3xl">
+            <CoupleContacts variant="card" onShowToast={onShowToast} />
           </div>
         </div>
       </section>
