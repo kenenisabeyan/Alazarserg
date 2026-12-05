@@ -199,19 +199,12 @@ function VintageOrnateFrame({ children }) {
  */
 function MarqueePhotoCard({ photo }) {
   return (
-    <div className="group relative h-36 w-28 sm:h-48 sm:w-36 flex-shrink-0 overflow-hidden rounded-2xl border-y border-[#B89B72]/30 border-l-[3px] border-r-[3px] border-l-[#B89B72] border-r-[#B89B72] bg-[#FAF8F5] shadow-sm transition duration-300 hover:scale-105 hover:border-l-[#D4B47C] hover:border-r-[#D4B47C] hover:shadow-lg">
-      {/* Left & Right Gold Bevel Inlay Accents */}
-      <div className="pointer-events-none absolute inset-y-1 left-1 w-[1.5px] bg-gradient-to-b from-transparent via-[#F8D994] to-transparent opacity-85 z-10" />
-      <div className="pointer-events-none absolute inset-y-1 right-1 w-[1.5px] bg-gradient-to-b from-transparent via-[#F8D994] to-transparent opacity-85 z-10" />
-
+    <div className="group relative h-64 w-48 sm:h-80 sm:w-56 md:h-[22rem] md:w-64 flex-shrink-0 overflow-hidden bg-[#1D211F]">
       <img
         src={photo.src}
         alt={photo.title}
-        className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-110"
+        className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-[1.04]"
       />
-      <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent opacity-0 transition-opacity group-hover:opacity-100 flex items-end p-2.5">
-        <span className="font-serif text-[10px] text-white/95 leading-tight">{photo.title}</span>
-      </div>
     </div>
   );
 }
@@ -868,46 +861,14 @@ export function HomePage({ onShowToast }) {
       </section>
 
       {/* ================================================================
-          INTERLUDE — TWO-LINE PHOTO MARQUEE RIBBON (BETWEEN THE DAY & OUR STORY)
+          INTERLUDE — DARK CINEMA FILMSTRIP MARQUEE RIBBON (BETWEEN THE DAY & OUR STORY)
          ================================================================ */}
-      <section className="border-t border-[#1F1D1B]/10 bg-[#FAF8F5] px-5 py-8 sm:py-10">
-        <div className="relative mx-auto max-w-6xl overflow-hidden rounded-3xl border border-[#B89B72]/35 bg-[#F0ECE4]/55 py-4 sm:py-5 space-y-3 sm:space-y-4 shadow-[0_12px_36px_rgba(31,29,27,0.04)]">
-
-          {/* Advanced Left-Side Architectural Frame & Gradient Fade */}
-          <div className="pointer-events-none absolute inset-y-0 left-0 z-20 flex items-center">
-            <div className="h-full w-12 sm:w-24 bg-gradient-to-r from-[#FAF8F5] via-[#FAF8F5]/85 to-transparent" />
-            <div className="absolute left-0 top-0 bottom-0 w-[2px] bg-gradient-to-b from-transparent via-[#B89B72] to-transparent shadow-[0_0_12px_rgba(184,155,114,0.35)]" />
-            <div className="absolute left-1.5 top-1/2 -translate-y-1/2 hidden sm:flex flex-col items-center gap-1 opacity-70">
-              <span className="h-1.5 w-1.5 rotate-45 bg-[#B89B72]" />
-              <span className="h-6 w-[1px] bg-[#B89B72]/60" />
-              <span className="h-1.5 w-1.5 rotate-45 bg-[#B89B72]" />
-            </div>
-          </div>
-
-          {/* Advanced Right-Side Architectural Frame & Gradient Fade */}
-          <div className="pointer-events-none absolute inset-y-0 right-0 z-20 flex items-center justify-end">
-            <div className="h-full w-12 sm:w-24 bg-gradient-to-l from-[#FAF8F5] via-[#FAF8F5]/85 to-transparent" />
-            <div className="absolute right-0 top-0 bottom-0 w-[2px] bg-gradient-to-b from-transparent via-[#B89B72] to-transparent shadow-[0_0_12px_rgba(184,155,114,0.35)]" />
-            <div className="absolute right-1.5 top-1/2 -translate-y-1/2 hidden sm:flex flex-col items-center gap-1 opacity-70">
-              <span className="h-1.5 w-1.5 rotate-45 bg-[#B89B72]" />
-              <span className="h-6 w-[1px] bg-[#B89B72]/60" />
-              <span className="h-1.5 w-1.5 rotate-45 bg-[#B89B72]" />
-            </div>
-          </div>
-
-          {/* LINE 1 — Leftward Continuous Movement */}
-          <div className="marquee-track-left items-center gap-3 sm:gap-4">
-            {[...allGalleryPhotos, ...allGalleryPhotos, ...allGalleryPhotos, ...allGalleryPhotos].map((photo, idx) => (
-              <MarqueePhotoCard key={`line1-${photo.id}-${idx}`} photo={photo} />
-            ))}
-          </div>
-
-          {/* LINE 2 — Rightward Continuous Movement */}
-          <div className="marquee-track-right items-center gap-3 sm:gap-4">
-            {[...allGalleryPhotos.slice().reverse(), ...allGalleryPhotos.slice().reverse(), ...allGalleryPhotos.slice().reverse(), ...allGalleryPhotos.slice().reverse()].map((photo, idx) => (
-              <MarqueePhotoCard key={`line2-${photo.id}-${idx}`} photo={photo} />
-            ))}
-          </div>
+      <section className="relative overflow-hidden bg-[#161918] py-4 sm:py-5">
+        <GoldDustCanvas intensity={0.4} />
+        <div className="relative z-10 marquee-track-left items-center gap-3 sm:gap-4">
+          {[...allGalleryPhotos, ...allGalleryPhotos, ...allGalleryPhotos].map((photo, idx) => (
+            <MarqueePhotoCard key={`filmstrip-${photo.id}-${idx}`} photo={photo} />
+          ))}
         </div>
       </section>
 
