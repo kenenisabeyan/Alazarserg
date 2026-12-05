@@ -252,18 +252,22 @@ export function HomePage({ onShowToast }) {
   const [galleryRef, galleryVisible] = useInView();
 
   const allGalleryPhotos = [
-    { id: 1, src: heroPhoto,       title: 'Forever Promised',         category: 'Portraits' },
-    { id: 2, src: couplePortrait,  title: 'Ceremonial Elegance',      category: 'The Ceremony' },
-    { id: 3, src: momentPhoto3,    title: 'Golden Hour Reflections',  category: 'Lake Hawassa' },
-    { id: 4, src: momentPhoto4,    title: 'Timeless Romance',         category: 'Celebration' },
-    { id: 5, src: heroPhoto,       title: 'A Serendipitous Coffee',   category: 'Addis Ababa' },
-    { id: 6, src: couplePortrait,  title: 'Rift Valley Road Trip',    category: 'Lake Langano' },
-    { id: 7, src: momentPhoto3,    title: 'Under the Acacia Canopy',  category: 'Hawassa' },
-    { id: 8, src: momentPhoto4,    title: 'Joy & Sacred Traditions',  category: 'Cultural Heritage' },
+    { id: 1,  src: heroPhoto,       title: 'Forever Promised',         category: 'Portraits' },
+    { id: 2,  src: couplePortrait,  title: 'Ceremonial Elegance',      category: 'The Ceremony' },
+    { id: 3,  src: momentPhoto3,    title: 'Golden Hour Reflections',  category: 'Lake Hawassa' },
+    { id: 4,  src: momentPhoto4,    title: 'Timeless Romance',         category: 'Celebration' },
+    { id: 5,  src: teriPhoto,       title: 'Covenant Blessings',       category: 'Engagement' },
+    { id: 6,  src: momentPhoto3,    title: 'Rift Valley Road Trip',    category: 'Lake Langano' },
+    { id: 7,  src: heroPhoto,       title: 'A Serendipitous Coffee',   category: 'Addis Ababa' },
+    { id: 8,  src: couplePortrait,  title: 'Under the Acacia Canopy',  category: 'Hawassa' },
+    { id: 9,  src: momentPhoto4,    title: 'Joy & Sacred Traditions',  category: 'Cultural Heritage' },
+    { id: 10, src: teriPhoto,       title: 'Sacred Promises',          category: 'Portraits' },
+    { id: 11, src: couplePortrait,  title: 'Hawassa Serenity',         category: 'Celebration' },
+    { id: 12, src: heroPhoto,       title: 'Together Forever',         category: 'The Ceremony' },
   ];
 
-  const initialPhotos = allGalleryPhotos.slice(0, 4);
-  const hiddenPhotos  = allGalleryPhotos.slice(4);
+  const initialPhotos = allGalleryPhotos.slice(0, 8);
+  const hiddenPhotos  = allGalleryPhotos.slice(8);
 
   const handleHeroMouseMove = (e) => {
     const x = (e.clientX / window.innerWidth - 0.5) * 2;
