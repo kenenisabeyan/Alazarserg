@@ -6,7 +6,6 @@ import {
   ChevronDown,
   ChevronUp,
   Clock,
-  Star,
   Heart,
   ExternalLink,
   Copy
@@ -17,7 +16,6 @@ import { CoupleContacts } from '../components/common/CoupleContacts';
 import { StoryArtwork } from '../components/art/StoryArtwork';
 import { GoldDustCanvas } from '../components/fx/GoldDustCanvas';
 import { TiltCard } from '../components/fx/TiltCard';
-import { GoldScratchCard } from '../components/fx/GoldScratchCard';
 import { Side3DPortraits } from '../components/fx/Side3DPortraits';
 import { useInView } from '../hooks/useInView';
 import { useCountdown } from '../hooks/useCountdown';
@@ -36,133 +34,130 @@ import weddingCarsVideo from '../assets/weddingcars.mp4';
 
 /**
  * Baroque 3D Sculpted Gold Scrollwork Cartouche Frame
- * Seamless 4-quadrant continuous scrollwork, unclipped royal finials,
- * balanced center aperture, and soft porcelain glow.
+ * Airy spacious aperture, 4-quadrant mirrored baroque C-scrolls, fleur-de-lis finials,
+ * soft porcelain center glow, and 3D carved metallic sheen.
  */
 function VintageOrnateFrame({ children }) {
   return (
-    <div className="relative mx-auto mb-7 w-full max-w-[490px] px-14 py-12 text-center sm:px-16 sm:py-14">
+    <div className="relative mx-auto mb-7 w-full max-w-[490px] px-12 py-14 text-center sm:px-16 sm:py-[68px]">
       <svg
-        className="pointer-events-none absolute inset-0 h-full w-full overflow-visible"
-        viewBox="0 0 600 360"
+        className="pointer-events-none absolute inset-0 h-full w-full"
+        viewBox="0 0 560 310"
         fill="none"
         xmlns="http://www.w3.org/2000/svg"
         preserveAspectRatio="xMidYMid meet"
         aria-hidden="true"
       >
         <defs>
-          <radialGradient id="cartoucheCenterGlow" cx="50%" cy="50%" r="46%">
-            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.96" />
-            <stop offset="72%" stopColor="#FAF6EE" stopOpacity="0.55" />
+          <radialGradient id="cartoucheCenterGlow" cx="50%" cy="50%" r="48%">
+            <stop offset="0%" stopColor="#FFFFFF" stopOpacity="0.95" />
+            <stop offset="70%" stopColor="#FAF6EE" stopOpacity="0.55" />
             <stop offset="100%" stopColor="#FAF6EE" stopOpacity="0" />
           </radialGradient>
           <linearGradient id="baroqueGoldBody" x1="0%" y1="0%" x2="100%" y2="100%">
-            <stop offset="0%" stopColor="#F3EACE" />
-            <stop offset="28%" stopColor="#C5B686" />
-            <stop offset="52%" stopColor="#ECE3C2" />
-            <stop offset="80%" stopColor="#9E8F60" />
-            <stop offset="100%" stopColor="#DDD1A8" />
+            <stop offset="0%" stopColor="#F2E9CA" />
+            <stop offset="28%" stopColor="#C2B484" />
+            <stop offset="55%" stopColor="#EAE0BE" />
+            <stop offset="82%" stopColor="#9E9062" />
+            <stop offset="100%" stopColor="#DCD0A6" />
           </linearGradient>
           <linearGradient id="baroqueGoldHighlight" x1="0%" y1="0%" x2="0%" y2="100%">
-            <stop offset="0%" stopColor="#FFFDF8" stopOpacity="0.95" />
-            <stop offset="100%" stopColor="#DFD3A9" stopOpacity="0.18" />
+            <stop offset="0%" stopColor="#FFFDF7" stopOpacity="0.95" />
+            <stop offset="100%" stopColor="#DFD3A9" stopOpacity="0.2" />
           </linearGradient>
-          <filter id="baroqueRelief" x="-10%" y="-10%" width="120%" height="120%">
-            <feDropShadow dx="0.8" dy="1.8" stdDeviation="1.4" floodColor="#5C5236" floodOpacity="0.34" />
+          <filter id="baroqueRelief" x="-8%" y="-8%" width="116%" height="116%">
+            <feDropShadow dx="0.8" dy="1.8" stdDeviation="1.5" floodColor="#5C5236" floodOpacity="0.38" />
           </filter>
 
-          {/* Seamless Single Baroque Quadrant (Top-Left relative to center 300,180) */}
+          {/* Single Baroque Quadrant (Top-Left relative to center 280,155) */}
           <g id="baroqueQuad">
-            {/* Primary Continuous Arch Ribbon */}
+            {/* Primary Sweeping Arch Scroll */}
             <path
-              d="M 0 -106 C -54 -106, -78 -136, -134 -134 C -184 -132, -204 -100, -190 -80 C -179 -65, -160 -70, -165 -84 C -169 -94, -180 -91, -177 -81"
-              strokeWidth="4.4"
+              d="M 0 -98 C -52 -98, -72 -128, -122 -126 C -168 -124, -184 -92, -172 -74 C -162 -60, -144 -65, -148 -78 C -152 -87, -162 -84, -160 -75"
+              strokeWidth="4.6"
               strokeLinecap="round"
             />
-            {/* Smooth Outer Shoulder Curl flowing seamlessly down to (-242, 0) */}
+            {/* Secondary Outer Shoulder Curl */}
             <path
-              d="M -182 -118 C -218 -126, -252 -104, -250 -68 C -248 -36, -236 -18, -242 0"
+              d="M -166 -110 C -198 -118, -230 -98, -228 -66 C -226 -38, -196 -25, -184 -42 C -175 -55, -188 -66, -197 -55"
               strokeWidth="4.2"
               strokeLinecap="round"
             />
-            {/* Inner Volute Spiral Hook */}
+            {/* Side Horizontal S-Scroll & Curls */}
             <path
-              d="M -250 -68 C -244 -42, -214 -32, -204 -48 C -196 -61, -210 -72, -219 -60"
-              strokeWidth="3.6"
+              d="M -208 -72 C -232 -80, -244 -58, -230 -45 C -218 -36, -208 -45, -216 -54"
+              strokeWidth="3.2"
               strokeLinecap="round"
             />
-            {/* Subtle Outer Side Curl */}
             <path
-              d="M -248 -46 C -264 -54, -270 -36, -258 -26 C -250 -20, -242 -26, -246 -34"
-              strokeWidth="2.8"
+              d="M -202 -32 C -220 -18, -228 -6, -222 0"
+              strokeWidth="3.8"
               strokeLinecap="round"
             />
-            {/* Refined Inner Hairline Flourish */}
+            {/* Delicate Inner Leaf Flourishes */}
             <path
-              d="M -62 -114 C -88 -124, -118 -122, -142 -106"
-              strokeWidth="1.8"
-              strokeLinecap="round"
-              opacity="0.7"
-            />
-            {/* Delicate Carved Leaves */}
-            <path
-              d="M -98 -130 C -90 -108, -110 -97, -128 -106 C -114 -111, -105 -120, -98 -130 Z"
+              d="M -90 -122 C -82 -100, -102 -89, -120 -98 C -106 -103, -97 -112, -90 -122 Z"
               fill="currentColor"
-              strokeWidth="1.1"
+              strokeWidth="1.2"
             />
             <path
-              d="M -36 -110 C -48 -126, -68 -126, -78 -110 C -62 -110, -48 -108, -36 -110 Z"
+              d="M -34 -102 C -46 -118, -66 -118, -76 -102 C -60 -102, -46 -100, -34 -102 Z"
               fill="currentColor"
-              strokeWidth="1.1"
+              strokeWidth="1.2"
             />
-            {/* Tiny Crest Scroll Accent */}
+            {/* Outer Tiny Scroll Tendrils */}
             <path
-              d="M -156 -132 C -152 -147, -134 -149, -132 -138"
-              strokeWidth="2.2"
+              d="M -146 -124 C -142 -139, -124 -141, -122 -130"
+              strokeWidth="2.4"
+              strokeLinecap="round"
+            />
+            <path
+              d="M -228 -84 C -244 -90, -252 -77, -242 -68"
+              strokeWidth="2.4"
               strokeLinecap="round"
             />
           </g>
 
-          {/* Royal Fleur-de-Lis Finial Crest */}
+          {/* Top Royal Fleur-de-Lis Finial Crest */}
           <g id="baroqueCrest">
             <path
-              d="M 0 -152 C 9 -133, 13 -118, 0 -104 C -13 -118, -9 -133, 0 -152 Z"
+              d="M 0 -142 C 9 -124, 13 -109, 0 -96 C -13 -109, -9 -124, 0 -142 Z"
               fill="currentColor"
               strokeWidth="1.4"
             />
             <path
-              d="M -4 -113 C -21 -128, -36 -122, -30 -108 C -23 -99, -9 -104, -4 -110"
+              d="M -4 -105 C -20 -120, -35 -114, -29 -100 C -22 -91, -9 -96, -4 -102"
               strokeWidth="3.2"
               strokeLinecap="round"
             />
             <path
-              d="M 4 -113 C 21 -128, 36 -122, 30 -108 C 23 -99, 9 -104, 4 -110"
+              d="M 4 -105 C 20 -120, 35 -114, 29 -100 C 22 -91, 9 -96, 4 -102"
               strokeWidth="3.2"
               strokeLinecap="round"
             />
-            <circle cx="0" cy="-108" r="4.2" fill="currentColor" />
+            <circle cx="0" cy="-100" r="4" fill="currentColor" />
           </g>
         </defs>
 
         {/* Soft Luminous Parchment Halo Behind Center Date */}
-        <ellipse cx="300" cy="180" rx="210" ry="108" fill="url(#cartoucheCenterGlow)" />
+        <ellipse cx="280" cy="155" rx="195" ry="96" fill="url(#cartoucheCenterGlow)" />
 
         {/* Subtle Ambient Sparkle Dots */}
-        <g fill="#C9BFA2" opacity="0.4">
-          <circle cx="46" cy="52" r="1.6" />
-          <circle cx="554" cy="58" r="1.5" />
-          <circle cx="38" cy="306" r="1.5" />
-          <circle cx="560" cy="302" r="1.7" />
-          <circle cx="178" cy="24" r="1.3" />
-          <circle cx="422" cy="336" r="1.4" />
+        <g fill="#C9BFA2" opacity="0.38">
+          <circle cx="48" cy="48" r="1.6" />
+          <circle cx="514" cy="54" r="1.5" />
+          <circle cx="40" cy="260" r="1.5" />
+          <circle cx="520" cy="256" r="1.7" />
+          <circle cx="165" cy="22" r="1.3" />
+          <circle cx="395" cy="288" r="1.4" />
         </g>
 
         {/* Main 3D Relief Gold Scrollwork */}
         <g
-          transform="translate(300, 180)"
+          transform="translate(280, 155)"
           filter="url(#baroqueRelief)"
           stroke="url(#baroqueGoldBody)"
-          color="#C5B686"
+          color="#C2B585"
         >
           <use href="#baroqueQuad" />
           <use href="#baroqueQuad" transform="scale(-1, 1)" />
@@ -172,19 +167,19 @@ function VintageOrnateFrame({ children }) {
           <use href="#baroqueCrest" />
           <use href="#baroqueCrest" transform="scale(1, -1)" />
 
-          {/* Side Clasp Medallions Covering Horizontal Join Seam Cleanly */}
-          <circle cx="-242" cy="0" r="6" fill="url(#baroqueGoldBody)" strokeWidth="1.5" />
-          <circle cx="242" cy="0" r="6" fill="url(#baroqueGoldBody)" strokeWidth="1.5" />
-          <circle cx="-242" cy="0" r="2.2" fill="#FFFDF6" stroke="none" />
-          <circle cx="242" cy="0" r="2.2" fill="#FFFDF6" stroke="none" />
+          {/* Left & Right Side Stud Medallions */}
+          <circle cx="-230" cy="0" r="5" fill="url(#baroqueGoldBody)" strokeWidth="1.5" />
+          <circle cx="230" cy="0" r="5" fill="url(#baroqueGoldBody)" strokeWidth="1.5" />
+          <circle cx="-217" cy="0" r="2.2" fill="#FFFDF5" stroke="none" />
+          <circle cx="217" cy="0" r="2.2" fill="#FFFDF5" stroke="none" />
         </g>
 
         {/* Fine Specular Ivory Highlight Pass */}
         <g
-          transform="translate(300, 179)"
+          transform="translate(280, 154)"
           stroke="url(#baroqueGoldHighlight)"
           color="transparent"
-          opacity="0.82"
+          opacity="0.78"
         >
           <use href="#baroqueQuad" />
           <use href="#baroqueQuad" transform="scale(-1, 1)" />
@@ -250,8 +245,6 @@ function GalleryPhotoCard({ photo, revealClass = '' }) {
  */
 export function HomePage({ onShowToast }) {
   const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
-  const [revealedCount, setRevealedCount] = useState(0);
-  const [forceRevealAll, setForceRevealAll] = useState(false);
 
   // Gallery inline expansion — NO popup, NO navigation
   const [showAllPhotos, setShowAllPhotos] = useState(false);
@@ -259,7 +252,6 @@ export function HomePage({ onShowToast }) {
 
   const timeLeft = useCountdown(WEDDING_CONFIG.date.iso);
 
-  const [scratchRef, scratchVisible] = useInView();
   const [blessingRef, blessingVisible] = useInView();
   const [countdownRef, countdownVisible] = useInView();
   const [theDayRef, theDayVisible] = useInView();
@@ -267,18 +259,18 @@ export function HomePage({ onShowToast }) {
   const [galleryRef, galleryVisible] = useInView();
 
   const allGalleryPhotos = [
-    { id: 1, src: heroPhoto, title: 'Forever Promised', category: 'Portraits' },
-    { id: 2, src: couplePortrait, title: 'Ceremonial Elegance', category: 'The Ceremony' },
-    { id: 3, src: momentPhoto3, title: 'Golden Hour Reflections', category: 'Lake Hawassa' },
-    { id: 4, src: momentPhoto4, title: 'Timeless Romance', category: 'Celebration' },
-    { id: 5, src: heroPhoto, title: 'A Serendipitous Coffee', category: 'Addis Ababa' },
-    { id: 6, src: couplePortrait, title: 'Rift Valley Road Trip', category: 'Lake Langano' },
-    { id: 7, src: momentPhoto3, title: 'Under the Acacia Canopy', category: 'Hawassa' },
-    { id: 8, src: momentPhoto4, title: 'Joy & Sacred Traditions', category: 'Cultural Heritage' },
+    { id: 1, src: heroPhoto,       title: 'Forever Promised',         category: 'Portraits' },
+    { id: 2, src: couplePortrait,  title: 'Ceremonial Elegance',      category: 'The Ceremony' },
+    { id: 3, src: momentPhoto3,    title: 'Golden Hour Reflections',  category: 'Lake Hawassa' },
+    { id: 4, src: momentPhoto4,    title: 'Timeless Romance',         category: 'Celebration' },
+    { id: 5, src: heroPhoto,       title: 'A Serendipitous Coffee',   category: 'Addis Ababa' },
+    { id: 6, src: couplePortrait,  title: 'Rift Valley Road Trip',    category: 'Lake Langano' },
+    { id: 7, src: momentPhoto3,    title: 'Under the Acacia Canopy',  category: 'Hawassa' },
+    { id: 8, src: momentPhoto4,    title: 'Joy & Sacred Traditions',  category: 'Cultural Heritage' },
   ];
 
   const initialPhotos = allGalleryPhotos.slice(0, 4);
-  const hiddenPhotos = allGalleryPhotos.slice(4);
+  const hiddenPhotos  = allGalleryPhotos.slice(4);
 
   const handleHeroMouseMove = (e) => {
     const x = (e.clientX / window.innerWidth - 0.5) * 2;
@@ -367,7 +359,7 @@ export function HomePage({ onShowToast }) {
           </div>
 
           <a
-            href="#reveal-date"
+            href="#blessing"
             className="mt-9 sm:mt-12 inline-flex flex-col items-center gap-2 text-[#E8D4AE] transition hover:text-white"
           >
             <span className="font-sans text-[10px] uppercase tracking-[0.28em] text-[#E8D4AE]">
@@ -386,8 +378,9 @@ export function HomePage({ onShowToast }) {
       <section
         id="blessing"
         ref={blessingRef}
-        className={`relative overflow-hidden border-t border-[#1F1D1B]/10 bg-gradient-to-b from-[#FAF8F5] via-[#FCFBF8] to-[#F6F1E8] px-5 py-24 transition-all duration-1000 sm:py-28 ${blessingVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-          }`}
+        className={`relative overflow-hidden border-t border-[#1F1D1B]/10 bg-gradient-to-b from-[#FAF8F5] via-[#FCFBF8] to-[#F6F1E8] px-5 py-24 transition-all duration-1000 sm:py-28 ${
+          blessingVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
+        }`}
       >
         <GoldDustCanvas intensity={0.25} />
 
@@ -407,24 +400,24 @@ export function HomePage({ onShowToast }) {
             </div>
 
             <VintageOrnateFrame>
-              <p className="font-sans text-[9px] sm:text-[10px] font-medium uppercase tracking-[0.42em] text-[#7A7058]">
+              <p className="font-sans text-[10px] font-medium uppercase tracking-[0.42em] text-[#7A7058]">
                 {WEDDING_CONFIG.date.weekday}
               </p>
-              <p className="mt-1.5 flex items-baseline justify-center gap-2 leading-none">
-                <span className="font-serif text-2xl sm:text-3xl font-light text-[#1F1D1B]">
+              <p className="mt-2 flex items-baseline justify-center gap-2 sm:gap-2.5 leading-none">
+                <span className="font-serif text-3xl sm:text-4xl font-light text-[#1F1D1B]">
                   {WEDDING_CONFIG.date.day}
                 </span>
-                <span className="font-script text-3xl sm:text-4xl text-[#6A7158]">
+                <span className="font-script text-4xl sm:text-5xl text-[#6A7158]">
                   {WEDDING_CONFIG.date.month}
                 </span>
-                <span className="font-serif text-2xl sm:text-3xl font-light text-[#1F1D1B]">
+                <span className="font-serif text-3xl sm:text-4xl font-light text-[#1F1D1B]">
                   {WEDDING_CONFIG.date.year}
                 </span>
               </p>
-              <p className="mt-1.5 font-serif text-xs sm:text-sm font-medium text-[#6A7158]">
+              <p className="mt-2 font-serif text-sm sm:text-base font-medium text-[#6A7158]">
                 {WEDDING_CONFIG.date.ethiopianDisplay}
               </p>
-              <p className="mt-0.5 font-serif text-[11px] sm:text-xs italic text-[#5C554E]">
+              <p className="mt-1 font-serif text-xs sm:text-sm italic text-[#5C554E]">
                 at 8:00 &middot; Ethiopian time (2:00 PM)
               </p>
             </VintageOrnateFrame>
@@ -522,74 +515,14 @@ export function HomePage({ onShowToast }) {
       </section>
 
       {/* ================================================================
-          3. THE DATE (GOLD FOIL SCRATCH CARD REVEAL)
-         ================================================================ */}
-      <section
-        id="reveal-date"
-        ref={scratchRef}
-        className={`relative border-t border-[#1F1D1B]/10 bg-[#F0ECE4]/60 px-5 py-20 transition-all duration-1000 sm:py-24 ${scratchVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-          }`}
-      >
-        <div className="mx-auto max-w-3xl text-center">
-          <p className="font-script text-4xl text-[#B89B72] sm:text-5xl">The Date</p>
-          <p className="mt-1 font-serif text-base text-[#7A6F64]">ዕለተ ሰርጉ</p>
-          <p className="mt-2 inline-flex items-center gap-2 font-sans text-xs uppercase tracking-[0.28em] text-[#7A6F64]">
-            <Sparkles className="h-3.5 w-3.5 text-[#B89B72]" />
-            Scratch the gold foil to reveal
-            <Sparkles className="h-3.5 w-3.5 text-[#B89B72]" />
-          </p>
-          <p className="mt-1 font-serif text-xs text-[#8E7D6B]">
-            ዕለቱን ለማየት ወርቁን ይፋቁ
-          </p>
-
-          <div className="mt-10 flex flex-wrap items-center justify-center gap-5 sm:gap-8">
-            <GoldScratchCard
-              value={WEDDING_CONFIG.date.day}
-              label="Day • ቀን"
-              forceRevealed={forceRevealAll}
-              onReveal={() => setRevealedCount((c) => c + 1)}
-            />
-            <GoldScratchCard
-              value={WEDDING_CONFIG.date.month}
-              label="Month • ወር"
-              forceRevealed={forceRevealAll}
-              onReveal={() => setRevealedCount((c) => c + 1)}
-            />
-            <GoldScratchCard
-              value={WEDDING_CONFIG.date.year}
-              label="Year • ዓ.ም"
-              forceRevealed={forceRevealAll}
-              onReveal={() => setRevealedCount((c) => c + 1)}
-            />
-          </div>
-
-          <div className="mt-7 flex items-center justify-center gap-4">
-            {!forceRevealAll && revealedCount < 3 ? (
-              <button
-                type="button"
-                onClick={() => { setForceRevealAll(true); setRevealedCount(3); }}
-                className="font-sans text-[11px] uppercase tracking-[0.24em] text-[#9A7A49] underline decoration-[#B89B72]/50 underline-offset-4 transition hover:text-[#1F1D1B]"
-              >
-                Or tap here to reveal all &bull; ወይም ሁሉንም ለማየት እዚህ ይጫኑ
-              </button>
-            ) : (
-              <span className="inline-flex items-center gap-2 rounded-full bg-[#FAF8F5] px-4 py-1.5 font-serif text-sm italic text-[#6E5736] shadow-sm animate-fade-in">
-                <Star className="h-3.5 w-3.5 fill-[#B89B72] text-[#B89B72]" />
-                Save the Date &mdash; {WEDDING_CONFIG.date.weekday}, {WEDDING_CONFIG.date.display} ({WEDDING_CONFIG.date.ethiopianDisplay})
-              </span>
-            )}
-          </div>
-        </div>
-      </section>
-
-      {/* ================================================================
-          4. CINEMATIC COUNTDOWN BANNER + WEDDING CARS VIDEO
+          3. CINEMATIC COUNTDOWN BANNER + WEDDING CARS VIDEO
          ================================================================ */}
       <section
         id="countdown"
         ref={countdownRef}
-        className={`relative overflow-hidden px-5 py-24 text-center text-white transition-all duration-1000 ${countdownVisible ? 'opacity-100' : 'opacity-0'
-          }`}
+        className={`relative overflow-hidden px-5 py-24 text-center text-white transition-all duration-1000 ${
+          countdownVisible ? 'opacity-100' : 'opacity-0'
+        }`}
         style={{
           backgroundImage: `linear-gradient(to bottom, rgba(31,29,27,0.76), rgba(31,29,27,0.85)), url(${couplePortrait})`,
           backgroundSize: 'cover',
@@ -613,8 +546,8 @@ export function HomePage({ onShowToast }) {
 
             <div className="mx-auto mt-9 grid max-w-xl grid-cols-4 gap-2.5 sm:gap-4">
               {[
-                { label: 'Days', amLabel: 'ቀናት', val: String(timeLeft.days).padStart(2, '0') },
-                { label: 'Hours', amLabel: 'ሰዓታት', val: String(timeLeft.hours).padStart(2, '0') },
+                { label: 'Days',    amLabel: 'ቀናት',   val: String(timeLeft.days).padStart(2, '0') },
+                { label: 'Hours',   amLabel: 'ሰዓታት',  val: String(timeLeft.hours).padStart(2, '0') },
                 { label: 'Minutes', amLabel: 'ደቂቃዎች', val: String(timeLeft.minutes).padStart(2, '0') },
                 { label: 'Seconds', amLabel: 'ሰከንዶች', val: String(timeLeft.seconds).padStart(2, '0') }
               ].map((unit, idx) => (
@@ -671,8 +604,9 @@ export function HomePage({ onShowToast }) {
       <section
         id="the-day"
         ref={theDayRef}
-        className={`relative border-t border-[#1F1D1B]/10 bg-[#FAF8F5] px-5 py-24 transition-all duration-1000 sm:py-28 ${theDayVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-          }`}
+        className={`relative border-t border-[#1F1D1B]/10 bg-[#FAF8F5] px-5 py-24 transition-all duration-1000 sm:py-28 ${
+          theDayVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
+        }`}
       >
         <div className="mx-auto max-w-6xl">
           <div className="text-center">
@@ -854,8 +788,9 @@ export function HomePage({ onShowToast }) {
       <section
         id="our-story"
         ref={storyRef}
-        className={`relative border-t border-[#1F1D1B]/10 bg-[#F0ECE4]/60 px-5 py-24 transition-all duration-1000 sm:py-28 ${storyVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-          }`}
+        className={`relative border-t border-[#1F1D1B]/10 bg-[#F0ECE4]/60 px-5 py-24 transition-all duration-1000 sm:py-28 ${
+          storyVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
+        }`}
       >
         <div className="mx-auto max-w-6xl">
           <div className="text-center">
@@ -893,8 +828,9 @@ export function HomePage({ onShowToast }) {
       <section
         id="gallery"
         ref={galleryRef}
-        className={`relative border-t border-[#1F1D1B]/10 bg-[#FAF8F5] px-5 py-20 transition-all duration-1000 sm:py-24 ${galleryVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
-          }`}
+        className={`relative border-t border-[#1F1D1B]/10 bg-[#FAF8F5] px-5 py-20 transition-all duration-1000 sm:py-24 ${
+          galleryVisible ? 'translate-y-0 opacity-100' : 'translate-y-8 opacity-0'
+        }`}
       >
         <div className="mx-auto max-w-6xl">
           <div className="mx-auto max-w-2xl text-center" ref={galleryGridRef}>
