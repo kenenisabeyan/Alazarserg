@@ -239,9 +239,23 @@ function GalleryPhotoCard({ photo, revealClass = '' }) {
 export function HomePage({ onShowToast }) {
   const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
 
-  // Gallery inline expansion — NO popup, NO navigation
+  // Gallery & Map inline expansion — NO popup, NO navigation
   const [showAllPhotos, setShowAllPhotos] = useState(false);
+  const [showVenueMap, setShowVenueMap] = useState(false);
   const galleryGridRef = useRef(null);
+  const mapContainerRef = useRef(null);
+
+  const handleToggleVenueMap = () => {
+    setShowVenueMap((prev) => {
+      const next = !prev;
+      if (next) {
+        setTimeout(() => {
+          mapContainerRef.current?.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }, 80);
+      }
+      return next;
+    });
+  };
 
   const timeLeft = useCountdown(WEDDING_CONFIG.date.iso);
 
@@ -729,14 +743,15 @@ export function HomePage({ onShowToast }) {
 
               {/* Full-Width Architectural CTA Bars */}
               <div className="pt-1 space-y-2.5">
-                <a
-                  href={WEDDING_CONFIG.venue.googleMapsUrl}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <button
+                  type="button"
+                  onClick={handleToggleVenueMap}
+                  aria-expanded={showVenueMap}
+                  aria-controls="hawassa-map"
                   className="flex w-full items-center justify-center gap-2.5 bg-[#5A6650] py-4 font-sans text-[11px] font-medium uppercase tracking-[0.3em] text-white transition hover:bg-[#495440]"
                 >
-                  Get Directions
-                </a>
+                  {showVenueMap ? 'Hide Directions' : 'Get Directions'}
+                </button>
 
                 <button
                   type="button"
@@ -754,10 +769,19 @@ export function HomePage({ onShowToast }) {
             </div>
           </div>
 
-          {/* Side-by-Side: Wedding Card Program (የአጃቢዎች ፕሮግራም) + Villa Alpha Google Map */}
-          <div className="mt-16 grid grid-cols-1 items-stretch gap-8 lg:grid-cols-12">
-            {/* Left Column: Wedding Card Program (የአጃቢዎች ፕሮግራም) */}
-            <div className="flex flex-col justify-between border border-[#E5DEC9] bg-white p-6 sm:p-8 lg:col-span-6">
+          {/* Wedding Card Program (የአጃቢዎች ፕሮግራም) & Toggle-Revealed Villa Alpha Google Map */}
+          <div
+            ref={mapContainerRef}
+            className={`mt-16 grid grid-cols-1 items-stretch gap-8 ${
+              showVenueMap ? 'lg:grid-cols-12' : 'mx-auto max-w-4xl'
+            }`}
+          >
+            {/* Wedding Card Program (የአጃቢዎች ፕሮግራም) */}
+            <div
+              className={`flex flex-col justify-between border border-[#E5DEC9] bg-white p-6 sm:p-8 ${
+                showVenueMap ? 'lg:col-span-6' : ''
+              }`}
+            >
               <div>
                 <div className="text-center">
                   <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.34em] text-[#9A7A49]">
@@ -797,10 +821,12 @@ export function HomePage({ onShowToast }) {
               </div>
             </div>
 
-            {/* Right Column: Interactive Hawassa Venue Map */}
-            <div id="hawassa-map" className="lg:col-span-6">
-              <InteractiveVenueMap onCopyAddress={handleCopyVenueAddress} />
-            </div>
+            {/* Right Column: Interactive Hawassa Venue Map — Hidden until Get Directions is clicked */}
+            {showVenueMap && (
+              <div id="hawassa-map" className="animate-fade-in lg:col-span-6">
+                <InteractiveVenueMap onCopyAddress={handleCopyVenueAddress} />
+              </div>
+            )}
           </div>
 
           {/* Direct Couple Contact & Assistance Cards */}
