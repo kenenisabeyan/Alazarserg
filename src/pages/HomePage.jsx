@@ -328,6 +328,8 @@ function LazyVideo({ src, posterSrc, videosReady, className = '' }) {
   React.useEffect(() => {
     const vid = videoRef.current;
     if (!vid) return;
+    vid.muted = true;
+    vid.defaultMuted = true;
     if (inView && videosReady) {
       vid.play().catch(() => {});
     } else {
@@ -353,7 +355,14 @@ function LazyVideo({ src, posterSrc, videosReady, className = '' }) {
           loop
           muted
           playsInline
-          preload="metadata"
+          preload="auto"
+          onCanPlay={(e) => {
+            e.currentTarget.muted = true;
+            e.currentTarget.defaultMuted = true;
+            if (inView && videosReady) {
+              e.currentTarget.play().catch(() => {});
+            }
+          }}
           className={className}
         />
       )}
@@ -418,7 +427,7 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
     }
     let timer;
     const scheduleVideos = () => {
-      timer = setTimeout(() => setVideosReady(true), 600);
+      timer = setTimeout(() => setVideosReady(true), 150);
     };
 
     if (document.readyState === 'complete') {
