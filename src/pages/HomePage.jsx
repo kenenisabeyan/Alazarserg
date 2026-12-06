@@ -322,14 +322,14 @@ function LazyVideo({
   const videoRef = useRef(null);
   const readySentRef = useRef(false);
   const [inView, setInView] = useState(eager);
-  const [frameVisible, setFrameVisible] = useState(false);
+  const [dataReady, setDataReady] = useState(false);
 
   React.useEffect(() => {
     const node = wrapRef.current;
     if (!node) return;
     const observer = new IntersectionObserver(
       ([entry]) => setInView(entry.isIntersecting),
-      { rootMargin: '650px 0px', threshold: 0.01 }
+      { rootMargin: '700px 0px', threshold: 0.01 }
     );
     observer.observe(node);
     return () => observer.disconnect();
@@ -339,6 +339,7 @@ function LazyVideo({
   const activePlay = shouldPlay && inView && (eager || videosReady);
 
   const notifyReady = () => {
+    setDataReady(true);
     if (!readySentRef.current) {
       readySentRef.current = true;
       onStreamReady?.();
@@ -351,8 +352,10 @@ function LazyVideo({
     vid.muted = true;
     vid.defaultMuted = true;
     if (activePlay) {
-      vid.play().catch(() => {});
-    } else {
+      if (vid.paused) {
+        vid.play().catch(() => {});
+      }
+    } else if (!vid.paused) {
       vid.pause();
     }
   }, [activePlay]);
@@ -383,7 +386,9 @@ function LazyVideo({
           preload="auto"
           onLoadedData={(e) => {
             notifyReady();
-            if (e.currentTarget.readyState >= 2 && activePlay) {
+            e.currentTarget.muted = true;
+            e.currentTarget.defaultMuted = true;
+            if (activePlay && e.currentTarget.paused) {
               e.currentTarget.play().catch(() => {});
             }
           }}
@@ -391,13 +396,12 @@ function LazyVideo({
             notifyReady();
             e.currentTarget.muted = true;
             e.currentTarget.defaultMuted = true;
-            if (activePlay) {
+            if (activePlay && e.currentTarget.paused) {
               e.currentTarget.play().catch(() => {});
             }
           }}
-          onPlaying={() => setFrameVisible(true)}
-          className={`${className} transition-opacity duration-300 ${
-            frameVisible ? 'opacity-100' : 'opacity-0'
+          className={`${className} transition-opacity duration-200 ${
+            dataReady ? 'opacity-100' : 'opacity-0'
           }`}
         />
       )}
@@ -409,9 +413,11 @@ function LazyVideo({
  * Master Home Page
  */
 export function HomePage({ introDone = false, heroReveal = false, guestName = '', onShowToast }) {
-  const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
   const [heroReady, setHeroReady] = useState(false);
   const [videosReady, setVideosReady] = useState(false);
+  const heroSectionRef = useRef(null);
+  const mouseRafRef = useRef(null);
+  const latestPointerRef = useRef({ x: 0, y: 0 });
   const heroBgParallaxRef = useRef(null);
   const heroTitleParallaxRef = useRef(null);
   const dayVideoParallaxRef = useRef(null);
@@ -457,8 +463,11 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
   }, []);
 
   React.useEffect(() => {
-    const fallback = setTimeout(() => setHeroReady(true), 1200);
-    return () => clearTimeout(fallback);
+    const fallback = setTimeout(() => setHeroReady(true), 800);
+    return () => {
+      clearTimeout(fallback);
+      if (mouseRafRef.current) cancelAnimationFrame(mouseRafRef.current);
+    };
   }, []);
 
   React.useEffect(() => {
@@ -511,9 +520,16 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
   ];
 
   const handleHeroMouseMove = (e) => {
-    const x = (e.clientX / window.innerWidth - 0.5) * 2;
-    const y = (e.clientY / window.innerHeight - 0.5) * 2;
-    setMouseOffset({ x, y });
+    latestPointerRef.current.x = (e.clientX / window.innerWidth - 0.5) * 2;
+    latestPointerRef.current.y = (e.clientY / window.innerHeight - 0.5) * 2;
+    if (mouseRafRef.current || !heroSectionRef.current) return;
+    mouseRafRef.current = requestAnimationFrame(() => {
+      mouseRafRef.current = null;
+      if (heroSectionRef.current) {
+        heroSectionRef.current.style.setProperty('--mx', String(latestPointerRef.current.x));
+        heroSectionRef.current.style.setProperty('--my', String(latestPointerRef.current.y));
+      }
+    });
   };
 
   const handleCopyVenueAddress = async () => {
@@ -533,13 +549,14 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
          ================================================================ */}
       <section
         id="invitation"
+        ref={heroSectionRef}
         onMouseMove={handleHeroMouseMove}
         className="relative flex min-h-screen flex-col items-center justify-start overflow-hidden bg-[#1F1D1B] px-4 pt-3.5 sm:pt-7 md:pt-8 pb-28 text-center text-white"
       >
         <div
           ref={heroBgParallaxRef}
-          className={`pointer-events-none absolute inset-0 will-change-transform transition-opacity duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-            heroReveal ? 'opacity-100' : 'opacity-85'
+          className={`pointer-events-none absolute inset-0 will-change-transform transition-opacity duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            heroReveal ? 'opacity-100' : 'opacity-90'
           }`}
         >
           <LazyVideo
@@ -547,7 +564,7 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
             posterSrc={teriPhoto}
             videosReady={videosReady}
             eager
-            shouldPlay={heroReveal || introDone}
+            shouldPlay
             onStreamReady={() => setHeroReady(true)}
             className="pointer-events-none absolute inset-0 h-full w-full object-cover"
           />
@@ -556,14 +573,14 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 bg-gradient-to-b from-[#1F1D1B]/45 via-[#1F1D1B]/52 to-[#1F1D1B]/72"
         />
-        <LuminousArchHeroArt mouseOffset={mouseOffset} />
+        <LuminousArchHeroArt />
         <GoldDustCanvas intensity={0.9} />
         <div
           className={`pointer-events-none absolute inset-0 z-10 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
             heroReveal ? 'scale-100' : 'scale-[0.98]'
           }`}
         >
-          <Side3DPortraits mouseOffset={mouseOffset} />
+          <Side3DPortraits />
         </div>
 
         <div
@@ -1101,7 +1118,7 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
                   src={secondVideo}
                   posterSrc={couplePortrait}
                   videosReady={videosReady}
-                  className="absolute inset-0 h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-[1.03]"
+                  className="absolute inset-0 h-full w-full object-cover"
                 />
               </div>
             </Reveal>

@@ -11,24 +11,23 @@ function PortraitFrame({
   portrait,
   isHovered,
   onHover,
-  mouseOffset,
   icon
 }) {
   const isLeft = side === 'left';
   const tiltTransform = isHovered
     ? `rotateY(${isLeft ? 5 : -5}deg) rotateX(2deg) scale(1.06) translateY(-6px)`
-    : `rotateY(${(isLeft ? 14 : -14) + mouseOffset.x * 5}deg) rotateX(${-3 + mouseOffset.y * -4}deg)`;
+    : `rotateY(calc(${isLeft ? 14 : -14}deg + var(--mx, 0) * 5deg)) rotateX(calc(-3deg + var(--my, 0) * -4deg))`;
 
   return (
     <div
       className={`pointer-events-auto block ${
         isLeft ? 'side-portrait-left-float' : 'side-portrait-right-float'
-      } opacity-75 sm:opacity-85 hover:opacity-100 transition-all duration-700 ease-out`}
+      } opacity-75 sm:opacity-85 hover:opacity-100 transition-opacity duration-500 ease-out`}
       style={{
         perspective: '1200px',
-        transform: `translate3d(${mouseOffset.x * (isLeft ? -10 : 10)}px, ${
-          mouseOffset.y * (isLeft ? -6 : 6)
-        }px, 0)`
+        transform: `translate3d(calc(var(--mx, 0) * ${isLeft ? -10 : 10}px), calc(var(--my, 0) * ${
+          isLeft ? -6 : 6
+        }px), 0)`
       }}
       onMouseEnter={() => onHover(side)}
       onMouseLeave={() => onHover(null)}
@@ -134,7 +133,7 @@ function PortraitFrame({
  * 3D Animated Flanking Portraits
  * Compact jewel-framed hero medallions flanking the central couple title.
  */
-export function Side3DPortraits({ mouseOffset = { x: 0, y: 0 } }) {
+export function Side3DPortraits() {
   const [hoveredSide, setHoveredSide] = useState(null);
 
   const portraits = {
@@ -157,7 +156,6 @@ export function Side3DPortraits({ mouseOffset = { x: 0, y: 0 } }) {
         portrait={portraits.groom}
         isHovered={hoveredSide === 'left'}
         onHover={setHoveredSide}
-        mouseOffset={mouseOffset}
         icon={<Sparkles className="h-2 w-2 sm:h-2.5 sm:w-2.5" />}
       />
 
@@ -166,7 +164,6 @@ export function Side3DPortraits({ mouseOffset = { x: 0, y: 0 } }) {
         portrait={portraits.bride}
         isHovered={hoveredSide === 'right'}
         onHover={setHoveredSide}
-        mouseOffset={mouseOffset}
         icon={<Heart className="h-2 w-2 sm:h-2.5 sm:w-2.5 fill-[#E5C98E] text-[#E5C98E]" />}
       />
     </div>

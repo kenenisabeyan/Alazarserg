@@ -5,7 +5,7 @@ import React from 'react';
  * Multi-layer architectural scene featuring a sunlit classical lakeside palace,
  * radiating sun rays, grand courtyard balustrades, reflecting pool, and foreground framing arch with glowing lanterns.
  */
-export function LuminousArchHeroArt({ mouseOffset = { x: 0, y: 0 } }) {
+export function LuminousArchHeroArt() {
   return (
     <div className="pointer-events-none absolute inset-0 overflow-hidden select-none">
       {/* Sky & Radiant Warm Horizon Gradient - Translucent to frame couple photo */}
@@ -25,7 +25,8 @@ export function LuminousArchHeroArt({ mouseOffset = { x: 0, y: 0 } }) {
         preserveAspectRatio="xMidYMid slice"
         className="absolute inset-0 h-full w-full opacity-30 transition-transform duration-500 ease-out"
         style={{
-          transform: `translate3d(${mouseOffset.x * -12}px, ${mouseOffset.y * -9}px, 0) scale(1.05)`
+          transform:
+            'translate3d(calc(var(--mx, 0) * -12px), calc(var(--my, 0) * -9px), 0) scale(1.05)'
         }}
       >
         <defs>
@@ -177,7 +178,7 @@ export function LuminousArchHeroArt({ mouseOffset = { x: 0, y: 0 } }) {
         preserveAspectRatio="xMidYMid slice"
         className="absolute inset-0 h-full w-full transition-transform duration-300 ease-out"
         style={{
-          transform: `translate3d(${mouseOffset.x * 14}px, ${mouseOffset.y * 10}px, 0)`
+          transform: 'translate3d(calc(var(--mx, 0) * 14px), calc(var(--my, 0) * 10px), 0)'
         }}
       >
         <defs>
