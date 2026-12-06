@@ -12,14 +12,14 @@ export function Reveal({
   children,
   variant = 'fade-up',
   delay = 0,
-  duration = 480,
+  duration = 280,
   threshold = 0.01,
   className = '',
   as: Component = 'div'
 }) {
-  const [ref, isVisible] = useInView({ threshold, rootMargin: '220px 0px 220px 0px' });
-  const clampedDelay = Math.min(delay, 140);
-  const clampedDuration = Math.min(duration, 560);
+  const [ref, isVisible] = useInView({ threshold, rootMargin: '600px 0px 600px 0px' });
+  const clampedDelay = Math.min(delay, 60);
+  const clampedDuration = Math.min(duration, 320);
 
   return (
     <Component

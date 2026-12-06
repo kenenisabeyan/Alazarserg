@@ -27,7 +27,7 @@ export function GoldDustCanvas({ intensity = 1 }) {
     sctx.fillRect(0, 0, 32, 32);
 
     const resize = () => {
-      const dpr = Math.min(window.devicePixelRatio || 1, 1.5);
+      const dpr = 1;
       canvas.width = canvas.offsetWidth * dpr;
       canvas.height = canvas.offsetHeight * dpr;
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
@@ -35,23 +35,29 @@ export function GoldDustCanvas({ intensity = 1 }) {
     resize();
     window.addEventListener('resize', resize);
 
-    const count = Math.floor(28 * intensity);
+    const count = Math.floor(20 * intensity);
     const particles = Array.from({ length: count }, () => ({
       x: Math.random() * canvas.offsetWidth,
       y: Math.random() * canvas.offsetHeight,
       r: Math.random() * 2.2 + 0.6,
-      vx: (Math.random() - 0.5) * 0.22,
-      vy: -(Math.random() * 0.35 + 0.1),
+      vx: (Math.random() - 0.5) * 0.36,
+      vy: -(Math.random() * 0.52 + 0.16),
       alpha: Math.random() * 0.6 + 0.15,
       phase: Math.random() * Math.PI * 2,
-      speed: Math.random() * 0.02 + 0.008
+      speed: Math.random() * 0.036 + 0.014
     }));
 
-    const render = () => {
+    let lastFrameTime = 0;
+    const render = (now = 0) => {
       if (!isVisible) {
         animId = null;
         return;
       }
+      if (now - lastFrameTime < 32) {
+        animId = requestAnimationFrame(render);
+        return;
+      }
+      lastFrameTime = now;
       const w = canvas.offsetWidth;
       const h = canvas.offsetHeight;
       ctx.clearRect(0, 0, w, h);

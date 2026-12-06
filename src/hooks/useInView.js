@@ -6,7 +6,7 @@ import { useState, useEffect, useRef } from 'react';
  * the viewport on fast scroll or anchor jumps reveal immediately.
  */
 export function useInView(options = {}) {
-  const { threshold = 0.01, rootMargin = '220px 0px 220px 0px' } = options;
+  const { threshold = 0.01, rootMargin = '600px 0px 600px 0px' } = options;
   const ref = useRef(null);
   const [isVisible, setIsVisible] = useState(() => {
     if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
@@ -20,15 +20,20 @@ export function useInView(options = {}) {
     const node = ref.current;
     if (!node) return;
 
-    const rect = node.getBoundingClientRect();
-    if (rect.top <= (window.innerHeight || 900) + 220) {
-      setIsVisible(true);
-      return;
-    }
+    const checkVisible = () => {
+      const rect = node.getBoundingClientRect();
+      if (rect.top <= (window.innerHeight || 900) + 600) {
+        setIsVisible(true);
+        return true;
+      }
+      return false;
+    };
+
+    if (checkVisible()) return;
 
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight + 220) {
+        if (entry.isIntersecting || entry.boundingClientRect.top <= (window.innerHeight || 900) + 600) {
           setIsVisible(true);
           observer.disconnect();
         }
@@ -36,8 +41,19 @@ export function useInView(options = {}) {
       { threshold, rootMargin }
     );
 
+    const onScroll = () => {
+      if (checkVisible()) {
+        observer.disconnect();
+        window.removeEventListener('scroll', onScroll);
+      }
+    };
+
     observer.observe(node);
-    return () => observer.disconnect();
+    window.addEventListener('scroll', onScroll, { passive: true });
+    return () => {
+      observer.disconnect();
+      window.removeEventListener('scroll', onScroll);
+    };
   }, [isVisible, threshold, rootMargin]);
 
   return [ref, isVisible];
