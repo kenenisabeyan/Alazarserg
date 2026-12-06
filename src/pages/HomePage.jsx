@@ -34,7 +34,6 @@ import { SCHEDULES } from '../data/scheduleData';
 
 // Asset images & videos (web-optimized JPEGs for instant rendering)
 import teriPhoto from '../assets/web/teri.jpg';
-import dresscodePhoto from '../assets/dresscode.jpg';
 import img01 from '../assets/web/img01.jpg';
 import img02 from '../assets/web/img02.jpg';
 import img03 from '../assets/web/img03.jpg';
@@ -838,41 +837,21 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
 
                       <div className="relative z-10">
                         <Reveal variant="letterpress" delay={90}>
-                          <div className="mb-2.5 flex flex-wrap items-center justify-center gap-3 sm:flex-nowrap sm:justify-between sm:gap-5">
-                            {/* Left Small Dress Code Frame */}
-                            <div className="order-1 satin-sheen group relative h-16 w-16 shrink-0 overflow-hidden border border-[#D4B47C]/55 bg-white p-0.5 shadow-[0_8px_20px_rgba(90,75,46,0.12)] sm:h-24 sm:w-24 md:h-28 md:w-28 sm:p-1">
-                              <img
-                                src={dresscodePhoto}
-                                alt="Dress Code — White Attire"
-                                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                              />
-                            </div>
+                          <div className="mb-2.5 text-center">
+                            <p className="font-serif text-xs sm:text-[13px] font-light leading-[1.6] text-[#2D2823]">
+                              የማክበር ሰላምታችንን እያቀረብን
+                            </p>
 
-                            <div className="order-3 w-full min-w-0 text-center sm:order-2 sm:w-auto sm:flex-1">
-                              <p className="font-serif text-xs sm:text-[13px] font-light leading-[1.6] text-[#2D2823]">
-                                የማክበር ሰላምታችንን እያቀረብን
+                            <div className="my-1.5 space-y-0.5">
+                              <p className="font-serif text-sm sm:text-[15px] font-normal text-[#1F1D1B]">
+                                የአቶ አልዓዛር አስደሳች
                               </p>
-
-                              <div className="my-1.5 space-y-0.5">
-                                <p className="font-serif text-sm sm:text-[15px] font-normal text-[#1F1D1B]">
-                                  የአቶ አልዓዛር አስደሳች
-                                </p>
-                                <p className="font-serif text-[11px] sm:text-xs text-[#9A7A49]">
-                                  እና
-                                </p>
-                                <p className="font-serif text-sm sm:text-[15px] font-normal text-[#1F1D1B]">
-                                  ወ/ሪት ሂሩት በጢሶ
-                                </p>
-                              </div>
-                            </div>
-
-                            {/* Right Small Dress Code Frame */}
-                            <div className="order-2 sm:order-3 satin-sheen group relative h-16 w-16 shrink-0 overflow-hidden border border-[#D4B47C]/55 bg-white p-0.5 shadow-[0_8px_20px_rgba(90,75,46,0.12)] sm:h-24 sm:w-24 md:h-28 md:w-28 sm:p-1">
-                              <img
-                                src={dresscodePhoto}
-                                alt="Dress Code — White Attire"
-                                className="h-full w-full object-cover transition-transform duration-700 group-hover:scale-105"
-                              />
+                              <p className="font-serif text-[11px] sm:text-xs text-[#9A7A49]">
+                                እና
+                              </p>
+                              <p className="font-serif text-sm sm:text-[15px] font-normal text-[#1F1D1B]">
+                                ወ/ሪት ሂሩት በጢሶ
+                              </p>
                             </div>
                           </div>
 
@@ -899,41 +878,21 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
 
                         {/* English Translation */}
                         <Reveal variant="letterpress" delay={230}>
-                          <div className="mb-2.5 flex flex-wrap items-center justify-center gap-3 sm:flex-nowrap sm:justify-between sm:gap-5">
-                            {/* Left Small Couple Frame (img03) */}
-                            <div className="order-1 satin-sheen group relative h-16 w-16 shrink-0 overflow-hidden border border-[#D4B47C]/55 bg-white p-0.5 shadow-[0_8px_20px_rgba(90,75,46,0.12)] sm:h-24 sm:w-24 md:h-28 md:w-28 sm:p-1">
-                              <img
-                                src={img03}
-                                alt="Alazar & Hirut"
-                                className="h-full w-full object-cover object-[50%_28%] transition-transform duration-700 group-hover:scale-105"
-                              />
-                            </div>
+                          <div className="mb-2.5 text-center">
+                            <p className="font-serif text-xs sm:text-sm font-light italic leading-[1.55] text-[#4E4740]">
+                              With respectful and joyful greetings,
+                            </p>
 
-                            <div className="order-3 w-full min-w-0 text-center sm:order-2 sm:w-auto sm:flex-1">
-                              <p className="font-serif text-xs sm:text-sm font-light italic leading-[1.55] text-[#4E4740]">
-                                With respectful and joyful greetings,
+                            <div className="my-1.5 space-y-0.5">
+                              <p className="font-serif text-base sm:text-lg font-normal text-[#1F1D1B]">
+                                Mr. Alazar Asdesach
                               </p>
-
-                              <div className="my-1.5 space-y-0.5">
-                                <p className="font-serif text-base sm:text-lg font-normal text-[#1F1D1B]">
-                                  Mr. Alazar Asdesach
-                                </p>
-                                <p className="font-script text-lg sm:text-xl text-[#9A7A49] leading-none">
-                                  &amp;
-                                </p>
-                                <p className="font-serif text-base sm:text-lg font-normal text-[#1F1D1B]">
-                                  Ms. Hirut Betiso
-                                </p>
-                              </div>
-                            </div>
-
-                            {/* Right Small Couple Frame (img03) */}
-                            <div className="order-2 sm:order-3 satin-sheen group relative h-16 w-16 shrink-0 overflow-hidden border border-[#D4B47C]/55 bg-white p-0.5 shadow-[0_8px_20px_rgba(90,75,46,0.12)] sm:h-24 sm:w-24 md:h-28 md:w-28 sm:p-1">
-                              <img
-                                src={img03}
-                                alt="Alazar & Hirut"
-                                className="h-full w-full object-cover object-[50%_28%] transition-transform duration-700 group-hover:scale-105"
-                              />
+                              <p className="font-script text-lg sm:text-xl text-[#9A7A49] leading-none">
+                                &amp;
+                              </p>
+                              <p className="font-serif text-base sm:text-lg font-normal text-[#1F1D1B]">
+                                Ms. Hirut Betiso
+                              </p>
                             </div>
                           </div>
 
