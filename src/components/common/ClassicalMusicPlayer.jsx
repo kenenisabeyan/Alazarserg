@@ -11,7 +11,7 @@ export function ClassicalMusicPlayer() {
 
   useEffect(() => weddingAudio.subscribe(setAudioState), []);
 
-  const { isPlaying, track } = audioState;
+  const { isPlaying, track, totalTracks } = audioState;
 
   return (
     <div
@@ -42,15 +42,17 @@ export function ClassicalMusicPlayer() {
         ))}
       </div>
 
-      <button
-        type="button"
-        onClick={() => weddingAudio.nextTrack()}
-        aria-label="Next classical wedding piece"
-        title="Next Classical Piece"
-        className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#D4B47C]/40 bg-white/10 text-[#F5E6CC] transition hover:border-[#F5E6CC] hover:bg-white/20 hover:text-white focus:outline-none"
-      >
-        <SkipForward className="h-3 w-3" />
-      </button>
+      {totalTracks > 1 && (
+        <button
+          type="button"
+          onClick={() => weddingAudio.nextTrack()}
+          aria-label="Next classical wedding piece"
+          title="Next Classical Piece"
+          className="flex h-6 w-6 shrink-0 items-center justify-center rounded-full border border-[#D4B47C]/40 bg-white/10 text-[#F5E6CC] transition hover:border-[#F5E6CC] hover:bg-white/20 hover:text-white focus:outline-none"
+        >
+          <SkipForward className="h-3 w-3" />
+        </button>
+      )}
     </div>
   );
 }
