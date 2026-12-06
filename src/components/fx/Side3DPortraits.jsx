@@ -81,6 +81,7 @@ function PortraitFrame({
               src={portrait.image}
               alt={portrait.title}
               loading="eager"
+              fetchPriority="high"
               decoding="async"
               className={`h-full w-full object-cover brightness-[0.94] contrast-[1.03] transition-all duration-700 ease-out group-hover:brightness-[1.04] ${
                 portrait.imgClassName || 'object-top group-hover:scale-[1.07]'

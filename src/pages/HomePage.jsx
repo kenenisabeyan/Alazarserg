@@ -43,7 +43,7 @@ import img05 from '../assets/web/img05.jpg';
 import img07 from '../assets/web/img07.jpg';
 import img08 from '../assets/web/img08.jpg';
 import heroSectionVideo from '../assets/web/herosectionvideo.mp4';
-import weddingCarsVideo from '../assets/weddingcars.mp4';
+import weddingCarsVideo from '../assets/web/weddingcars.mp4';
 import secondVideo from '../assets/web/secondvideo.mp4';
 
 const couplePortrait = img01;
@@ -259,7 +259,7 @@ function MarqueePhotoCard({ photo, onSelect }) {
       <img
         src={photo.src}
         alt={photo.title}
-        loading="lazy"
+        loading="eager"
         decoding="async"
         className="h-full w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-[1.06]"
       />
@@ -309,33 +309,36 @@ function GalleryPhotoCard({ photo, onSelect }) {
  * Renders lightweight image immediately, streams video only after page load
  * when near/inside viewport, and pauses off-screen to keep UI and gallery fast.
  */
-function LazyVideo({ src, posterSrc, videosReady, className = '' }) {
+function LazyVideo({ src, posterSrc, videosReady, eager = false, shouldPlay = true, className = '' }) {
   const wrapRef = useRef(null);
   const videoRef = useRef(null);
-  const [inView, setInView] = useState(false);
+  const [inView, setInView] = useState(eager);
 
   React.useEffect(() => {
     const node = wrapRef.current;
     if (!node) return;
     const observer = new IntersectionObserver(
       ([entry]) => setInView(entry.isIntersecting),
-      { rootMargin: '120px 0px', threshold: 0.01 }
+      { rootMargin: '420px 0px', threshold: 0.01 }
     );
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
+
+  const canMount = eager || (videosReady && inView);
+  const activePlay = shouldPlay && inView && videosReady;
 
   React.useEffect(() => {
     const vid = videoRef.current;
     if (!vid) return;
     vid.muted = true;
     vid.defaultMuted = true;
-    if (inView && videosReady) {
+    if (activePlay) {
       vid.play().catch(() => {});
     } else {
       vid.pause();
     }
-  }, [inView, videosReady]);
+  }, [activePlay]);
 
   return (
     <div ref={wrapRef} className="relative h-full w-full overflow-hidden">
@@ -344,22 +347,25 @@ function LazyVideo({ src, posterSrc, videosReady, className = '' }) {
           src={posterSrc}
           alt=""
           aria-hidden="true"
+          loading="eager"
+          fetchPriority={eager ? 'high' : undefined}
+          decoding="async"
           className={className}
         />
       )}
-      {videosReady && inView && (
+      {canMount && (
         <video
           ref={videoRef}
           src={src}
-          autoPlay
+          autoPlay={activePlay}
           loop
           muted
           playsInline
-          preload="auto"
+          preload={eager ? 'auto' : 'metadata'}
           onCanPlay={(e) => {
             e.currentTarget.muted = true;
             e.currentTarget.defaultMuted = true;
-            if (inView && videosReady) {
+            if (activePlay) {
               e.currentTarget.play().catch(() => {});
             }
           }}
@@ -421,25 +427,7 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
   }, []);
 
   React.useEffect(() => {
-    if (!introDone) {
-      setVideosReady(false);
-      return;
-    }
-    let timer;
-    const scheduleVideos = () => {
-      timer = setTimeout(() => setVideosReady(true), 150);
-    };
-
-    if (document.readyState === 'complete') {
-      scheduleVideos();
-    } else {
-      window.addEventListener('load', scheduleVideos, { once: true });
-    }
-
-    return () => {
-      clearTimeout(timer);
-      window.removeEventListener('load', scheduleVideos);
-    };
+    setVideosReady(true);
   }, [introDone]);
 
   // Schedule & Map inline expansion — NO popup, NO navigation
@@ -513,14 +501,16 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
       >
         <div
           ref={heroBgParallaxRef}
-          className={`pointer-events-none absolute inset-0 will-change-transform transition-opacity duration-[1600ms] ease-[cubic-bezier(0.16,1,0.3,1)] ${
-            heroReveal ? 'opacity-100' : 'opacity-75'
+          className={`pointer-events-none absolute inset-0 will-change-transform transition-opacity duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            heroReveal ? 'opacity-100' : 'opacity-85'
           }`}
         >
           <LazyVideo
             src={heroSectionVideo}
             posterSrc={teriPhoto}
             videosReady={videosReady}
+            eager
+            shouldPlay={heroReveal || introDone}
             className="pointer-events-none absolute inset-0 h-full w-full object-cover"
           />
         </div>
@@ -531,7 +521,7 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
         <LuminousArchHeroArt mouseOffset={mouseOffset} />
         <GoldDustCanvas intensity={0.9} />
         <div
-          className={`pointer-events-none absolute inset-0 z-10 transition-all duration-1000 ease-[cubic-bezier(0.16,1,0.3,1)] delay-500 ${
+          className={`pointer-events-none absolute inset-0 z-10 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] delay-150 ${
             heroReveal ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
           }`}
         >
@@ -543,8 +533,8 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
           className="relative z-20 mx-auto w-full max-w-5xl px-12 sm:px-4 will-change-transform"
         >
           <div
-            className={`inline-flex items-center justify-center gap-2 sm:gap-3.5 transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] delay-75 ${
-              heroReveal ? 'translate-y-0 opacity-100' : '-translate-y-3 opacity-0'
+            className={`inline-flex items-center justify-center gap-2 sm:gap-3.5 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              heroReveal ? 'translate-y-0 opacity-100' : '-translate-y-2 opacity-0'
             }`}
           >
             <span className="h-px w-5 sm:w-12 bg-gradient-to-r from-transparent to-[#E8D4AE]/70" />
@@ -558,22 +548,22 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
 
           <h1 className="mt-1 sm:mt-2.5 whitespace-nowrap font-serif text-[1.15rem] font-light tracking-[0.04em] sm:tracking-[0.06em] sm:text-5xl md:text-6xl lg:text-7xl drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
             <span
-              className={`inline-block transition-all duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] delay-150 ${
-                heroReveal ? 'translate-y-0 opacity-100' : 'translate-y-6 opacity-0'
+              className={`inline-block transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] delay-75 ${
+                heroReveal ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
               }`}
             >
               {WEDDING_CONFIG.couple.groom.toUpperCase()}
             </span>
             <span
-              className={`mx-1 sm:mx-3 inline-block font-script text-[1.2rem] text-[#E5C98E] sm:text-5xl md:text-6xl drop-shadow-[0_2px_12px_rgba(229,201,142,0.45)] transition-all duration-700 ease-[cubic-bezier(0.16,1,0.3,1)] delay-300 ${
+              className={`mx-1 sm:mx-3 inline-block font-script text-[1.2rem] text-[#E5C98E] sm:text-5xl md:text-6xl drop-shadow-[0_2px_12px_rgba(229,201,142,0.45)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] delay-100 ${
                 heroReveal ? 'scale-100 opacity-100' : 'scale-75 opacity-0'
               }`}
             >
               &amp;
             </span>
             <span
-              className={`inline-block transition-all duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] delay-[420ms] ${
-                heroReveal ? 'translate-y-0 opacity-100' : 'translate-y-7 opacity-0'
+              className={`inline-block transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] delay-150 ${
+                heroReveal ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
               }`}
             >
               {WEDDING_CONFIG.couple.bride.toUpperCase()}
@@ -582,8 +572,8 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
         </div>
 
         <div
-          className={`absolute inset-x-0 bottom-[66px] sm:inset-x-4 sm:bottom-8 z-20 flex flex-col items-center gap-2 sm:gap-3 px-[74px] sm:px-0 text-center transition-all duration-[900ms] ease-[cubic-bezier(0.16,1,0.3,1)] delay-[600ms] ${
-            heroReveal ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
+          className={`absolute inset-x-0 bottom-[66px] sm:inset-x-4 sm:bottom-8 z-20 flex flex-col items-center gap-2 sm:gap-3 px-[74px] sm:px-0 text-center transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] delay-200 ${
+            heroReveal ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
           }`}
         >
           <p className="font-sans text-[7.5px] sm:text-xs uppercase tracking-[0.1em] sm:tracking-[0.26em] text-[#F2EAE0]/95 drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)] leading-relaxed">
@@ -670,6 +660,9 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
                     <img
                       src={teriPhoto}
                       alt={`${WEDDING_CONFIG.couple.fullNames} — ${WEDDING_CONFIG.date.ethiopianDisplay}`}
+                      loading="eager"
+                      fetchPriority="high"
+                      decoding="async"
                       className="block h-auto w-full object-cover transition-transform duration-700 ease-[cubic-bezier(0.19,1,0.22,1)] group-hover:scale-[1.03]"
                     />
                     <div

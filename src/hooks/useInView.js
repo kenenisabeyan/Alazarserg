@@ -6,7 +6,7 @@ import { useState, useEffect, useRef } from 'react';
  * the viewport on fast scroll or anchor jumps reveal immediately.
  */
 export function useInView(options = {}) {
-  const { threshold = 0.06, rootMargin = '0px 0px -6% 0px' } = options;
+  const { threshold = 0.01, rootMargin = '220px 0px 220px 0px' } = options;
   const ref = useRef(null);
   const [isVisible, setIsVisible] = useState(() => {
     if (typeof window !== 'undefined' && window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) {
@@ -20,9 +20,15 @@ export function useInView(options = {}) {
     const node = ref.current;
     if (!node) return;
 
+    const rect = node.getBoundingClientRect();
+    if (rect.top <= (window.innerHeight || 900) + 220) {
+      setIsVisible(true);
+      return;
+    }
+
     const observer = new IntersectionObserver(
       ([entry]) => {
-        if (entry.isIntersecting || entry.boundingClientRect.top < window.innerHeight) {
+        if (entry.isIntersecting || entry.boundingClientRect.top <= window.innerHeight + 220) {
           setIsVisible(true);
           observer.disconnect();
         }

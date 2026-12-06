@@ -202,68 +202,58 @@
    ============================================================ */
 .editorial-reveal {
   opacity: 0;
-  will-change: transform, opacity, filter;
-  transition-property: opacity, transform, clip-path, filter;
+  will-change: transform, opacity;
+  transition-property: opacity, transform, clip-path;
   transition-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
 }
 
 .editorial-reveal--fade-up {
-  transform: translate3d(0, 28px, 0);
-  filter: blur(3px);
+  transform: translate3d(0, 18px, 0);
 }
 
 .editorial-reveal--slide-left {
-  transform: translate3d(-32px, 0, 0);
-  filter: blur(3px);
+  transform: translate3d(-22px, 0, 0);
 }
 
 .editorial-reveal--slide-right {
-  transform: translate3d(32px, 0, 0);
-  filter: blur(3px);
+  transform: translate3d(22px, 0, 0);
 }
 
 .editorial-reveal--scale-in {
-  transform: translate3d(0, 16px, 0) scale(0.965);
-  filter: blur(2.5px);
+  transform: translate3d(0, 12px, 0) scale(0.975);
 }
 
 .editorial-reveal--curtain {
-  transform: translate3d(0, 18px, 0);
+  transform: translate3d(0, 14px, 0);
   clip-path: inset(0 0 100% 0);
 }
 
 .editorial-reveal--unveil {
-  transform: translate3d(0, 22px, 0) scale(1.03);
-  clip-path: inset(0 0 18% 0);
+  transform: translate3d(0, 14px, 0) scale(1.02);
+  clip-path: inset(0 0 12% 0);
 }
 
 .editorial-reveal--letterpress {
-  transform: translate3d(0, 18px, 0) skewY(0.8deg);
-  filter: blur(3.5px);
+  transform: translate3d(0, 12px, 0);
 }
 
 .editorial-reveal--card-rise {
-  transform: perspective(1000px) rotateX(6deg) translate3d(0, 30px, 0) scale(0.97);
-  transform-origin: center top;
-  filter: blur(2px);
+  transform: translate3d(0, 18px, 0) scale(0.985);
 }
 
 .editorial-reveal--divider-expand {
-  transform: scaleX(0.18);
+  transform: scaleX(0.35);
   transform-origin: center center;
 }
 
 .editorial-reveal--photo-bloom {
-  transform: translate3d(0, 14px, 0) scale(1.08);
-  clip-path: inset(5% 4% 5% 4%);
-  filter: blur(2px);
+  transform: translate3d(0, 10px, 0) scale(1.04);
 }
 
 .editorial-reveal.is-visible {
   opacity: 1;
-  transform: perspective(1000px) rotateX(0deg) translate3d(0, 0, 0) scale(1) skewY(0deg);
+  transform: translate3d(0, 0, 0) scale(1);
   clip-path: inset(0 0 0 0);
-  filter: blur(0px);
 }
 
 /* Satin Gold Sweep Sheen on Image/Card Hover */
@@ -298,18 +288,16 @@
 @keyframes panelReveal {
   from {
     opacity: 0;
-    transform: translate3d(0, 24px, 0) scale(0.985);
-    filter: blur(3px);
+    transform: translate3d(0, 12px, 0);
   }
   to {
     opacity: 1;
-    transform: translate3d(0, 0, 0) scale(1);
-    filter: blur(0px);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 .panel-reveal {
-  animation: panelReveal 0.72s cubic-bezier(0.19, 1, 0.22, 1) both;
+  animation: panelReveal 0.36s cubic-bezier(0.19, 1, 0.22, 1) both;
 }
 
 @keyframes drawerSlideIn {

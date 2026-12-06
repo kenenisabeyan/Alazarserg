@@ -195,15 +195,15 @@ export function EnvelopeIntro({ onRevealHero, onComplete, guestName = '' }) {
     setStage('flapOpening');
 
     timersRef.current.push(
-      setTimeout(() => setStage('cardRising'), 520),
+      setTimeout(() => setStage('cardRising'), 420),
       setTimeout(() => {
         setStage('exiting');
         onRevealHero?.();
-      }, 2800),
+      }, 1950),
       setTimeout(() => {
         setStage('done');
         onComplete?.();
-      }, 3650)
+      }, 2600)
     );
   };
 
@@ -217,7 +217,7 @@ export function EnvelopeIntro({ onRevealHero, onComplete, guestName = '' }) {
   return (
     <div
       onMouseMove={handlePointerMove}
-      className={`fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden px-4 transition-all duration-[850ms] ease-out ${
+      className={`fixed inset-0 z-50 flex flex-col items-center justify-center overflow-hidden px-4 transition-all duration-[650ms] ease-out ${
         isExiting ? 'pointer-events-none opacity-0 scale-[1.04]' : 'opacity-100 scale-100'
       }`}
       style={{
