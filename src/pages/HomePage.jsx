@@ -313,54 +313,52 @@ function LazyVideo({
   posterSrc,
   videosReady,
   eager = false,
-  shouldPlay = true,
   onStreamReady,
   className = ''
 }) {
-  const wrapRef = useRef(null);
   const videoRef = useRef(null);
   const readySentRef = useRef(false);
-  const [inView, setInView] = useState(eager);
-  const [dataReady, setDataReady] = useState(false);
-
-  React.useEffect(() => {
-    const node = wrapRef.current;
-    if (!node) return;
-    const observer = new IntersectionObserver(
-      ([entry]) => setInView(entry.isIntersecting),
-      { rootMargin: '700px 0px', threshold: 0.01 }
-    );
-    observer.observe(node);
-    return () => observer.disconnect();
-  }, []);
 
   const canMount = eager || videosReady;
-  const activePlay = shouldPlay && inView && (eager || videosReady);
 
   const notifyReady = () => {
-    setDataReady(true);
     if (!readySentRef.current) {
       readySentRef.current = true;
       onStreamReady?.();
     }
   };
 
+  const attachVideoRef = React.useCallback((node) => {
+    videoRef.current = node;
+    if (!node) return;
+    node.muted = true;
+    node.defaultMuted = true;
+    node.playsInline = true;
+    node.setAttribute('muted', '');
+    node.setAttribute('playsinline', '');
+    node.setAttribute('webkit-playsinline', 'true');
+    node.setAttribute('autoplay', '');
+    node.play().catch(() => {});
+  }, []);
+
   React.useEffect(() => {
-    const vid = videoRef.current;
-    if (!vid) return;
-    vid.muted = true;
-    vid.defaultMuted = true;
-    if (activePlay) {
-      if (vid.paused) {
+    if (!canMount || typeof document === 'undefined') return;
+    const handleVisibility = () => {
+      const vid = videoRef.current;
+      if (!vid) return;
+      if (document.hidden) {
+        vid.pause();
+      } else {
+        vid.muted = true;
         vid.play().catch(() => {});
       }
-    } else if (!vid.paused) {
-      vid.pause();
-    }
-  }, [activePlay]);
+    };
+    document.addEventListener('visibilitychange', handleVisibility);
+    return () => document.removeEventListener('visibilitychange', handleVisibility);
+  }, [canMount]);
 
   return (
-    <div ref={wrapRef} className="relative h-full w-full overflow-hidden">
+    <div className="relative h-full w-full overflow-hidden">
       {posterSrc && (
         <img
           src={posterSrc}
@@ -374,9 +372,10 @@ function LazyVideo({
       )}
       {canMount && (
         <video
-          ref={videoRef}
+          ref={attachVideoRef}
           src={src}
-          autoPlay={activePlay}
+          poster={posterSrc}
+          autoPlay
           loop
           muted
           playsInline
@@ -387,7 +386,7 @@ function LazyVideo({
             notifyReady();
             e.currentTarget.muted = true;
             e.currentTarget.defaultMuted = true;
-            if (activePlay && e.currentTarget.paused) {
+            if (e.currentTarget.paused) {
               e.currentTarget.play().catch(() => {});
             }
           }}
@@ -395,13 +394,11 @@ function LazyVideo({
             notifyReady();
             e.currentTarget.muted = true;
             e.currentTarget.defaultMuted = true;
-            if (activePlay && e.currentTarget.paused) {
+            if (e.currentTarget.paused) {
               e.currentTarget.play().catch(() => {});
             }
           }}
-          className={`${className} transition-opacity duration-200 ${
-            dataReady ? 'opacity-100' : 'opacity-0'
-          }`}
+          className={className}
         />
       )}
     </div>
@@ -421,10 +418,11 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
   const heroTitleParallaxRef = useRef(null);
   const dayVideoParallaxRef = useRef(null);
 
-  // 60fps GPU scroll-linked parallax for Hero & The Day depth (zero React re-renders)
+  // Desktop-only 60fps GPU scroll-linked parallax (disabled on touch/mobile so videos stay hardware-accelerated and fluid)
   React.useEffect(() => {
     if (typeof window === 'undefined') return;
     if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    if (window.matchMedia?.('(pointer: coarse)').matches || window.innerWidth < 768) return;
 
     let rafPending = false;
     const updateParallax = () => {
