@@ -201,56 +201,24 @@
    GPU-composited transform, opacity, clip-path & subtle silk un-blur
    ============================================================ */
 .editorial-reveal {
-  opacity: 0.01;
-  will-change: transform, opacity;
-  transition-property: opacity, transform;
-  transition-timing-function: cubic-bezier(0.22, 1, 0.36, 1);
+  opacity: 1;
+  transform: none;
+  will-change: auto;
 }
 
-.editorial-reveal--fade-up {
-  transform: translate3d(0, 12px, 0);
-}
-
-.editorial-reveal--slide-left {
-  transform: translate3d(-14px, 0, 0);
-}
-
-.editorial-reveal--slide-right {
-  transform: translate3d(14px, 0, 0);
-}
-
-.editorial-reveal--scale-in {
-  transform: translate3d(0, 8px, 0) scale(0.985);
-}
-
-.editorial-reveal--curtain {
-  transform: translate3d(0, 10px, 0);
-}
-
-.editorial-reveal--unveil {
-  transform: translate3d(0, 10px, 0) scale(1.01);
-}
-
-.editorial-reveal--letterpress {
-  transform: translate3d(0, 8px, 0);
-}
-
-.editorial-reveal--card-rise {
-  transform: translate3d(0, 12px, 0) scale(0.99);
-}
-
-.editorial-reveal--divider-expand {
-  transform: scaleX(0.5);
-  transform-origin: center center;
-}
-
-.editorial-reveal--photo-bloom {
-  transform: translate3d(0, 8px, 0) scale(1.02);
-}
-
+.editorial-reveal--fade-up,
+.editorial-reveal--slide-left,
+.editorial-reveal--slide-right,
+.editorial-reveal--scale-in,
+.editorial-reveal--curtain,
+.editorial-reveal--unveil,
+.editorial-reveal--letterpress,
+.editorial-reveal--card-rise,
+.editorial-reveal--divider-expand,
+.editorial-reveal--photo-bloom,
 .editorial-reveal.is-visible {
   opacity: 1;
-  transform: translate3d(0, 0, 0) scale(1);
+  transform: none;
 }
 
 /* Satin Gold Sweep Sheen on Image/Card Hover */

@@ -191,6 +191,17 @@ export function EnvelopeIntro({ onRevealHero, onComplete, guestName = '' }) {
   const handleOpen = () => {
     if (stage !== 'sealed') return;
     weddingAudio.startFromGesture();
+    if (typeof document !== 'undefined') {
+      document.querySelectorAll('video').forEach((vid) => {
+        vid.muted = true;
+        vid.defaultMuted = true;
+        vid.playsInline = true;
+        vid.setAttribute('muted', '');
+        vid.setAttribute('playsinline', '');
+        vid.setAttribute('webkit-playsinline', 'true');
+        vid.play().catch(() => {});
+      });
+    }
     setTilt({ x: 0, y: 0 });
     setStage('flapOpening');
 
