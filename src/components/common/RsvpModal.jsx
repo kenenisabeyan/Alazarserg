@@ -1,5 +1,10 @@
 import React, { useState, useEffect } from 'react';
 import { X, Check, Calendar, Music, Send, Edit3 } from 'lucide-react';
+import {
+  StationeryCornerFiligree,
+  RoyalSectionDivider,
+  CrestFlourish
+} from '../art/RoyalOrnaments';
 import { downloadCalendarInvite } from '../../utils/calendar';
 import { WEDDING_CONFIG } from '../../config/weddingConfig';
 
@@ -24,8 +29,11 @@ const WEEKEND_EVENTS = [
 /**
  * Complete Functional RSVP Modal with Local Persistence & Keyboard Support
  */
-export function RsvpModal({ isOpen, onClose, onSuccess }) {
-  const [form, setForm] = useState(DEFAULT_FORM);
+export function RsvpModal({ isOpen, onClose, onSuccess, defaultGuestName = '' }) {
+  const [form, setForm] = useState(() => ({
+    ...DEFAULT_FORM,
+    fullName: defaultGuestName || ''
+  }));
   const [submitted, setSubmitted] = useState(false);
 
   // Hydrate saved RSVP on mount
@@ -35,14 +43,22 @@ export function RsvpModal({ isOpen, onClose, onSuccess }) {
       if (saved) {
         const parsed = JSON.parse(saved);
         if (parsed?.form) {
-          setForm({ ...DEFAULT_FORM, ...parsed.form });
+          setForm({
+            ...DEFAULT_FORM,
+            ...parsed.form,
+            fullName: parsed.form.fullName || defaultGuestName || ''
+          });
           setSubmitted(Boolean(parsed.submitted));
+          return;
         }
+      }
+      if (defaultGuestName) {
+        setForm((prev) => (prev.fullName ? prev : { ...prev, fullName: defaultGuestName }));
       }
     } catch {
       // Ignore storage errors
     }
-  }, []);
+  }, [defaultGuestName]);
 
   // Close on Escape key
   useEffect(() => {
@@ -92,24 +108,30 @@ export function RsvpModal({ isOpen, onClose, onSuccess }) {
       role="dialog"
       aria-modal="true"
       aria-label="Wedding RSVP"
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[#1F1D1B]/60 p-4 backdrop-blur-sm animate-fade-in"
+      className="backdrop-fade-in fixed inset-0 z-50 flex items-center justify-center bg-[#1F1D1B]/65 p-4 backdrop-blur-sm"
       onClick={onClose}
     >
       <div
         onClick={(e) => e.stopPropagation()}
-        className="relative max-h-[90vh] w-full max-w-lg overflow-y-auto rounded-3xl border border-[#B89B72]/40 bg-[#FAF8F5] p-6 shadow-2xl sm:p-9"
+        className="panel-reveal relative max-h-[90vh] w-full max-w-lg overflow-y-auto border border-[#DFD5C0] bg-gradient-to-b from-white via-[#FCFBF8] to-[#F9F4EA] p-7 shadow-[0_30px_80px_rgba(18,16,14,0.42)] sm:p-10"
       >
+        <StationeryCornerFiligree sizeClass="h-9 w-9 sm:h-11 sm:w-11" />
+        <div
+          aria-hidden="true"
+          className="pointer-events-none absolute inset-3 border border-[#B89B72]/18 sm:inset-4"
+        />
+
         <button
           type="button"
           onClick={onClose}
           aria-label="Close RSVP modal"
-          className="absolute right-5 top-5 flex h-9 w-9 items-center justify-center rounded-full border border-[#1F1D1B]/10 text-[#1F1D1B]/70 transition hover:bg-[#F0ECE4] hover:text-[#1F1D1B]"
+          className="absolute right-5 top-5 z-20 flex h-9 w-9 items-center justify-center rounded-full border border-[#D4C8B4] bg-white/80 text-[#1F1D1B]/70 transition hover:border-[#9A7A49] hover:bg-[#FAF8F5] hover:text-[#1F1D1B]"
         >
           <X className="h-4 w-4" />
         </button>
 
         {submitted ? (
-          <div className="py-6 text-center">
+          <div className="panel-reveal relative z-10 py-6 text-center">
             <div className="mx-auto flex h-16 w-16 items-center justify-center rounded-full bg-[#6E7B68]/15 text-[#6E7B68]">
               <Check className="h-8 w-8" />
             </div>
@@ -187,15 +209,16 @@ export function RsvpModal({ isOpen, onClose, onSuccess }) {
             </button>
           </div>
         ) : (
-          <div>
+          <div className="relative z-10">
             <div className="text-center">
-              <p className="font-sans text-[11px] uppercase tracking-[0.32em] text-[#B89B72]">
+              <CrestFlourish className="mx-auto mb-2 h-7 w-32" />
+              <p className="font-sans text-[11px] uppercase tracking-[0.32em] text-[#9A7A49]">
                 Kindly Reply By {WEDDING_CONFIG.date.rsvpDeadline}
               </p>
-              <h3 className="mt-2 font-serif text-3xl text-[#1F1D1B] sm:text-4xl">
+              <h3 className="mt-2 font-serif text-3xl text-[#1F1D1B] sm:text-4xl font-light">
                 Celebrate With Us
               </h3>
-              <div className="mx-auto mt-3 h-px w-12 bg-[#B89B72]/50" />
+              <RoyalSectionDivider className="mt-3" />
             </div>
 
             <form onSubmit={handleSubmit} className="mt-6 space-y-4">

@@ -22,7 +22,7 @@ export default {
         }
       },
       fontFamily: {
-        serif: ['"Cormorant Garamond"', 'Georgia', 'serif'],
+        serif: ['"Cormorant Garamond"', '"Noto Serif Ethiopic"', 'Georgia', 'serif'],
         script: ['"Pinyon Script"', 'cursive'],
         sans: ['"Plus Jakarta Sans"', '-apple-system', 'BlinkMacSystemFont', 'sans-serif'],
       },

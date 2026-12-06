@@ -12,7 +12,12 @@ import {
   Wind,
   Footprints
 } from 'lucide-react';
+import {
+  CrestFlourish,
+  RoyalSectionDivider
+} from '../components/art/RoyalOrnaments';
 import { GoldDustCanvas } from '../components/fx/GoldDustCanvas';
+import { Reveal } from '../components/fx/Reveal';
 import { CoupleContacts } from '../components/common/CoupleContacts';
 import { TiltCard } from '../components/fx/TiltCard';
 import { TimelineArtwork } from '../components/art/TimelineArtwork';
@@ -57,24 +62,33 @@ export function TheDayPage({ onNavigate, onOpenRsvp, onShowToast }) {
         <GoldDustCanvas intensity={0.6} />
 
         <div className="relative z-10 mx-auto max-w-3xl text-center">
-          <div className="mb-4 flex items-center justify-center gap-3">
-            <span className="h-px w-8 bg-[#B89B72]/70" />
-            <span className="font-sans text-[10px] font-medium uppercase tracking-[0.36em] text-[#8F7347] sm:text-xs">
-              Schedule &bull; Venue &bull; Attire
-            </span>
-            <span className="h-px w-8 bg-[#B89B72]/70" />
-          </div>
+          <Reveal variant="divider-expand" delay={0}>
+            <CrestFlourish className="mx-auto mb-3 h-8 w-36" />
+          </Reveal>
+          <Reveal variant="letterpress" delay={60}>
+            <div className="mb-3 flex items-center justify-center gap-3">
+              <span className="h-px w-8 bg-[#B89B72]/70" />
+              <span className="font-sans text-[10px] font-medium uppercase tracking-[0.36em] text-[#8F7347] sm:text-xs">
+                Schedule &bull; Venue &bull; Attire
+              </span>
+              <span className="h-px w-8 bg-[#B89B72]/70" />
+            </div>
 
-          <h1 className="font-serif text-5xl font-light tracking-wide text-[#1F1D1B] sm:text-7xl">
-            The Day
-          </h1>
+            <h1 className="font-serif text-5xl font-light tracking-wide text-[#1F1D1B] sm:text-7xl">
+              The Day
+            </h1>
 
-          <p className="mx-auto mt-4 max-w-xl font-sans text-sm leading-relaxed text-[#5C554E] sm:text-base">
-            Every timeless moment of <strong className="font-medium text-[#1F1D1B]">{WEDDING_CONFIG.couple.names}</strong>—from
-            our sunlit ceremony and directions to curated attire inspiration.
-          </p>
+            <p className="mx-auto mt-4 max-w-xl font-sans text-sm leading-relaxed text-[#5C554E] sm:text-base">
+              Every timeless moment of <strong className="font-medium text-[#1F1D1B]">{WEDDING_CONFIG.couple.names}</strong>, from
+              our sunlit ceremony and directions to curated attire inspiration.
+            </p>
+          </Reveal>
+          <Reveal variant="divider-expand" delay={140}>
+            <RoyalSectionDivider className="mt-5" />
+          </Reveal>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+          <Reveal variant="fade-up" delay={180}>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
             {[
               { label: 'Event Timeline', href: '#day-timeline' },
               { label: 'Venue & Directions', href: '#day-venue' },
@@ -89,6 +103,7 @@ export function TheDayPage({ onNavigate, onOpenRsvp, onShowToast }) {
               </a>
             ))}
           </div>
+          </Reveal>
         </div>
       </section>
 
@@ -164,7 +179,9 @@ export function TheDayPage({ onNavigate, onOpenRsvp, onShowToast }) {
                     </div>
 
                     {/* Art Column */}
-                    <div
+                    <Reveal
+                      variant={isEven ? 'slide-left' : 'slide-right'}
+                      delay={80}
                       className={`hidden md:flex ${
                         isEven ? 'md:order-1 md:justify-end md:pr-4' : 'md:order-2 md:justify-start md:pl-4'
                       }`}
@@ -172,10 +189,12 @@ export function TheDayPage({ onNavigate, onOpenRsvp, onShowToast }) {
                       <TiltCard>
                         <TimelineArtwork type={item.art} />
                       </TiltCard>
-                    </div>
+                    </Reveal>
 
                     {/* Details Card */}
-                    <div
+                    <Reveal
+                      variant="card-rise"
+                      delay={140}
                       className={`${
                         isEven
                           ? 'md:order-2 md:pl-4 md:text-left'
@@ -183,7 +202,7 @@ export function TheDayPage({ onNavigate, onOpenRsvp, onShowToast }) {
                       }`}
                     >
                       <TiltCard>
-                        <div className="rounded-3xl border border-[#B89B72]/30 bg-white/85 p-6 shadow-[0_14px_34px_rgba(31,29,27,0.04)] backdrop-blur-sm transition hover:border-[#B89B72]/65 sm:p-7">
+                        <div className="border border-[#DFD5C0] bg-gradient-to-b from-white via-[#FCFBF8] to-[#F9F4EA] p-6 shadow-[0_14px_34px_rgba(31,29,27,0.05)] backdrop-blur-sm transition-all duration-500 hover:border-[#B89B72]/75 hover:shadow-[0_20px_42px_rgba(58,44,28,0.09)] sm:p-7">
                           <div
                             className={`flex items-center gap-3 ${
                               isEven ? 'md:justify-start' : 'md:justify-end'
@@ -209,7 +228,7 @@ export function TheDayPage({ onNavigate, onOpenRsvp, onShowToast }) {
                           </p>
                         </div>
                       </TiltCard>
-                    </div>
+                    </Reveal>
                   </div>
                 );
               })}
@@ -247,7 +266,7 @@ export function TheDayPage({ onNavigate, onOpenRsvp, onShowToast }) {
                   About The Setting
                 </p>
                 <p className="mt-2 font-sans text-sm leading-relaxed text-[#5C554E]">
-                  Set in Hawassa near the serene shores of Lake Hawassa in Haik Dar Subcity—Villa Alpha
+                  Set in Hawassa near the serene shores of Lake Hawassa in Haik Dar Subcity, Villa Alpha
                   International Hotel hosts our sacred Covenant Ceremony, cake cutting, and worship
                   celebration surrounded by lush gardens and Ethiopian hospitality.
                 </p>
@@ -447,7 +466,7 @@ export function TheDayPage({ onNavigate, onOpenRsvp, onShowToast }) {
                 </p>
                 <p className="mt-1 font-serif text-lg">Garden Lawns</p>
                 <p className="mt-0.5 font-sans text-xs text-[#D1C8BC]">
-                  Ceremony is on manicured grass—block heels, wedges, or flats recommended.
+                  Ceremony is on manicured grass; block heels, wedges, or flats recommended.
                 </p>
               </div>
             </div>

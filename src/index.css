@@ -3,10 +3,24 @@
 @tailwind utilities;
 
 @layer base {
-  html {
-    scroll-behavior: smooth;
+  html,
+  body {
+    overflow-x: clip;
+    max-width: 100%;
+    scroll-behavior: auto;
+    overscroll-behavior-y: none;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+    scrollbar-width: none;
+    -ms-overflow-style: none;
+  }
+
+  /* Hide native browser scrollbar gutter so full-bleed sections run edge-to-edge */
+  html::-webkit-scrollbar,
+  body::-webkit-scrollbar {
+    display: none;
+    width: 0;
+    height: 0;
   }
 }
 
@@ -90,6 +104,21 @@
   animation: digitPop 0.3s ease-out;
 }
 
+@keyframes digitGlide {
+  from {
+    opacity: 0.45;
+    transform: translate3d(0, 7px, 0) scale(0.95);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+.digit-glide {
+  animation: digitGlide 0.36s cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
 /* Seamless Dual-Direction Marquee Tracks */
 @keyframes marqueeLeft {
   0% {
@@ -128,6 +157,18 @@
   animation-play-state: paused;
 }
 
+.eq-bar {
+  animation: eqPulse 0.9s ease-in-out infinite alternate;
+}
+@keyframes eqPulse {
+  0% { height: 4px; opacity: 0.65; }
+  100% { height: 15px; opacity: 1; }
+}
+.eq-bar-1 { animation-duration: 0.68s; animation-delay: 0s; }
+.eq-bar-2 { animation-duration: 0.88s; animation-delay: 0.16s; }
+.eq-bar-3 { animation-duration: 0.72s; animation-delay: 0.32s; }
+.eq-bar-4 { animation-duration: 0.94s; animation-delay: 0.12s; }
+
 /* Ambient Floating 3D Side Movement for Flanking Portraits */
 @keyframes sideFloatLeft {
   0%, 100% {
@@ -153,6 +194,164 @@
 
 .side-portrait-right-float {
   animation: sideFloatRight 5.8s ease-in-out 0.8s infinite;
+}
+
+/* ============================================================
+   EDITORIAL SCROLL REVEAL CHOREOGRAPHY
+   GPU-composited transform, opacity, clip-path & subtle silk un-blur
+   ============================================================ */
+.editorial-reveal {
+  opacity: 0;
+  will-change: transform, opacity, filter;
+  transition-property: opacity, transform, clip-path, filter;
+  transition-timing-function: cubic-bezier(0.19, 1, 0.22, 1);
+}
+
+.editorial-reveal--fade-up {
+  transform: translate3d(0, 28px, 0);
+  filter: blur(3px);
+}
+
+.editorial-reveal--slide-left {
+  transform: translate3d(-32px, 0, 0);
+  filter: blur(3px);
+}
+
+.editorial-reveal--slide-right {
+  transform: translate3d(32px, 0, 0);
+  filter: blur(3px);
+}
+
+.editorial-reveal--scale-in {
+  transform: translate3d(0, 16px, 0) scale(0.965);
+  filter: blur(2.5px);
+}
+
+.editorial-reveal--curtain {
+  transform: translate3d(0, 18px, 0);
+  clip-path: inset(0 0 100% 0);
+}
+
+.editorial-reveal--unveil {
+  transform: translate3d(0, 22px, 0) scale(1.03);
+  clip-path: inset(0 0 18% 0);
+}
+
+.editorial-reveal--letterpress {
+  transform: translate3d(0, 18px, 0) skewY(0.8deg);
+  filter: blur(3.5px);
+}
+
+.editorial-reveal--card-rise {
+  transform: perspective(1000px) rotateX(6deg) translate3d(0, 30px, 0) scale(0.97);
+  transform-origin: center top;
+  filter: blur(2px);
+}
+
+.editorial-reveal--divider-expand {
+  transform: scaleX(0.18);
+  transform-origin: center center;
+}
+
+.editorial-reveal--photo-bloom {
+  transform: translate3d(0, 14px, 0) scale(1.08);
+  clip-path: inset(5% 4% 5% 4%);
+  filter: blur(2px);
+}
+
+.editorial-reveal.is-visible {
+  opacity: 1;
+  transform: perspective(1000px) rotateX(0deg) translate3d(0, 0, 0) scale(1) skewY(0deg);
+  clip-path: inset(0 0 0 0);
+  filter: blur(0px);
+}
+
+/* Satin Gold Sweep Sheen on Image/Card Hover */
+.satin-sheen {
+  position: relative;
+  overflow: hidden;
+}
+
+.satin-sheen::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  width: 55%;
+  background: linear-gradient(
+    110deg,
+    transparent 0%,
+    rgba(255, 248, 232, 0.24) 48%,
+    rgba(245, 230, 204, 0.34) 52%,
+    transparent 100%
+  );
+  transform: translate3d(-150%, 0, 0) skewX(-18deg);
+  transition: transform 0.95s cubic-bezier(0.19, 1, 0.22, 1);
+  pointer-events: none;
+  z-index: 25;
+}
+
+.satin-sheen:hover::after {
+  transform: translate3d(260%, 0, 0) skewX(-18deg);
+}
+
+/* Smooth panel / drawer entrance transitions */
+@keyframes panelReveal {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 24px, 0) scale(0.985);
+    filter: blur(3px);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+    filter: blur(0px);
+  }
+}
+
+.panel-reveal {
+  animation: panelReveal 0.72s cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+@keyframes drawerSlideIn {
+  from {
+    opacity: 0.4;
+    transform: translate3d(100%, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.drawer-slide-in {
+  animation: drawerSlideIn 0.52s cubic-bezier(0.19, 1, 0.22, 1) both;
+}
+
+@keyframes backdropFadeIn {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+
+.backdrop-fade-in {
+  animation: backdropFadeIn 0.42s ease-out both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .editorial-reveal,
+  .panel-reveal,
+  .drawer-slide-in,
+  .backdrop-fade-in {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+    filter: none !important;
+    transition: none !important;
+    animation: none !important;
+  }
 }
 
 /* Smooth gallery expand transition handled inline via style prop */

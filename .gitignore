@@ -11,3 +11,19 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Separate project directory (must stay untracked)
+cinematic pro/
+
+# Unused raw camera masters kept locally; web-optimized versions live in src/assets/web/
+src/assets/herosectionvideo.mp4
+src/assets/secondvideo.mp4
+src/assets/alazar.JPG
+src/assets/img01.jpg
+src/assets/img02.JPG
+src/assets/img03.jpg
+src/assets/img04.JPG
+src/assets/img05.jpg
+src/assets/img06.jpg
+src/assets/img07.jpg
+src/assets/img08.jpg

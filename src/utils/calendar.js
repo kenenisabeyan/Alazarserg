@@ -13,7 +13,7 @@ export function downloadCalendarInvite() {
       'CALSCALE:GREGORIAN',
       'METHOD:PUBLISH',
       'BEGIN:VEVENT',
-      `SUMMARY:${WEDDING_CONFIG.couple.names} — Wedding Celebration`,
+      `SUMMARY:${WEDDING_CONFIG.couple.names} · Wedding Celebration`,
       'DTSTART:20261220T110000Z',
       'DTEND:20261220T210000Z',
       `LOCATION:${WEDDING_CONFIG.venue.fullAddress}`,

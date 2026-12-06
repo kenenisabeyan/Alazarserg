@@ -36,7 +36,7 @@ export const WEDDING_CONFIG = {
     shortDisplay: '20 December 2026',
     ethiopianDisplay: 'ታህሳስ 11 ቀን 2019 ዓ.ም',
     time: '3:00 PM EAT (Villa Alpha Ceremony)',
-    ethiopianTime: 'at 8:00 — Ethiopian time (2:00 PM)',
+    ethiopianTime: 'at 8:00 Ethiopian time (2:00 PM)',
     day: '20',
     month: 'December',
     monthNumber: '12',
@@ -46,7 +46,7 @@ export const WEDDING_CONFIG = {
   scriptureCard: {
     amharic: 'ይህች ከእግዚአብሔር ዘንድ ሆነች÷ ለዓይናችንም ድንቅ ናት።',
     referenceAm: 'መዝሙረ ዳዊት 118:23',
-    english: '“This is the LORD’s doing; it is marvelous in our eyes.” — Psalm 118:23',
+    english: '“This is the LORD’s doing; it is marvelous in our eyes.” (Psalm 118:23)',
   },
   venue: {
     name: 'Villa Alpha International Hotel',

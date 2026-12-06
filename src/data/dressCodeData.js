@@ -12,7 +12,7 @@ export const PALETTE_SWATCHES = [
     name: 'Warm Sand',
     hex: '#E6D7C3',
     fabric: 'Linen, Chiffon & Cotton',
-    tip: 'Effortlessly chic for daytime garden ceremonies—pair with soft bronze or pearl accessories.'
+    tip: 'Effortlessly chic for daytime garden ceremonies; pair with soft bronze or pearl accessories.'
   },
   {
     name: 'Sunlit Terracotta',
@@ -54,7 +54,7 @@ export const STYLE_GUIDELINES = [
   {
     tag: 'Monday Melse',
     title: 'Cultural Heritage',
-    copy: 'Traditional Ethiopian attire is joyfully encouraged for Monday’s Melse celebration—colorful woven patterns are warmly welcomed.'
+    copy: 'Traditional Ethiopian attire is joyfully encouraged for Monday’s Melse celebration; colorful woven patterns are warmly welcomed.'
   }
 ];
 
@@ -65,7 +65,7 @@ export const VENUE_PINS = {
     tag: 'Covenant & Cake • 9:00–11:30',
     x: 52,
     y: 44,
-    note: 'Villa Alpha International Hotel, Haik Dar Subcity — hosting the vows, covenant ceremony, and cake & worship celebration.'
+    note: 'Villa Alpha International Hotel, Haik Dar Subcity, hosting the vows, covenant ceremony, and cake & worship celebration.'
   },
   gate: {
     id: 'gate',

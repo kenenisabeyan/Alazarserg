@@ -208,33 +208,32 @@ export function LuminousArchHeroArt({ mouseOffset = { x: 0, y: 0 } }) {
 
         {/* Outer Ivory Framing Cutout (Frames the entire screen like an open royal portico) */}
         <path
-          d="M0 0 H800 V900 H690 V380 C690 190 565 80 400 80 C235 80 110 190 110 380 V900 H0 Z"
+          d="M0 0 H800 V900 H690 V400 C690 218 565 112 400 112 C235 112 110 218 110 400 V900 H0 Z"
           fill="url(#foreArchMarble)"
           style={{ filter: 'drop-shadow(0 20px 35px rgba(62,44,22,0.18))' }}
         />
 
         {/* Heavy Outer Gold Filigree Molding */}
         <path
-          d="M110 900 V380 C110 190 235 80 400 80 C565 80 690 190 690 380 V900"
+          d="M110 900 V400 C110 218 235 112 400 112 C565 112 690 218 690 400 V900"
           fill="none"
           stroke="url(#richGoldMolding)"
-          strokeWidth="3.2"
+          strokeWidth="2.8"
+          strokeOpacity="0.82"
         />
 
         {/* Inner Delicate Parallel Gold Inlay */}
         <path
-          d="M126 900 V385 C126 205 244 98 400 98 C556 98 674 205 674 385 V900"
+          d="M126 900 V405 C126 232 244 128 400 128 C556 128 674 232 674 405 V900"
           fill="none"
           stroke="url(#richGoldMolding)"
-          strokeWidth="1.4"
-          strokeOpacity="0.8"
+          strokeWidth="1.2"
+          strokeOpacity="0.65"
         />
 
-        {/* Subtle Decorative Rosette Key at Apex of Arch */}
-        <g transform="translate(400, 80)">
-          <circle cx="0" cy="0" r="14" fill="#FAF5EB" stroke="#B89254" strokeWidth="2" />
-          <circle cx="0" cy="0" r="7" fill="#DFBE82" />
-          <circle cx="0" cy="0" r="2.5" fill="#FAF8F5" />
+        {/* Subtle Diamond Stud at Apex of Arch (leaves header title completely clear) */}
+        <g transform="translate(400, 112)" opacity="0.78">
+          <rect x="-4" y="-4" width="8" height="8" transform="rotate(45)" fill="#DFBE82" stroke="#967030" strokeWidth="1" />
         </g>
 
         {/* ================================================================

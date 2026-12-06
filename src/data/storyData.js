@@ -8,7 +8,7 @@ export const STORY_MILESTONES = [
     title: 'A Serendipitous Coffee',
     amharicTitle: 'ያልታሰበው የቡና ቀጠሮ',
     location: 'Addis Ababa • 2023',
-    text: 'What began as a brief afternoon conversation over freshly poured buna turned into four effortless hours—and the quiet certainty that something extraordinary had started.',
+    text: 'What began as a brief afternoon conversation over freshly poured buna turned into four effortless hours, and the quiet certainty that something extraordinary had started.',
     amharicText: 'በአንድ ከሰዓት በአዲስ አበባ ትኩስ ቡና እየጠጣን የተጀመረው አጭር ጨዋታ ወደ አራት ሰዓታት የዘለቀ ጣፋጭ ወግ ተቀይሮ፣ ልባችን ግን ልዩ ነገር እንደተጀመረ ወዲያውኑ አወቀ፡፡'
   },
   {

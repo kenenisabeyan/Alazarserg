@@ -1,12 +1,14 @@
 import React, { useState, useEffect } from 'react';
 import { X, Plus, Minus } from 'lucide-react';
+import { CrestFlourish } from '../art/RoyalOrnaments';
+import { smoothScrollToTarget } from '../fx/SmoothScroll';
 import { WEDDING_CONFIG } from '../../config/weddingConfig';
 
 /**
  * Editorial Minimalist Header & Right-Side Dark Slide-Out Drawer
  * Matches reference header layout while preserving full Alazar & Serg navigation & routes.
  */
-export function Navbar({ activePage = 'Home', onNavigate, onOpenRsvp, onReplayIntro }) {
+export function Navbar({ activePage = 'Home', onNavigate, onOpenRsvp, onReplayIntro, onOpenShare }) {
   const [scrolled, setScrolled] = useState(false);
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [expandedGroup, setExpandedGroup] = useState('invitation');
@@ -33,10 +35,7 @@ export function Navbar({ activePage = 'Home', onNavigate, onOpenRsvp, onReplayIn
 
   const scrollToHomeAnchor = (selector) => {
     setDrawerOpen(false);
-    const go = () => {
-      const target = document.querySelector(selector);
-      if (target) target.scrollIntoView({ behavior: 'smooth' });
-    };
+    const go = () => smoothScrollToTarget(selector);
 
     if (activePage !== 'Home' && onNavigate) {
       onNavigate('Home');
@@ -88,6 +87,13 @@ export function Navbar({ activePage = 'Home', onNavigate, onOpenRsvp, onReplayIn
       },
     },
     {
+      label: 'Share Invitation',
+      action: () => {
+        setDrawerOpen(false);
+        if (onOpenShare) onOpenShare();
+      },
+    },
+    {
       label: 'Replay Envelope',
       action: () => {
         setDrawerOpen(false);
@@ -103,44 +109,46 @@ export function Navbar({ activePage = 'Home', onNavigate, onOpenRsvp, onReplayIn
       <header
         className={`fixed inset-x-0 top-0 z-40 transition-all duration-500 ${
           scrolled
-            ? 'border-b border-[#1F1D1B]/10 bg-[#FAF8F5]/[0.94] py-4 shadow-[0_6px_30px_rgba(31,29,27,0.06)] backdrop-blur-md'
+            ? 'border-b border-[#1F1D1B]/10 bg-[#FAF8F5]/[0.94] py-2.5 sm:py-4 shadow-[0_6px_30px_rgba(31,29,27,0.06)] backdrop-blur-md'
             : overDarkHero
-            ? 'bg-gradient-to-b from-[#1F1D1B]/45 via-[#1F1D1B]/10 to-transparent py-6 sm:py-7'
-            : 'bg-transparent py-6 sm:py-7'
+            ? 'bg-gradient-to-b from-[#1F1D1B]/45 via-[#1F1D1B]/10 to-transparent py-3 sm:py-6'
+            : 'bg-transparent py-3 sm:py-6'
         }`}
       >
-        {/* Subtle Gold Scroll Progress Hairline */}
+        {/* Subtle Gold Scroll Progress Hairline (GPU scaleX) */}
         <div
-          className="absolute bottom-0 left-0 h-[2px] bg-gradient-to-r from-[#B89B72] via-[#F5E6CC] to-[#B89B72] transition-all duration-200"
-          style={{ width: `${scrollPct}%` }}
+          className="pointer-events-none absolute bottom-0 left-0 h-[2px] w-full origin-left bg-gradient-to-r from-[#B89B72] via-[#F5E6CC] to-[#B89B72] transition-transform duration-150 ease-out"
+          style={{ transform: `scaleX(${scrollPct / 100})` }}
         />
 
-        <div className="mx-auto flex max-w-7xl items-center justify-between px-6 sm:px-12">
-          {/* Left Wordmark + Radial Gold Dot-Burst Emblem */}
+        <div className="mx-auto flex max-w-7xl items-center justify-between px-4 sm:px-10">
+          {/* Left Monogram + Radial Gold Dot-Burst Emblem */}
           <a
             href="#invitation"
             onClick={(e) => {
               e.preventDefault();
               scrollToHomeAnchor('#invitation');
             }}
-            className="group flex items-center gap-2 text-left focus:outline-none"
+            className="group flex items-center gap-1.5 sm:gap-2 text-left focus:outline-none"
           >
-            <span className="font-serif text-xl sm:text-2xl tracking-tight">
-              <span className={`font-semibold transition-colors ${overDarkHero ? 'text-[#E8D4AE]' : 'text-[#B89B72]'}`}>
-                {WEDDING_CONFIG.couple.groom}
-              </span>
-              <span className={`mx-1 font-script text-2xl sm:text-3xl transition-colors ${overDarkHero ? 'text-[#D4B47C]' : 'text-[#8E7042]'}`}>
-                &amp;
-              </span>
-              <span className={`font-light transition-colors ${overDarkHero ? 'text-white' : 'text-[#1F1D1B]'}`}>
-                {WEDDING_CONFIG.couple.bride}
+            <span
+              className={`relative flex h-8 w-8 sm:h-12 sm:w-12 items-center justify-center rounded-full border transition-all duration-300 group-hover:scale-105 ${
+                overDarkHero
+                  ? 'border-[#D4B47C]/70 bg-[#181716]/75 shadow-[0_0_20px_rgba(212,180,124,0.2)] backdrop-blur-sm'
+                  : 'border-[#B89B72]/75 bg-[#181716] shadow-[0_6px_18px_rgba(31,29,27,0.18)]'
+              }`}
+              aria-label={WEDDING_CONFIG.couple.names}
+            >
+              <span className="pointer-events-none absolute inset-[2px] sm:inset-1 rounded-full border border-[#B89B72]/30" />
+              <span className="-translate-x-[0.5px] font-script text-[10px] sm:text-sm leading-none text-[#D4B47C]">
+                {WEDDING_CONFIG.couple.monogram}
               </span>
             </span>
 
-            {/* Geometric Radial Star-Burst Mark (inspired by reference logo emblem) */}
+            {/* Geometric Radial Star-Burst Mark (shown from sm+ so mobile center stays wide open) */}
             <svg
               viewBox="0 0 40 40"
-              className={`h-6 w-6 transition-all duration-500 group-hover:rotate-45 ${
+              className={`hidden sm:block h-5 w-5 transition-all duration-500 group-hover:rotate-45 ${
                 overDarkHero ? 'text-[#E8D4AE]' : 'text-[#B89B72]'
               }`}
               fill="currentColor"
@@ -184,7 +192,7 @@ export function Navbar({ activePage = 'Home', onNavigate, onOpenRsvp, onReplayIn
         <div className="fixed inset-0 z-50 flex justify-end">
           {/* Dimmed Backdrop */}
           <div
-            className="fixed inset-0 bg-black/45 backdrop-blur-[2px] animate-fade-in"
+            className="fixed inset-0 bg-black/45 backdrop-blur-[2px] backdrop-fade-in"
             onClick={() => setDrawerOpen(false)}
             aria-hidden="true"
           />
@@ -194,18 +202,21 @@ export function Navbar({ activePage = 'Home', onNavigate, onOpenRsvp, onReplayIn
             role="dialog"
             aria-modal="true"
             aria-label="Site Navigation"
-            className="relative z-10 flex h-full w-80 max-w-[85vw] flex-col overflow-y-auto bg-[#1A1918] text-[#EDE6DB] shadow-2xl sm:w-96"
+            className="drawer-slide-in relative z-10 flex h-full w-80 max-w-[85vw] flex-col overflow-y-auto border-l border-[#D4B47C]/25 bg-gradient-to-b from-[#1A1918] via-[#171615] to-[#131211] text-[#EDE6DB] shadow-2xl sm:w-96"
           >
             {/* Top Bar with Close X */}
-            <div className="flex items-center justify-between px-7 pt-7 pb-5">
-              <span className="font-serif text-xs uppercase tracking-[0.3em] text-[#B89B72]">
-                {WEDDING_CONFIG.couple.monogram} &bull; Menu
-              </span>
+            <div className="flex items-center justify-between border-b border-[#D4B47C]/20 px-7 pt-7 pb-5">
+              <div className="flex items-center gap-2.5">
+                <span className="h-1.5 w-1.5 rotate-45 bg-[#D4B47C]" />
+                <span className="font-serif text-xs uppercase tracking-[0.3em] text-[#D4B47C]">
+                  {WEDDING_CONFIG.couple.monogram} &bull; Menu
+                </span>
+              </div>
               <button
                 type="button"
                 onClick={() => setDrawerOpen(false)}
                 aria-label="Close Navigation Menu"
-                className="flex h-9 w-9 items-center justify-center rounded-full text-white/75 transition hover:bg-white/10 hover:text-white focus:outline-none"
+                className="flex h-9 w-9 items-center justify-center rounded-full border border-white/10 text-white/75 transition hover:border-[#D4B47C]/45 hover:bg-white/10 hover:text-white focus:outline-none"
               >
                 <X className="h-5 w-5" />
               </button>
@@ -263,7 +274,8 @@ export function Navbar({ activePage = 'Home', onNavigate, onOpenRsvp, onReplayIn
             </nav>
 
             {/* Drawer Footer Signature */}
-            <div className="border-t border-white/[0.08] px-7 py-6 text-xs text-white/45">
+            <div className="border-t border-[#D4B47C]/20 px-7 py-6 text-center text-xs text-white/50">
+              <CrestFlourish variant="dark" className="mx-auto mb-2 h-6 w-28" />
               <p className="font-serif text-base italic text-[#D4B47C]">
                 {WEDDING_CONFIG.couple.groom} &amp; {WEDDING_CONFIG.couple.bride}
               </p>

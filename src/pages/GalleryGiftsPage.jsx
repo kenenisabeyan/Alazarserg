@@ -13,7 +13,13 @@ import {
   Upload,
   Landmark
 } from 'lucide-react';
+import {
+  CrestFlourish,
+  RoyalSectionDivider,
+  StationeryCornerFiligree
+} from '../components/art/RoyalOrnaments';
 import { GoldDustCanvas } from '../components/fx/GoldDustCanvas';
+import { Reveal } from '../components/fx/Reveal';
 import { TiltCard } from '../components/fx/TiltCard';
 import { useInView } from '../hooks/useInView';
 import { copyToClipboard } from '../utils/clipboard';
@@ -63,38 +69,48 @@ export function GalleryGiftsPage({ onNavigate, onOpenRsvp, onShowToast }) {
         <GoldDustCanvas intensity={0.6} />
 
         <div className="relative z-10 mx-auto max-w-3xl text-center">
-          <div className="mb-4 flex items-center justify-center gap-3">
-            <span className="h-px w-8 bg-[#B89B72]/70" />
-            <span className="font-sans text-[10px] font-medium uppercase tracking-[0.36em] text-[#8F7347] sm:text-xs">
-              Memories &bull; Registry &bull; Wishing Well
-            </span>
-            <span className="h-px w-8 bg-[#B89B72]/70" />
-          </div>
+          <Reveal variant="divider-expand" delay={0}>
+            <CrestFlourish className="mx-auto mb-3 h-8 w-36" />
+          </Reveal>
+          <Reveal variant="letterpress" delay={60}>
+            <div className="mb-3 flex items-center justify-center gap-3">
+              <span className="h-px w-8 bg-[#B89B72]/70" />
+              <span className="font-sans text-[10px] font-medium uppercase tracking-[0.36em] text-[#8F7347] sm:text-xs">
+                Memories &bull; Registry &bull; Wishing Well
+              </span>
+              <span className="h-px w-8 bg-[#B89B72]/70" />
+            </div>
 
-          <h1 className="font-serif text-5xl font-light tracking-wide text-[#1F1D1B] sm:text-7xl">
-            Gallery &amp; Gifts
-          </h1>
+            <h1 className="font-serif text-5xl font-light tracking-wide text-[#1F1D1B] sm:text-7xl">
+              Gallery &amp; Gifts
+            </h1>
 
-          <p className="mx-auto mt-4 max-w-xl font-sans text-sm leading-relaxed text-[#5C554E] sm:text-base">
-            Glimpses of our journey together, guest photo sharing, and thoughtful registry options
-            for our cherished friends and family.
-          </p>
+            <p className="mx-auto mt-4 max-w-xl font-sans text-sm leading-relaxed text-[#5C554E] sm:text-base">
+              Glimpses of our journey together, guest photo sharing, and thoughtful registry options
+              for our cherished friends and family.
+            </p>
+          </Reveal>
+          <Reveal variant="divider-expand" delay={140}>
+            <RoyalSectionDivider className="mt-5" />
+          </Reveal>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-            {[
-              { label: 'Photo Gallery', href: '#gallery-grid' },
-              { label: 'Share Photos', href: '#guest-upload' },
-              { label: 'Wishing Well & Registry', href: '#registry-section' }
-            ].map((pill) => (
-              <a
-                key={pill.href}
-                href={pill.href}
-                className="rounded-full border border-[#B89B72]/45 bg-[#FAF8F5]/90 px-5 py-2.5 font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-[#7A613B] shadow-sm transition hover:-translate-y-0.5 hover:border-[#B89B72] hover:bg-white hover:text-[#1F1D1B]"
-              >
-                {pill.label}
-              </a>
-            ))}
-          </div>
+          <Reveal variant="fade-up" delay={180}>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+              {[
+                { label: 'Photo Gallery', href: '#gallery-grid' },
+                { label: 'Share Photos', href: '#guest-upload' },
+                { label: 'Wishing Well & Registry', href: '#registry-section' }
+              ].map((pill) => (
+                <a
+                  key={pill.href}
+                  href={pill.href}
+                  className="rounded-full border border-[#B89B72]/45 bg-[#FAF8F5]/90 px-5 py-2.5 font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-[#7A613B] shadow-sm transition hover:-translate-y-0.5 hover:border-[#B89B72] hover:bg-white hover:text-[#1F1D1B]"
+                >
+                  {pill.label}
+                </a>
+              ))}
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -139,19 +155,21 @@ export function GalleryGiftsPage({ onNavigate, onOpenRsvp, onShowToast }) {
 
           {/* Grid Layout */}
           <div className="mt-12 grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-            {filteredItems.map((item) => (
-              <div
+            {filteredItems.map((item, idx) => (
+              <Reveal
                 key={item.id}
+                variant="photo-bloom"
+                delay={(idx % 3) * 90 + Math.floor(idx / 3) * 100}
                 className="group"
               >
                 <TiltCard>
-                  <div className="overflow-hidden rounded-3xl border border-[#B89B72]/35 bg-white p-3 shadow-[0_12px_32px_rgba(146,120,82,0.08)] transition hover:border-[#B89B72]/70">
+                  <div className="satin-sheen overflow-hidden border border-[#DFD5C0] bg-white p-3 shadow-[0_12px_32px_rgba(146,120,82,0.08)] transition-all duration-500 hover:border-[#B89B72]/75 hover:shadow-[0_20px_44px_rgba(58,44,28,0.12)]">
                     {/* Simulated Artistic Canvas Frame */}
                     <div
-                      className={`relative flex ${item.aspect} w-full items-center justify-center overflow-hidden rounded-2xl bg-gradient-to-b ${item.gradient} p-6`}
+                      className={`relative flex ${item.aspect} w-full items-center justify-center overflow-hidden bg-gradient-to-b ${item.gradient} p-6`}
                     >
                       {/* Decorative inner frame */}
-                      <div className="pointer-events-none absolute inset-3 rounded-xl border border-white/60 bg-white/10 backdrop-blur-[1px]" />
+                      <div className="pointer-events-none absolute inset-3 border border-white/60 bg-white/10 backdrop-blur-[1px]" />
 
                       {/* Line art iconography */}
                       <div className="relative z-10 flex flex-col items-center justify-center text-center text-[#1F1D1B]/80 transition-transform duration-500 group-hover:scale-105">
@@ -177,33 +195,42 @@ export function GalleryGiftsPage({ onNavigate, onOpenRsvp, onShowToast }) {
                     </div>
                   </div>
                 </TiltCard>
-              </div>
+              </Reveal>
             ))}
           </div>
 
           {/* Guest Photo Upload CTA */}
-          <div
-            id="guest-upload"
-            className="mt-16 rounded-3xl border border-[#B89B72]/40 bg-[#F0ECE4]/70 p-8 text-center sm:p-12"
-          >
-            <Camera className="mx-auto h-10 w-10 text-[#B89B72]" />
-            <h3 className="mt-4 font-serif text-3xl text-[#1F1D1B]">
-              Share Your Wedding Weekend Photos
-            </h3>
-            <p className="mx-auto mt-2 max-w-lg font-sans text-sm leading-relaxed text-[#5C554E]">
-              We would love to see our wedding through your eyes. Upload your pictures and short video
-              clips from the ceremony, dinner, and dancing directly to our shared digital album.
-            </p>
-
-            <button
-              type="button"
-              onClick={() => setUploadModalOpen(true)}
-              className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#6E7B68] px-8 py-3.5 font-sans text-xs font-medium uppercase tracking-[0.24em] text-white shadow-md transition hover:bg-[#5B6856]"
+          <Reveal variant="card-rise" delay={120}>
+            <div
+              id="guest-upload"
+              className="relative mt-16 overflow-hidden border border-[#DFD5C0] bg-gradient-to-b from-white via-[#FCFBF8] to-[#F9F4EA] p-8 text-center shadow-[0_18px_46px_rgba(58,44,28,0.06)] sm:p-12"
             >
-              <Upload className="h-4 w-4" />
-              Upload Guest Photos
-            </button>
-          </div>
+              <StationeryCornerFiligree sizeClass="h-9 w-9 sm:h-11 sm:w-11" />
+              <div
+                aria-hidden="true"
+                className="pointer-events-none absolute inset-3 border border-[#B89B72]/18 sm:inset-4"
+              />
+              <div className="relative z-10">
+                <Camera className="mx-auto h-10 w-10 text-[#B89B72]" />
+                <h3 className="mt-4 font-serif text-3xl font-light text-[#1F1D1B]">
+                  Share Your Wedding Weekend Photos
+                </h3>
+                <p className="mx-auto mt-2 max-w-lg font-sans text-sm leading-relaxed text-[#5C554E]">
+                  We would love to see our wedding through your eyes. Upload your pictures and short video
+                  clips from the ceremony, dinner, and dancing directly to our shared digital album.
+                </p>
+
+                <button
+                  type="button"
+                  onClick={() => setUploadModalOpen(true)}
+                  className="mt-6 inline-flex items-center gap-2 rounded-full bg-[#6E7B68] px-8 py-3.5 font-sans text-xs font-medium uppercase tracking-[0.24em] text-white shadow-md transition hover:bg-[#5B6856]"
+                >
+                  <Upload className="h-4 w-4" />
+                  Upload Guest Photos
+                </button>
+              </div>
+            </div>
+          </Reveal>
         </div>
       </section>
 

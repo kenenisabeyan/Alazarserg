@@ -14,7 +14,12 @@ import {
   Calendar,
   Sparkles
 } from 'lucide-react';
+import {
+  CrestFlourish,
+  RoyalSectionDivider
+} from '../components/art/RoyalOrnaments';
 import { GoldDustCanvas } from '../components/fx/GoldDustCanvas';
+import { Reveal } from '../components/fx/Reveal';
 import { CoupleContacts } from '../components/common/CoupleContacts';
 import { TiltCard } from '../components/fx/TiltCard';
 import { useInView } from '../hooks/useInView';
@@ -42,38 +47,48 @@ export function TravelStayPage({ onNavigate, onOpenRsvp, onShowToast }) {
         <GoldDustCanvas intensity={0.6} />
 
         <div className="relative z-10 mx-auto max-w-3xl text-center">
-          <div className="mb-4 flex items-center justify-center gap-3">
-            <span className="h-px w-8 bg-[#B89B72]/70" />
-            <span className="font-sans text-[10px] font-medium uppercase tracking-[0.36em] text-[#8F7347] sm:text-xs">
-              Flights &bull; Resorts &bull; Shuttles
-            </span>
-            <span className="h-px w-8 bg-[#B89B72]/70" />
-          </div>
+          <Reveal variant="divider-expand" delay={0}>
+            <CrestFlourish className="mx-auto mb-3 h-8 w-36" />
+          </Reveal>
+          <Reveal variant="letterpress" delay={60}>
+            <div className="mb-3 flex items-center justify-center gap-3">
+              <span className="h-px w-8 bg-[#B89B72]/70" />
+              <span className="font-sans text-[10px] font-medium uppercase tracking-[0.36em] text-[#8F7347] sm:text-xs">
+                Flights &bull; Resorts &bull; Shuttles
+              </span>
+              <span className="h-px w-8 bg-[#B89B72]/70" />
+            </div>
 
-          <h1 className="font-serif text-5xl font-light tracking-wide text-[#1F1D1B] sm:text-7xl">
-            Travel &amp; Stay
-          </h1>
+            <h1 className="font-serif text-5xl font-light tracking-wide text-[#1F1D1B] sm:text-7xl">
+              Travel &amp; Stay
+            </h1>
 
-          <p className="mx-auto mt-4 max-w-xl font-sans text-sm leading-relaxed text-[#5C554E] sm:text-base">
-            Everything you need for a comfortable journey to Hawassa and Addis Ababa—curated luxury
-            accommodations, airport transfers, and local Ethiopian recommendations.
-          </p>
+            <p className="mx-auto mt-4 max-w-xl font-sans text-sm leading-relaxed text-[#5C554E] sm:text-base">
+              Everything you need for a comfortable journey to Hawassa and Addis Ababa, including curated luxury
+              accommodations, airport transfers, and local Ethiopian recommendations.
+            </p>
+          </Reveal>
+          <Reveal variant="divider-expand" delay={140}>
+            <RoyalSectionDivider className="mt-5" />
+          </Reveal>
 
-          <div className="mt-8 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
-            {[
-              { label: 'Accommodations', href: '#accommodations' },
-              { label: 'Airport & Transfers', href: '#transfers' },
-              { label: 'Local Guide', href: '#local-guide' }
-            ].map((pill) => (
-              <a
-                key={pill.href}
-                href={pill.href}
-                className="rounded-full border border-[#B89B72]/45 bg-[#FAF8F5]/90 px-5 py-2.5 font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-[#7A613B] shadow-sm transition hover:-translate-y-0.5 hover:border-[#B89B72] hover:bg-white hover:text-[#1F1D1B]"
-              >
-                {pill.label}
-              </a>
-            ))}
-          </div>
+          <Reveal variant="fade-up" delay={180}>
+            <div className="mt-6 flex flex-wrap items-center justify-center gap-2.5 sm:gap-3">
+              {[
+                { label: 'Accommodations', href: '#accommodations' },
+                { label: 'Airport & Transfers', href: '#transfers' },
+                { label: 'Local Guide', href: '#local-guide' }
+              ].map((pill) => (
+                <a
+                  key={pill.href}
+                  href={pill.href}
+                  className="rounded-full border border-[#B89B72]/45 bg-[#FAF8F5]/90 px-5 py-2.5 font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-[#7A613B] shadow-sm transition hover:-translate-y-0.5 hover:border-[#B89B72] hover:bg-white hover:text-[#1F1D1B]"
+                >
+                  {pill.label}
+                </a>
+              ))}
+            </div>
+          </Reveal>
         </div>
       </section>
 
@@ -100,56 +115,58 @@ export function TravelStayPage({ onNavigate, onOpenRsvp, onShowToast }) {
           </div>
 
           <div className="mt-14 grid grid-cols-1 gap-8 md:grid-cols-2">
-            {TRAVEL_DATA.accommodations.map((hotel) => (
-              <TiltCard key={hotel.name}>
-                <div className="flex h-full flex-col justify-between rounded-3xl border border-[#B89B72]/30 bg-white/80 p-7 shadow-[0_14px_38px_rgba(31,29,27,0.04)] backdrop-blur-sm transition hover:border-[#B89B72]/65 sm:p-8">
-                  <div>
-                    <div className="flex flex-wrap items-center justify-between gap-2">
-                      <span className="rounded-full bg-[#FAF8F5] px-3 py-1 font-sans text-[10px] uppercase tracking-[0.2em] text-[#8F7347] border border-[#B89B72]/30">
-                        {hotel.tier}
-                      </span>
-                      <span className="rounded-full bg-[#6E7B68]/15 px-3 py-1 font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-[#55634F]">
-                        {hotel.badge}
-                      </span>
+            {TRAVEL_DATA.accommodations.map((hotel, idx) => (
+              <Reveal key={hotel.name} variant="card-rise" delay={idx * 100}>
+                <TiltCard>
+                  <div className="flex h-full flex-col justify-between border border-[#DFD5C0] bg-gradient-to-b from-white via-[#FCFBF8] to-[#F9F4EA] p-7 shadow-[0_14px_38px_rgba(31,29,27,0.05)] backdrop-blur-sm transition-all duration-500 hover:border-[#B89B72]/75 hover:shadow-[0_20px_44px_rgba(58,44,28,0.09)] sm:p-8">
+                    <div>
+                      <div className="flex flex-wrap items-center justify-between gap-2">
+                        <span className="rounded-full bg-[#FAF8F5] px-3 py-1 font-sans text-[10px] uppercase tracking-[0.2em] text-[#8F7347] border border-[#B89B72]/30">
+                          {hotel.tier}
+                        </span>
+                        <span className="rounded-full bg-[#6E7B68]/15 px-3 py-1 font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-[#55634F]">
+                          {hotel.badge}
+                        </span>
+                      </div>
+
+                      <h3 className="mt-4 font-serif text-2xl text-[#1F1D1B] sm:text-3xl">
+                        {hotel.name}
+                      </h3>
+
+                      <p className="mt-1.5 inline-flex items-center gap-1.5 font-sans text-xs text-[#8F7347]">
+                        <MapPin className="h-3.5 w-3.5 text-[#B89B72]" />
+                        {hotel.location}
+                      </p>
+
+                      <p className="mt-4 font-sans text-sm leading-relaxed text-[#5C554E]">
+                        {hotel.description}
+                      </p>
+
+                      <div className="mt-5 rounded-xl border border-[#B89B72]/20 bg-[#FAF8F5] p-3 text-xs font-sans text-[#756555]">
+                        <span className="font-semibold text-[#1F1D1B]">Booking Code / Rate: </span>
+                        {hotel.rate}
+                      </div>
                     </div>
 
-                    <h3 className="mt-4 font-serif text-2xl text-[#1F1D1B] sm:text-3xl">
-                      {hotel.name}
-                    </h3>
+                    <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#1F1D1B]/8 pt-4">
+                      <span className="inline-flex items-center gap-1.5 font-sans text-xs text-[#72685E]">
+                        <Phone className="h-3.5 w-3.5 text-[#B89B72]" />
+                        {hotel.phone}
+                      </span>
 
-                    <p className="mt-1.5 inline-flex items-center gap-1.5 font-sans text-xs text-[#8F7347]">
-                      <MapPin className="h-3.5 w-3.5 text-[#B89B72]" />
-                      {hotel.location}
-                    </p>
-
-                    <p className="mt-4 font-sans text-sm leading-relaxed text-[#5C554E]">
-                      {hotel.description}
-                    </p>
-
-                    <div className="mt-5 rounded-xl border border-[#B89B72]/20 bg-[#FAF8F5] p-3 text-xs font-sans text-[#756555]">
-                      <span className="font-semibold text-[#1F1D1B]">Booking Code / Rate: </span>
-                      {hotel.rate}
+                      <a
+                        href={hotel.link}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="inline-flex items-center gap-1 font-sans text-xs font-medium uppercase tracking-[0.18em] text-[#8F7347] transition hover:text-[#1F1D1B]"
+                      >
+                        Visit Website
+                        <ExternalLink className="h-3.5 w-3.5" />
+                      </a>
                     </div>
                   </div>
-
-                  <div className="mt-6 flex flex-wrap items-center justify-between gap-3 border-t border-[#1F1D1B]/8 pt-4">
-                    <span className="inline-flex items-center gap-1.5 font-sans text-xs text-[#72685E]">
-                      <Phone className="h-3.5 w-3.5 text-[#B89B72]" />
-                      {hotel.phone}
-                    </span>
-
-                    <a
-                      href={hotel.link}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      className="inline-flex items-center gap-1 font-sans text-xs font-medium uppercase tracking-[0.18em] text-[#8F7347] transition hover:text-[#1F1D1B]"
-                    >
-                      Visit Website
-                      <ExternalLink className="h-3.5 w-3.5" />
-                    </a>
-                  </div>
-                </div>
-              </TiltCard>
+                </TiltCard>
+              </Reveal>
             ))}
           </div>
         </div>

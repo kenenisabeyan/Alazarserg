@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { MapPin, Navigation, ExternalLink, Copy } from 'lucide-react';
+import { StationeryCornerFiligree } from './RoyalOrnaments';
 import { VENUE_PINS } from '../../data/dressCodeData';
 import { WEDDING_CONFIG } from '../../config/weddingConfig';
 
@@ -13,9 +14,10 @@ export function InteractiveVenueMap({ onCopyAddress }) {
   const active = VENUE_PINS[selectedPin] || VENUE_PINS.pavilion;
 
   return (
-    <div className="flex h-full flex-col border border-[#E5DEC9] bg-white p-5 sm:p-7">
+    <div className="relative flex h-full flex-col overflow-hidden border border-[#DFD5C0] bg-gradient-to-b from-white via-[#FCFBF8] to-[#F9F4EA] p-6 shadow-[0_20px_50px_rgba(58,44,28,0.07)] sm:p-8">
+      <StationeryCornerFiligree sizeClass="h-9 w-9 sm:h-11 sm:w-11" />
       {/* Header + Mode Switch */}
-      <div className="mb-3 flex flex-wrap items-center justify-between gap-2 px-1">
+      <div className="relative z-10 mb-4 flex flex-wrap items-center justify-between gap-2 px-1">
         <div>
           <p className="font-sans text-[10px] font-semibold uppercase tracking-[0.24em] text-[#9A7A49]">
             Google Maps Location &bull; ቪላ አልፋ ኢንተርናሽናል ሆቴል
@@ -52,7 +54,10 @@ export function InteractiveVenueMap({ onCopyAddress }) {
 
       {/* Map Viewport */}
       {mapMode === 'google' ? (
-        <div className="relative min-h-[280px] flex-1 w-full overflow-hidden border border-[#E5DEC9] bg-[#F4EFE5] sm:min-h-[340px]">
+        <div
+          key="google"
+          className="panel-reveal relative min-h-[280px] flex-1 w-full overflow-hidden border border-[#E5DEC9] bg-[#F4EFE5] sm:min-h-[340px]"
+        >
           <iframe
             title="Villa Alpha International Hotel Hawassa Google Map"
             src={WEDDING_CONFIG.venue.googleMapsEmbedUrl}
@@ -63,7 +68,10 @@ export function InteractiveVenueMap({ onCopyAddress }) {
           />
         </div>
       ) : (
-        <div className="relative min-h-[280px] flex-1 w-full overflow-hidden border border-[#E5DEC9] bg-[#F4EFE5] sm:min-h-[340px]">
+        <div
+          key="stylized"
+          className="panel-reveal relative min-h-[280px] flex-1 w-full overflow-hidden border border-[#E5DEC9] bg-[#F4EFE5] sm:min-h-[340px]"
+        >
           <svg viewBox="0 0 400 280" className="h-full w-full" preserveAspectRatio="xMidYMid slice">
             <rect width="400" height="280" fill="#F6F1E7" />
 
@@ -170,7 +178,7 @@ export function InteractiveVenueMap({ onCopyAddress }) {
       )}
 
       {/* Selected Pin Details */}
-      <div className="mt-4 border border-[#E5DEC9] bg-[#FAF8F5] p-4">
+      <div className="relative z-10 mt-4 border border-[#DFD5C0] bg-white/85 p-4">
         <div className="flex items-center justify-between gap-2">
           <span className="font-serif text-lg font-medium text-[#1F1D1B]">{active.label}</span>
           <span className="border border-[#D4C8B4] bg-white px-2.5 py-0.5 font-sans text-[10px] uppercase tracking-[0.18em] text-[#9A7A49]">
@@ -181,32 +189,32 @@ export function InteractiveVenueMap({ onCopyAddress }) {
       </div>
 
       {/* Action Buttons */}
-      <div className="mt-4 flex flex-wrap gap-2.5">
+      <div className="relative z-10 mt-4 flex flex-wrap gap-2">
         <a
           href={WEDDING_CONFIG.venue.googleMapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex flex-1 items-center justify-center gap-2 bg-[#5A6650] px-4 py-3 font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-white transition hover:bg-[#495440]"
+          className="inline-flex flex-1 items-center justify-center gap-1.5 bg-[#5A6650] px-3 py-2.5 font-sans text-[10px] font-medium uppercase tracking-[0.18em] text-white transition hover:bg-[#495440]"
         >
-          <Navigation className="h-3.5 w-3.5" />
+          <Navigation className="h-3 w-3" />
           Google Maps
         </a>
         <a
           href={WEDDING_CONFIG.venue.appleMapsUrl}
           target="_blank"
           rel="noopener noreferrer"
-          className="inline-flex flex-1 items-center justify-center gap-2 border border-[#D4C8B4] bg-white px-4 py-3 font-sans text-[11px] font-medium uppercase tracking-[0.2em] text-[#7D633B] transition hover:bg-[#FAF8F5]"
+          className="inline-flex flex-1 items-center justify-center gap-1.5 border border-[#D4C8B4] bg-white px-3 py-2.5 font-sans text-[10px] font-medium uppercase tracking-[0.18em] text-[#7D633B] transition hover:bg-[#FAF8F5]"
         >
-          <ExternalLink className="h-3.5 w-3.5" />
+          <ExternalLink className="h-3 w-3" />
           Apple Maps
         </a>
         <button
           type="button"
           onClick={onCopyAddress}
-          className="inline-flex items-center justify-center gap-1.5 border border-[#D4C8B4] bg-white px-4 py-3 font-sans text-[11px] font-medium uppercase tracking-[0.18em] text-[#5C554E] transition hover:border-[#1F1D1B] hover:text-[#1F1D1B]"
+          className="inline-flex items-center justify-center gap-1 border border-[#D4C8B4] bg-white px-3 py-2.5 font-sans text-[10px] font-medium uppercase tracking-[0.16em] text-[#5C554E] transition hover:border-[#1F1D1B] hover:text-[#1F1D1B]"
           title="Copy Venue Address"
         >
-          <Copy className="h-3.5 w-3.5" />
+          <Copy className="h-3 w-3" />
           Copy
         </button>
       </div>

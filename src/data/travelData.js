@@ -18,7 +18,7 @@ export const TRAVEL_DATA = {
       tier: 'Official Wedding Venue',
       badge: 'Main Venue',
       rate: 'Special Wedding Guest Rate: Quote "ALAZAR-HIRUT"',
-      description: 'Our sacred wedding ceremony, cake cutting, and worship celebration venue in Haik Dar, Hawassa—offering serene lakeside surroundings, lush gardens, and warm Ethiopian hospitality.',
+      description: 'Our sacred wedding ceremony, cake cutting, and worship celebration venue in Haik Dar, Hawassa, offering serene lakeside surroundings, lush gardens, and warm Ethiopian hospitality.',
       link: 'https://maps.app.goo.gl/ZQEZSsEKy4EHbFXS8?g_st=ac',
       phone: '0916065045'
     },
