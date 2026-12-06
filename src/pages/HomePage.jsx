@@ -309,10 +309,20 @@ function GalleryPhotoCard({ photo, onSelect }) {
  * Renders lightweight image immediately, streams video only after page load
  * when near/inside viewport, and pauses off-screen to keep UI and gallery fast.
  */
-function LazyVideo({ src, posterSrc, videosReady, eager = false, shouldPlay = true, className = '' }) {
+function LazyVideo({
+  src,
+  posterSrc,
+  videosReady,
+  eager = false,
+  shouldPlay = true,
+  onStreamReady,
+  className = ''
+}) {
   const wrapRef = useRef(null);
   const videoRef = useRef(null);
+  const readySentRef = useRef(false);
   const [inView, setInView] = useState(eager);
+  const [frameVisible, setFrameVisible] = useState(false);
 
   React.useEffect(() => {
     const node = wrapRef.current;
@@ -326,7 +336,14 @@ function LazyVideo({ src, posterSrc, videosReady, eager = false, shouldPlay = tr
   }, []);
 
   const canMount = eager || videosReady;
-  const activePlay = shouldPlay && inView && videosReady;
+  const activePlay = shouldPlay && inView && (eager || videosReady);
+
+  const notifyReady = () => {
+    if (!readySentRef.current) {
+      readySentRef.current = true;
+      onStreamReady?.();
+    }
+  };
 
   React.useEffect(() => {
     const vid = videoRef.current;
@@ -361,15 +378,27 @@ function LazyVideo({ src, posterSrc, videosReady, eager = false, shouldPlay = tr
           loop
           muted
           playsInline
+          disablePictureInPicture
+          disableRemotePlayback
           preload="auto"
+          onLoadedData={(e) => {
+            notifyReady();
+            if (e.currentTarget.readyState >= 2 && activePlay) {
+              e.currentTarget.play().catch(() => {});
+            }
+          }}
           onCanPlay={(e) => {
+            notifyReady();
             e.currentTarget.muted = true;
             e.currentTarget.defaultMuted = true;
             if (activePlay) {
               e.currentTarget.play().catch(() => {});
             }
           }}
-          className={className}
+          onPlaying={() => setFrameVisible(true)}
+          className={`${className} transition-opacity duration-300 ${
+            frameVisible ? 'opacity-100' : 'opacity-0'
+          }`}
         />
       )}
     </div>
@@ -381,6 +410,7 @@ function LazyVideo({ src, posterSrc, videosReady, eager = false, shouldPlay = tr
  */
 export function HomePage({ introDone = false, heroReveal = false, guestName = '', onShowToast }) {
   const [mouseOffset, setMouseOffset] = useState({ x: 0, y: 0 });
+  const [heroReady, setHeroReady] = useState(false);
   const [videosReady, setVideosReady] = useState(false);
   const heroBgParallaxRef = useRef(null);
   const heroTitleParallaxRef = useRef(null);
@@ -427,8 +457,15 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
   }, []);
 
   React.useEffect(() => {
-    setVideosReady(true);
-  }, [introDone]);
+    const fallback = setTimeout(() => setHeroReady(true), 1200);
+    return () => clearTimeout(fallback);
+  }, []);
+
+  React.useEffect(() => {
+    if (heroReady || introDone) {
+      setVideosReady(true);
+    }
+  }, [heroReady, introDone]);
 
   // Schedule & Map inline expansion — NO popup, NO navigation
   const [showVenueMap, setShowVenueMap] = useState(false);
@@ -511,6 +548,7 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
             videosReady={videosReady}
             eager
             shouldPlay={heroReveal || introDone}
+            onStreamReady={() => setHeroReady(true)}
             className="pointer-events-none absolute inset-0 h-full w-full object-cover"
           />
         </div>
