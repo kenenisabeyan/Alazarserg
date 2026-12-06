@@ -5,6 +5,19 @@
   "outputDirectory": "dist",
   "headers": [
     {
+      "source": "/(.*)",
+      "headers": [
+        {
+          "key": "X-Content-Type-Options",
+          "value": "nosniff"
+        },
+        {
+          "key": "Referrer-Policy",
+          "value": "strict-origin-when-cross-origin"
+        }
+      ]
+    },
+    {
       "source": "/assets/(.*)",
       "headers": [
         {
@@ -37,6 +50,10 @@
     }
   ],
   "rewrites": [
+    {
+      "source": "/favicon.ico",
+      "destination": "/favicon.png?v=3"
+    },
     {
       "source": "/((?!assets/|og-teri\\.jpg|favicon\\.png|favicon\\.svg|site\\.webmanifest|robots\\.txt).*)",
       "destination": "/index.html"

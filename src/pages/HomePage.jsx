@@ -328,6 +328,8 @@ function LazyVideo({ src, posterSrc, videosReady, className = '' }) {
   React.useEffect(() => {
     const vid = videoRef.current;
     if (!vid) return;
+    vid.muted = true;
+    vid.defaultMuted = true;
     if (inView && videosReady) {
       vid.play().catch(() => {});
     } else {
