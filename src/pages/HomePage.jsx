@@ -1390,17 +1390,13 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
           8. LOVE NEVER FAILS — CLOSING CINEMATIC BANNER
          ================================================================ */}
       <section
-        className="relative overflow-hidden py-24 sm:py-28 text-center text-white border-t border-[#1F1D1B]/10"
+        className="relative overflow-hidden py-24 sm:py-28 text-center text-white"
         style={{
           backgroundImage: `linear-gradient(to bottom, rgba(31,29,27,0.72), rgba(31,29,27,0.8)), url(${momentPhoto3})`,
           backgroundSize: 'cover',
           backgroundPosition: 'center'
         }}
       >
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-4 border border-[#E8D4AE]/22 sm:inset-7"
-        />
         <GoldDustCanvas intensity={0.5} />
         <div className="relative z-10 mx-auto max-w-2xl px-4">
           <Reveal variant="divider-expand" delay={0}>
