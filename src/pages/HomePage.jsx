@@ -319,13 +319,13 @@ function LazyVideo({ src, posterSrc, videosReady, eager = false, shouldPlay = tr
     if (!node) return;
     const observer = new IntersectionObserver(
       ([entry]) => setInView(entry.isIntersecting),
-      { rootMargin: '420px 0px', threshold: 0.01 }
+      { rootMargin: '650px 0px', threshold: 0.01 }
     );
     observer.observe(node);
     return () => observer.disconnect();
   }, []);
 
-  const canMount = eager || (videosReady && inView);
+  const canMount = eager || videosReady;
   const activePlay = shouldPlay && inView && videosReady;
 
   React.useEffect(() => {
@@ -349,7 +349,7 @@ function LazyVideo({ src, posterSrc, videosReady, eager = false, shouldPlay = tr
           aria-hidden="true"
           loading="eager"
           fetchPriority={eager ? 'high' : undefined}
-          decoding="async"
+          decoding={eager ? 'sync' : 'async'}
           className={className}
         />
       )}
@@ -361,7 +361,7 @@ function LazyVideo({ src, posterSrc, videosReady, eager = false, shouldPlay = tr
           loop
           muted
           playsInline
-          preload={eager ? 'auto' : 'metadata'}
+          preload="auto"
           onCanPlay={(e) => {
             e.currentTarget.muted = true;
             e.currentTarget.defaultMuted = true;
@@ -521,8 +521,8 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
         <LuminousArchHeroArt mouseOffset={mouseOffset} />
         <GoldDustCanvas intensity={0.9} />
         <div
-          className={`pointer-events-none absolute inset-0 z-10 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] delay-150 ${
-            heroReveal ? 'opacity-100 scale-100' : 'opacity-0 scale-95'
+          className={`pointer-events-none absolute inset-0 z-10 transition-transform duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            heroReveal ? 'scale-100' : 'scale-[0.98]'
           }`}
         >
           <Side3DPortraits mouseOffset={mouseOffset} />
@@ -533,8 +533,8 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
           className="relative z-20 mx-auto w-full max-w-5xl px-12 sm:px-4 will-change-transform"
         >
           <div
-            className={`inline-flex items-center justify-center gap-2 sm:gap-3.5 transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] ${
-              heroReveal ? 'translate-y-0 opacity-100' : '-translate-y-2 opacity-0'
+            className={`inline-flex items-center justify-center gap-2 sm:gap-3.5 transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+              heroReveal ? 'translate-y-0' : '-translate-y-1'
             }`}
           >
             <span className="h-px w-5 sm:w-12 bg-gradient-to-r from-transparent to-[#E8D4AE]/70" />
@@ -548,22 +548,22 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
 
           <h1 className="mt-1 sm:mt-2.5 whitespace-nowrap font-serif text-[1.15rem] font-light tracking-[0.04em] sm:tracking-[0.06em] sm:text-5xl md:text-6xl lg:text-7xl drop-shadow-[0_4px_24px_rgba(0,0,0,0.45)]">
             <span
-              className={`inline-block transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] delay-75 ${
-                heroReveal ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
+              className={`inline-block transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                heroReveal ? 'translate-y-0' : 'translate-y-2'
               }`}
             >
               {WEDDING_CONFIG.couple.groom.toUpperCase()}
             </span>
             <span
-              className={`mx-1 sm:mx-3 inline-block font-script text-[1.2rem] text-[#E5C98E] sm:text-5xl md:text-6xl drop-shadow-[0_2px_12px_rgba(229,201,142,0.45)] transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] delay-100 ${
-                heroReveal ? 'scale-100 opacity-100' : 'scale-75 opacity-0'
+              className={`mx-1 sm:mx-3 inline-block font-script text-[1.2rem] text-[#E5C98E] sm:text-5xl md:text-6xl drop-shadow-[0_2px_12px_rgba(229,201,142,0.45)] transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                heroReveal ? 'scale-100' : 'scale-95'
               }`}
             >
               &amp;
             </span>
             <span
-              className={`inline-block transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] delay-150 ${
-                heroReveal ? 'translate-y-0 opacity-100' : 'translate-y-4 opacity-0'
+              className={`inline-block transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+                heroReveal ? 'translate-y-0' : 'translate-y-2'
               }`}
             >
               {WEDDING_CONFIG.couple.bride.toUpperCase()}
@@ -572,8 +572,8 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
         </div>
 
         <div
-          className={`absolute inset-x-0 bottom-[66px] sm:inset-x-4 sm:bottom-8 z-20 flex flex-col items-center gap-2 sm:gap-3 px-[74px] sm:px-0 text-center transition-all duration-500 ease-[cubic-bezier(0.16,1,0.3,1)] delay-200 ${
-            heroReveal ? 'translate-y-0 opacity-100' : 'translate-y-3 opacity-0'
+          className={`absolute inset-x-0 bottom-[66px] sm:inset-x-4 sm:bottom-8 z-20 flex flex-col items-center gap-2 sm:gap-3 px-[74px] sm:px-0 text-center transition-transform duration-300 ease-[cubic-bezier(0.16,1,0.3,1)] ${
+            heroReveal ? 'translate-y-0' : 'translate-y-2'
           }`}
         >
           <p className="font-sans text-[7.5px] sm:text-xs uppercase tracking-[0.1em] sm:tracking-[0.26em] text-[#F2EAE0]/95 drop-shadow-[0_2px_8px_rgba(0,0,0,0.65)] leading-relaxed">
@@ -1287,17 +1287,16 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
           aria-hidden="true"
           className="pointer-events-none relative z-10 border-y border-dashed border-[#D4B47C]/25 py-3.5 sm:py-4"
         >
-          <Reveal variant="fade-up" duration={950}>
-            <div className="marquee-track-left items-center gap-3.5 sm:gap-4 pointer-events-auto">
-              {[...allGalleryPhotos, ...allGalleryPhotos].map((photo, idx) => (
-                <MarqueePhotoCard
-                  key={`filmstrip-${photo.id}-${idx}`}
-                  photo={photo}
-                  onSelect={() => setLightboxIndex(idx % allGalleryPhotos.length)}
-                />
-              ))}
-            </div>
-          </Reveal>
+          {/* Filmstrip Track without hidden Reveal stall */}
+          <div className="marquee-track-left items-center gap-3.5 sm:gap-4 pointer-events-auto">
+            {[...allGalleryPhotos, ...allGalleryPhotos].map((photo, idx) => (
+              <MarqueePhotoCard
+                key={`filmstrip-${photo.id}-${idx}`}
+                photo={photo}
+                onSelect={() => setLightboxIndex(idx % allGalleryPhotos.length)}
+              />
+            ))}
+          </div>
         </div>
         {/* Left & Right Cinema Reel Vignettes */}
         <div

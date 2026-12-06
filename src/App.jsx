@@ -1,4 +1,4 @@
-import React, { useState, useCallback, useEffect } from 'react';
+import React, { useState, useCallback, useEffect, lazy, Suspense } from 'react';
 import { ChevronUp } from 'lucide-react';
 import { EnvelopeIntro } from './components/fx/EnvelopeIntro';
 import { AdaptiveScrollbar } from './components/fx/AdaptiveScrollbar';
@@ -6,15 +6,26 @@ import { SmoothScroll, smoothScrollToTarget } from './components/fx/SmoothScroll
 import { Navbar } from './components/common/Navbar';
 import { ClassicalMusicPlayer } from './components/common/ClassicalMusicPlayer';
 import { Footer } from './components/common/Footer';
-import { RsvpModal } from './components/common/RsvpModal';
-import { ShareModal } from './components/common/ShareModal';
 import { Toast } from './components/common/Toast';
 import { HomePage } from './pages/HomePage';
-import { TheDayPage } from './pages/TheDayPage';
-import { TravelStayPage } from './pages/TravelStayPage';
-import { GalleryGiftsPage } from './pages/GalleryGiftsPage';
-import { QnAPage } from './pages/QnAPage';
 import { parseInitialInviteState, syncBrowserUrl, syncDocumentMeta } from './utils/share';
+
+const TheDayPage = lazy(() =>
+  import('./pages/TheDayPage').then((m) => ({ default: m.TheDayPage }))
+);
+const TravelStayPage = lazy(() =>
+  import('./pages/TravelStayPage').then((m) => ({ default: m.TravelStayPage }))
+);
+const GalleryGiftsPage = lazy(() =>
+  import('./pages/GalleryGiftsPage').then((m) => ({ default: m.GalleryGiftsPage }))
+);
+const QnAPage = lazy(() => import('./pages/QnAPage').then((m) => ({ default: m.QnAPage })));
+const RsvpModal = lazy(() =>
+  import('./components/common/RsvpModal').then((m) => ({ default: m.RsvpModal }))
+);
+const ShareModal = lazy(() =>
+  import('./components/common/ShareModal').then((m) => ({ default: m.ShareModal }))
+);
 
 /**
  * Root Multi-Page Wedding Hub Orchestrator
@@ -119,48 +130,50 @@ export default function App() {
 
       {/* Active Page Viewport with Silk Page Transition */}
       <div key={activePage} className="panel-reveal">
-        {activePage === 'Home' && (
-          <HomePage
-            introDone={introDone}
-            heroReveal={heroReveal}
-            guestName={guestName}
-            onNavigate={handleNavigate}
-            onOpenRsvp={() => setRsvpOpen(true)}
-            onShowToast={showToast}
-          />
-        )}
+        <Suspense fallback={null}>
+          {activePage === 'Home' && (
+            <HomePage
+              introDone={introDone}
+              heroReveal={heroReveal}
+              guestName={guestName}
+              onNavigate={handleNavigate}
+              onOpenRsvp={() => setRsvpOpen(true)}
+              onShowToast={showToast}
+            />
+          )}
 
-        {activePage === 'The Day' && (
-          <TheDayPage
-            onNavigate={handleNavigate}
-            onOpenRsvp={() => setRsvpOpen(true)}
-            onShowToast={showToast}
-          />
-        )}
+          {activePage === 'The Day' && (
+            <TheDayPage
+              onNavigate={handleNavigate}
+              onOpenRsvp={() => setRsvpOpen(true)}
+              onShowToast={showToast}
+            />
+          )}
 
-        {activePage === 'Travel & Stay' && (
-          <TravelStayPage
-            onNavigate={handleNavigate}
-            onOpenRsvp={() => setRsvpOpen(true)}
-            onShowToast={showToast}
-          />
-        )}
+          {activePage === 'Travel & Stay' && (
+            <TravelStayPage
+              onNavigate={handleNavigate}
+              onOpenRsvp={() => setRsvpOpen(true)}
+              onShowToast={showToast}
+            />
+          )}
 
-        {activePage === 'Gallery & Gifts' && (
-          <GalleryGiftsPage
-            onNavigate={handleNavigate}
-            onOpenRsvp={() => setRsvpOpen(true)}
-            onShowToast={showToast}
-          />
-        )}
+          {activePage === 'Gallery & Gifts' && (
+            <GalleryGiftsPage
+              onNavigate={handleNavigate}
+              onOpenRsvp={() => setRsvpOpen(true)}
+              onShowToast={showToast}
+            />
+          )}
 
-        {activePage === 'Q+A' && (
-          <QnAPage
-            onNavigate={handleNavigate}
-            onOpenRsvp={() => setRsvpOpen(true)}
-            onShowToast={showToast}
-          />
-        )}
+          {activePage === 'Q+A' && (
+            <QnAPage
+              onNavigate={handleNavigate}
+              onOpenRsvp={() => setRsvpOpen(true)}
+              onShowToast={showToast}
+            />
+          )}
+        </Suspense>
       </div>
 
       {/* Global Footer */}
@@ -186,21 +199,26 @@ export default function App() {
         </div>
       )}
 
-      {/* RSVP Modal */}
-      <RsvpModal
-        isOpen={rsvpOpen}
-        onClose={() => setRsvpOpen(false)}
-        defaultGuestName={guestName}
-        onSuccess={(name) => showToast(`Thank you, ${name}! Your RSVP has been received.`)}
-      />
+      {/* RSVP & Open Graph Share Modals (Lazy Loaded on Demand) */}
+      <Suspense fallback={null}>
+        {rsvpOpen && (
+          <RsvpModal
+            isOpen={rsvpOpen}
+            onClose={() => setRsvpOpen(false)}
+            defaultGuestName={guestName}
+            onSuccess={(name) => showToast(`Thank you, ${name}! Your RSVP has been received.`)}
+          />
+        )}
 
-      {/* Open Graph Share Studio Modal */}
-      <ShareModal
-        isOpen={shareOpen}
-        onClose={() => setShareOpen(false)}
-        initialGuestName={guestName}
-        onShowToast={showToast}
-      />
+        {shareOpen && (
+          <ShareModal
+            isOpen={shareOpen}
+            onClose={() => setShareOpen(false)}
+            initialGuestName={guestName}
+            onShowToast={showToast}
+          />
+        )}
+      </Suspense>
 
       {/* Toast Notification */}
       <Toast message={toastMessage} />

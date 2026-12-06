@@ -40,6 +40,17 @@ function openGraphAbsoluteUrlPlugin() {
 
 export default defineConfig({
   plugins: [react(), openGraphAbsoluteUrlPlugin()],
+  build: {
+    assetsInlineLimit: 4096,
+    rollupOptions: {
+      output: {
+        manualChunks: {
+          'react-vendor': ['react', 'react-dom'],
+          'icons-vendor': ['lucide-react']
+        }
+      }
+    }
+  },
   server: {
     host: true,
     port: 3000
