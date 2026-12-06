@@ -1197,10 +1197,10 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
                         Dress Code &bull; የአለባበስ ሥርዓት
                       </p>
                       <h3 className="mt-1.5 font-serif text-2xl sm:text-[1.7rem] font-light text-[#1F1D1B]">
-                        Formal &amp; Habesha
+                        White Attire
                       </h3>
                       <p className="mt-1 font-sans text-xs text-[#7A7167]">
-                        Warm champagne, sage &amp; soft neutrals &middot; የክብር ልብስና የሀበሻ ጥበብ
+                        For a Perfect Day &middot; ነጭ ልብስ
                       </p>
                     </div>
                   </div>
