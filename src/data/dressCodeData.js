@@ -5,8 +5,8 @@ export const PALETTE_SWATCHES = [
   {
     name: 'Champagne Gold',
     hex: '#D8BC8E',
-    fabric: 'Silk, Satin & Gold Tibeb',
-    tip: 'A luminous choice for evening gowns, tailored ties, or metallic woven borders on Habesha kemis.'
+    fabric: 'Silk, Satin & Crisp White Cotton',
+    tip: 'A luminous accent alongside white dresses, tailored white suits, or pearl accessories.'
   },
   {
     name: 'Warm Sand',
@@ -43,18 +43,18 @@ export const PALETTE_SWATCHES = [
 export const STYLE_GUIDELINES = [
   {
     tag: 'For Her',
-    title: 'Editorial Elegance',
-    copy: 'Floor-length flowing gowns, draped silk midi dresses, or modern Habesha kemis accented with soft champagne gold tibeb.'
+    title: 'White Dressing Elegance',
+    copy: 'White gowns, flowing white midi or maxi dresses, or crisp white lace silhouettes paired with soft champagne or pearl accents.'
   },
   {
     tag: 'For Him',
-    title: 'Tailored Refinement',
-    copy: 'Classic dark, espresso, or warm sand suits, timeless black-tie tuxedos, or refined traditional tunics with woven trim.'
+    title: 'Tailored White Attire',
+    copy: 'Crisp white tailored suits, white dinner jackets, or classic white shirts paired with clean white trousers.'
   },
   {
-    tag: 'Monday Melse',
-    title: 'Cultural Heritage',
-    copy: 'Traditional Ethiopian attire is joyfully encouraged for Monday’s Melse celebration; colorful woven patterns are warmly welcomed.'
+    tag: 'All Celebrations',
+    title: 'White Attire For A Perfect Day',
+    copy: 'White dressing is warmly encouraged for both women and men across our celebrations for a timeless, joyful unity.'
   }
 ];
 

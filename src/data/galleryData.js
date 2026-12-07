@@ -80,7 +80,7 @@ export const REGISTRY_FUNDS = [
     suggestedAmounts: ['$50', '$100', '$250', '$500']
   },
   {
-    title: 'Traditional Habesha Home & Heritage',
+    title: 'Ethiopian Home & Heritage',
     description: 'Help us curate handcrafted Ethiopian artisan tableware, bespoke pottery, and woven tapestries for our new home.',
     icon: 'home',
     suggestedAmounts: ['$75', '$150', '$300']

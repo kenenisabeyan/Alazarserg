@@ -8,7 +8,7 @@ export const FAQ_DATA = [
   },
   {
     q: 'What is the dress code for each celebration?',
-    a: 'Sunday Wedding (ታህሳስ 11): Modern Black-Tie Optional or Festive Traditional Habesha Attire. Monday Melse: Vibrant traditional Ethiopian attire (Habesha Kemis / Traditional Tunics). Please note: Pure white/ivory is reserved for the couple, and Olive Sage is lovingly reserved for our bridal party.'
+    a: 'Sunday Wedding (ታህሳስ 11) & Weekend Celebrations: White Attire for both women and men ("White Attire for a Perfect Day"). Ladies are invited to wear white dresses or gowns, and gentlemen are invited to wear white suits or crisp white attire. Note: Deep Olive Sage is lovingly reserved for our bridal party.'
   },
   {
     q: 'Are children invited to the celebration?',

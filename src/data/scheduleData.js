@@ -102,7 +102,7 @@ export const SCHEDULES = {
         time: '12:30 PM',
         title: 'Traditional Welcome & Blessings',
         location: 'Family Garden Villa, Hawassa',
-        description: 'Gather in vibrant Habesha attire for traditional songs, elders’ blessings, and celebratory warmth.',
+        description: 'Gather in crisp white attire for traditional songs, elders’ blessings, and celebratory warmth.',
         art: 'coffee'
       },
       {

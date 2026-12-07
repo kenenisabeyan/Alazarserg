@@ -2,7 +2,7 @@ import React from 'react';
 
 /**
  * Editorial Attire Ensemble Illustration
- * Curated formal tuxedos, evening dresses, and traditional Habesha Kemis silhouettes.
+ * Curated white dressing silhouettes for both women and men.
  */
 export function DressCodeEnsembleArt() {
   return (
@@ -10,7 +10,7 @@ export function DressCodeEnsembleArt() {
       <svg
         viewBox="0 0 560 210"
         className="mx-auto h-auto w-full max-w-xl"
-        aria-label="Curated formal and traditional Habesha attire silhouette guide"
+        aria-label="Curated white attire silhouette guide for both women and men"
       >
         <path
           d="M90 198 V96 C90 36 165 12 280 12 C395 12 470 36 470 96 V198 Z"
@@ -34,13 +34,12 @@ export function DressCodeEnsembleArt() {
           <path d="M18 48 Q34 62 50 48" fill="none" stroke="#F7E4D8" strokeWidth="1.5" />
         </g>
 
-        {/* Silhouette 3: Champagne Gold Traditional Habesha Kemis & Netela */}
+        {/* Silhouette 3: Pure White Flowing Gown */}
         <g transform="translate(248, 34)">
           <circle cx="34" cy="22" r="10" fill="#D8B398" />
-          <path d="M20 42 Q34 36 48 42 L54 80 Q68 128 70 160 L-2 160 Q0 128 14 80 Z" fill="#F2E3C9" stroke="#D4B47C" strokeWidth="1" />
-          <path d="M4 146 H64 M2 152 H66" stroke="#B89254" strokeWidth="2.4" strokeDasharray="5 2" />
-          <path d="M17 76 H51" stroke="#B89254" strokeWidth="2" />
-          <path d="M14 48 Q34 68 56 54" fill="none" stroke="#FFFDF9" strokeWidth="5" strokeLinecap="round" opacity="0.85" />
+          <path d="M20 42 Q34 36 48 42 L54 80 Q68 128 70 160 L-2 160 Q0 128 14 80 Z" fill="#FFFFFF" stroke="#D4B47C" strokeWidth="1" />
+          <path d="M17 76 H51" stroke="#D4B47C" strokeWidth="1.5" />
+          <path d="M14 48 Q34 68 56 54" fill="none" stroke="#FAF6EE" strokeWidth="4" strokeLinecap="round" opacity="0.9" />
         </g>
 
         {/* Silhouette 4: Classic Espresso Formal Suit */}

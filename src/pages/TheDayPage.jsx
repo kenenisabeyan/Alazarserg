@@ -329,14 +329,14 @@ export function TheDayPage({ onNavigate, onOpenRsvp, onShowToast }) {
           <div className="mx-auto max-w-2xl text-center">
             <p className="font-script text-4xl text-[#B89B72] sm:text-5xl">Dress Code</p>
             <h2 className="mt-1 font-serif text-4xl font-light text-[#1F1D1B] sm:text-5xl">
-              Modern Formal &amp; Festive Habesha
+              White Attire for Both Women &amp; Men
             </h2>
             <p className="mt-3 font-sans text-sm leading-relaxed text-[#5C554E] sm:text-base">
-              We kindly invite our guests to dress in{' '}
+              We kindly invite both women and men to dress in{' '}
               <strong className="font-medium text-[#1F1D1B]">
-                Modern Black-Tie Optional or Festive Traditional Ethiopian Attire
+                White Attire for a Perfect Day
               </strong>{' '}
-              in warm champagne, organic earth, and soft pastel shades.
+              with white dresses, tailored white suits, and soft champagne or gold accents.
             </p>
           </div>
 
@@ -408,7 +408,7 @@ export function TheDayPage({ onNavigate, onOpenRsvp, onShowToast }) {
             </div>
 
             <div className="mt-6 flex flex-col items-center gap-1.5 border-t border-[#1F1D1B]/8 pt-5 font-serif text-sm italic text-[#6E655D]">
-              <p>Please kindly avoid wearing pure white or ivory, reserved for the couple.</p>
+              <p>Both women and men are warmly invited to wear white attire for a perfect day.</p>
               <p>Deep Olive Sage (#6E7B68) is lovingly reserved exclusively for the bridal party.</p>
             </div>
           </div>

@@ -54,14 +54,14 @@ export const WEEKEND_PREVIEW_EVENTS = [
     title: 'Gala Reception & Dinner',
     location: 'Royal Lakefront Ballroom',
     description: 'Candlelit dining, heartfelt toasts, live band performances, and joyful celebration late into the evening.',
-    tag: 'Black-Tie / Habesha'
+    tag: 'White Attire'
   },
   {
     day: 'Monday • December 21',
     time: '12:30 PM',
     title: 'Traditional Melse Celebration',
     location: 'Family Garden Villa, Hawassa',
-    description: 'A vibrant cultural finale honoring heritage, traditional dances, festive attire, and shared abundance.',
-    tag: 'Traditional Attire'
+    description: 'A vibrant cultural finale honoring heritage, traditional dances, crisp white attire, and shared abundance.',
+    tag: 'White Attire'
   }
 ];

@@ -17,7 +17,7 @@ export function downloadCalendarInvite() {
       'DTSTART:20261220T110000Z',
       'DTEND:20261220T210000Z',
       `LOCATION:${WEDDING_CONFIG.venue.fullAddress}`,
-      `DESCRIPTION:You are warmly invited to celebrate the wedding of ${WEDDING_CONFIG.couple.names}. Dress Code: Modern Black-Tie Optional / Festive Traditional Attire.`,
+      `DESCRIPTION:You are warmly invited to celebrate the wedding of ${WEDDING_CONFIG.couple.names}. Dress Code: White Attire for Both Women & Men.`,
       'STATUS:CONFIRMED',
       'END:VEVENT',
       'END:VCALENDAR'
