@@ -1,44 +1,42 @@
 <div align="center">
 
-# ⚜️ ALAZAR & SERG ⚜️
-### *An Interactive 3D Digital Wedding Invitation & Cultural Celebration*
-##### *Bishoftu • Addis Ababa, Ethiopia &bull; April 24, 2027*
+# ⚜️ ALAZAR &amp; HIRUT SERG ⚜️
+### *Interactive 3D Digital Wedding Invitation &amp; Bilingual Celebration Hub*
+##### *Hawassa, Sidama, Ethiopia &bull; December 20, 2026 &bull; ታህሳስ 11 ቀን 2019 ዓ.ም*
 
 <br/>
 
 [![React](https://img.shields.io/badge/React-18.3.1-61DAFB?style=for-the-badge&logo=react&logoColor=black)](https://react.dev/)
-[![Vite](https://img.shields.io/badge/Vite-6.0_Next_Gen-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
-[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4_Modern-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
-[![HTML5 Canvas](https://img.shields.io/badge/Canvas_2D-60_FPS_Physics-E34F26?style=for-the-badge&logo=html5&logoColor=white)](https://developer.mozilla.org/en-US/docs/Web/API/Canvas_API)
-[![iCalendar](https://img.shields.io/badge/RFC_5545-Native_.ICS-B89B72?style=for-the-badge&logo=apple&logoColor=white)](https://datatracker.ietf.org/doc/html/rfc5545)
-[![Zero Broken Assets](https://img.shields.io/badge/SVG_Vectors-Zero_External_Fragility-6E7B68?style=for-the-badge)](https://developer.mozilla.org/en-US/docs/Web/SVG)
-[![Lighthouse](https://img.shields.io/badge/Lighthouse-100%2F100_Performance-4E9F3D?style=for-the-badge&logo=lighthouse&logoColor=white)](https://developers.google.com/web/tools/lighthouse)
+[![Vite](https://img.shields.io/badge/Vite-6.4_Bundler-646CFF?style=for-the-badge&logo=vite&logoColor=white)](https://vitejs.dev/)
+[![Tailwind CSS](https://img.shields.io/badge/Tailwind_CSS-3.4-06B6D4?style=for-the-badge&logo=tailwindcss&logoColor=white)](https://tailwindcss.com/)
+[![Open Graph](https://img.shields.io/badge/Open_Graph-Social_Cards_%2B_JSON--LD-B89B72?style=for-the-badge)](https://ogp.me/)
+[![Vercel Ready](https://img.shields.io/badge/Vercel-Edge_Headers_%26_SPA-000000?style=for-the-badge&logo=vercel&logoColor=white)](https://vercel.com/)
+[![iCalendar](https://img.shields.io/badge/RFC_5545-Native_.ICS-6E7B68?style=for-the-badge)](https://datatracker.ietf.org/doc/html/rfc5545)
 
 <br/>
 
-```
-  ___   _       ___   ____   ___   ____       ____   _____  ____    ____ 
- /   \ | |     /   \ |_  /  /   \ |  _ \     / ___| | ____||  _ \  / ___|
-|  *  || |    |  *  | / /  |  *  || |_) |    \___ \ |  _|  | |_) || |  _ 
-| ___ || |___ | ___ |/ /___| ___ ||  _ <      ___) || |___ |  _ < | |_| |
-|_| |_||_____||_| |_|______|_| |_||_| \_\    |____/ |_____||_| \_\ \____|
-                                                                         
-             ✦ A CELEBRATION OF LOVE, HERITAGE & FOREVER ✦
+```text
+  ___   _       ___   _____   ___   ____         ___        _   _  ___  ____   _   _  _____      ____   _____  ____    ____ 
+ /   \ | |     /   \ |__  /  /   \ |  _ \       ( _ )      | | | ||_ _||  _ \ | | | ||_   _|    / ___| | ____||  _ \  / ___|
+|  *  || |    |  *  |  / /  |  *  || |_) |      / _ \/\    | |_| | | | | |_) || | | |  | |      \___ \ |  _|  | |_) || |  _ 
+| ___ || |___ | ___ | / /__ | ___ ||  _ <      | (_>  <    |  _  | | | |  _ < | |_| |  | |       ___) || |___ |  _ < | |_| |
+|_| |_||_____||_| |_|/_____||_| |_||_| \_\      \___/\/    |_| |_||___||_| \_\|_____/  |_|      |____/ |_____||_| \_\ \____|
+
+                                 ✦ ALAZAR ASDESACH & HIRUT BETISO • HAWASSA, ETHIOPIA ✦
 ```
 
 <p align="center">
-  <b>A bespoke, high-performance web experience pairing classical Ethiopian editorial romance with tactile 3D physical metaphors, real-time procedural canvas physics, and zero external asset fragility.</b>
+  <b>A bilingual (Amharic &amp; English) interactive wedding web platform combining a 3D wax-seal envelope opening, H.264 streaming background cinema, HAUSER's <i>Amazing Grace</i> soundtrack, Open Graph personalized link cards, and zero-stall mobile ergonomics.</b>
 </p>
 
 <p align="center">
-  <a href="#-executive-overview--design-philosophy">Overview</a> •
-  <a href="#-architectural-design-principles--system-topology">Architectural Topology</a> •
-  <a href="#-finite-state-machines-fsm--lifecycle-flows">State Machines</a> •
-  <a href="#-stacking-context--z-index-layer-architecture">Stacking Context</a> •
-  <a href="#-mathematical-physics--3d-projection-models">3D Physics Models</a> •
-  <a href="#-design-tokens--editorial-typography">Design System</a> •
-  <a href="#-directory--codebase-taxonomy">File Taxonomy</a> •
-  <a href="#-developer-operations--quickstart">Operations Runbook</a>
+  <a href="#-executive-overview--design-pillars">Overview</a> •
+  <a href="#-system-architecture--data-flow">Architecture</a> •
+  <a href="#-media-social-og--gesture-pipelines">Media &amp; OG Pipelines</a> •
+  <a href="#-z-index-layer-hierarchy">Z-Index Stack</a> •
+  <a href="#-design-tokens--bilingual-typography">Design System</a> •
+  <a href="#-repository-taxonomy">Repository Taxonomy</a> •
+  <a href="#-quickstart--vercel-deployment">Deployment</a>
 </p>
 
 ---
@@ -47,429 +45,288 @@
 
 <br/>
 
-## 🌟 Executive Overview & Design Philosophy
+## 🌟 Executive Overview & Design Pillars
 
-**ALAZAR SERG** redefines digital matrimonial announcements by replacing generic static web pages with an immersive editorial software suite. Designed around the architectural grandeur of Lake Kuriftu and Ethiopian royal wedding traditions, the application treats the web browser as an interactive physical medium of linen, gold foil, pressed wax, and frosted architectural glass.
+**ALAZAR &amp; HIRUT SERG** is a production-engineered digital invitation built for **Villa Alpha International Hotel, Haik Dar Subcity, Hawassa**. Rather than treating a wedding invite as a static brochure, it orchestrates tactile stationery art, mobile-first video streaming, personalized `?guest=` invites, and automated social crawler previews inside a decoupled Vite + React architecture.
 
-```
-┌────────────────────────────────────────────────────────────────────────────────────────┐
-│                                   THE CORE PARADIGM                                   │
-├──────────────────────────────┬──────────────────────────────┬──────────────────────────┤
-│    👑 Tactile 3D Metaphors   │    ⚡ Zero-Asset Fragility   │   📐 Pure Decoupled Data │
-│  Embossed damask envelope,   │  All architectural scenes,   │  Every milestone, date,  │
-│  wax seal physics, 3D couple │  palace arches, maps, and    │  fund, and dress swatch  │
-│  portraits with gyro tilt,   │  icons are self-contained    │  lives in modular data   │
-│  and gold-leaf scratch foil. │  SVG vectors & 2D canvas.    │  files with zero JSX.    │
-└──────────────────────────────┴──────────────────────────────┴──────────────────────────┘
-```
+<table>
+  <thead>
+    <tr>
+      <th width="33%" align="center">👑 Tactile 3D Stationery</th>
+      <th width="33%" align="center">📲 Rich Social Open Graph</th>
+      <th width="33%" align="center">⚡ Mobile-First Performance</th>
+    </tr>
+  </thead>
+  <tbody>
+    <tr>
+      <td>
+        • 3D perspective envelope unboxing (<code>1800px</code>)<br/>
+        • Wax seal tap unlocks soundtrack &amp; mobile video<br/>
+        • Flanking <code>Alazar</code> &amp; <code>Hirut</code> 3D portraits<br/>
+        • Bilingual scripture &amp; Baroque cartouche frames
+      </td>
+      <td>
+        • Static <code>1200×1675</code> JPEG preview (<code>og-teri.jpg</code>)<br/>
+        • Build-time canonical HTTPS injection in Vite<br/>
+        • Interactive <b>Share Studio</b> (Telegram &amp; WhatsApp)<br/>
+        • Schema.org <code>Event</code> JSON-LD + <code>site.webmanifest</code>
+      </td>
+      <td>
+        • Route &amp; modal code-splitting (<code>React.lazy</code>)<br/>
+        • Faststart H.264 streams + matched JPEG posters<br/>
+        • 30 FPS throttled <code>GoldDustCanvas</code> layers<br/>
+        • Instant section rendering with zero scroll pop-in
+      </td>
+    </tr>
+  </tbody>
+</table>
 
-### Strategic Innovations
-* **Tactile Envelope Lifecycle**: An unboxing ceremony with 3D camera rotation (`1800px` CSS perspective) and wax seal fracture transitions.
-* **Flanking 3D Celebrity / Couple Portraits**: Procedurally animated portrait frames with simulated physical levitation, dynamic specular glares, and real-time cursor/touch gyro parallax.
-* **Transparent Editorial Hero**: Floating high-fashion typography positioned over an arched frosted-glass courtyard pavilion and reflective lakeside sunset without obstructing cards.
-* **Destination-Out Gold Foil Scratch-off**: Interactive real-time scratch-card revealing the secret save-the-date card with realistic gold flecks.
-* **RFC 5545 Native iCalendar Generator**: Zero external calendar redirect dependency; compiles and triggers instant `.ics` calendar imports into iOS, macOS, Google Calendar, and Outlook.
-* **Clean, Uncluttered Interface**: Fully distraction-free luxury aesthetic—pure typography and art without artificial toggles or audio buttons.
+### Event Snapshot
+
+| Attribute | Details |
+| :--- | :--- |
+| **Couple** | **Mr. Alazar Asdesach** &amp; **Ms. Hirut Betiso** (`A&H`) |
+| **Date** | **Sunday, December 20, 2026** &bull; **ታህሳስ 11 ቀን 2019 ዓ.ም** (`3:00 PM EAT / 8:00–11:30 Ethiopian Time`) |
+| **Venue** | **Villa Alpha International Hotel** (`ቪላ አልፋ ኢንተርናሽናል ሆቴል`), Haik Dar Subcity, Hawassa, Ethiopia |
+| **Dress Code** | **White Attire for a Perfect Day** (`ነጭ ልብስ` — white dresses &amp; tailored white suits for both women and men) |
+| **Soundtrack** | **Amazing Grace — HAUSER** (`src/assets/HAUSER-Amazing-Grace.m4a`) with volume fade-in &amp; visualizer |
+| **Gift Transfers** | **CBE** (`1000250851158` Alazar &amp; `1000303701277` Hirut) + **Telebirr** (`0916065045` &amp; `0968656875`) |
 
 ---
 
-## 🏛️ Architectural Design Principles & System Topology
+## 🏛️ System Architecture & Data Flow
 
-The system adheres to a multi-tiered unidirectional architecture designed for maximum modularity, zero circular dependencies, and absolute content decoupling.
-
-```
-┌───────────────────────────────────────────────────────────────────────────────────────┐
-│                                  SYSTEM TOPOLOGY                                      │
-├───────────────────────────────────────────────────────────────────────────────────────┤
-│                                                                                       │
-│  [TIER 1: CONFIGURATION & CONTENT ISOLATION]                                          │
-│  weddingConfig.js • scheduleData.js • travelData.js • galleryData.js • faqData.js     │
-│         │                                                                             │
-│         ▼                                                                             │
-│  [TIER 2: REACTIVE HOOKS & UTILITY LAYER]                                             │
-│  useCountdown.js • useInView.js • calendar.js (RFC 5545) • clipboard.js               │
-│         │                                                                             │
-│         ▼                                                                             │
-│  [TIER 3: CLIENT ORCHESTRATION & ROUTING STATE MACHINE]                               │
-│  App.jsx (Navigation Switcher, RSVP Modal Controller, Global Toast Bus)              │
-│         │                                                                             │
-│         ├──────────────────────────────┬──────────────────────────────┐               │
-│         ▼                              ▼                              ▼               │
-│  [TIER 4A: 3D ENGINES]          [TIER 4B: VIEWPORTS]          [TIER 4C: ART ENGINE]   │
-│  • EnvelopeIntro.jsx            • HomePage.jsx                • LuminousArchHeroArt   │
-│  • Side3DPortraits.jsx          • TheDayPage.jsx              • InteractiveVenueMap   │
-│  • GoldDustCanvas.jsx           • TravelStayPage.jsx          • VenueArchitecturalArt │
-│  • GoldScratchCard.jsx          • GalleryGiftsPage.jsx        • DressCodeEnsembleArt  │
-│  • TiltCard.jsx                 • QnAPage.jsx                 • StoryArtwork          │
-│                                                                                       │
-└───────────────────────────────────────────────────────────────────────────────────────┘
-```
-
-### Architectural Dependency Flow
+The codebase follows a strict unidirectional layering model: decoupled configuration &amp; bilingual copy feed lightweight browser utilities and custom hooks, which power the root SPA router (`App.jsx`) and lazy-loaded pages.
 
 ```mermaid
-flowchart TD
-    %% Styling
-    classDef config fill:#F0ECE4,stroke:#B89B72,stroke-width:2px,color:#1F1D1B;
-    classDef engine fill:#FAF8F5,stroke:#6E7B68,stroke-width:2px,color:#1F1D1B;
-    classDef visual fill:#FFFFFF,stroke:#D4B47C,stroke-width:2px,color:#1F1D1B;
-    classDef page fill:#1F1D1B,stroke:#B89B72,stroke-width:2px,color:#FAF8F5;
+flowchart TB
+    classDef build fill:#1F1D1B,stroke:#D4B47C,stroke-width:2px,color:#FAF8F5;
+    classDef data fill:#F0ECE4,stroke:#B89B72,stroke-width:2px,color:#1F1D1B;
+    classDef core fill:#FAF8F5,stroke:#6E7B68,stroke-width:2px,color:#1F1D1B;
+    classDef ui fill:#FFFFFF,stroke:#C9AF82,stroke-width:1.5px,color:#1F1D1B;
 
-    subgraph Tier1 ["📂 Tier 1: Decoupled Data & Configuration Layer"]
-        CONF["weddingConfig.js<br/>Couple, Dates, Coordinates, Monogram"]:::config
-        SCHED["scheduleData.js<br/>Welcome, Wedding, Melse Schedules"]:::config
-        DRESS["dressCodeData.js<br/>Palettes, Fabrics, Map Pins"]:::config
-        TRAV["travelData.js<br/>Flights, Hotels, Shuttles, Guides"]:::config
-        GALL["galleryData.js<br/>Moments, Wishing Well, Bank Accounts"]:::config
-        FAQ["faqData.js<br/>Guest Inquiries & Concierge Answers"]:::config
+    subgraph Build ["🏗️ Build & Edge Layer"]
+        HTML["index.html<br/>OG, Twitter &amp; Event JSON-LD"]:::build
+        VITE["vite.config.js<br/>Canonical URL Plugin + Chunks"]:::build
+        VERCEL["vercel.json / _redirects<br/>Range Streaming &amp; SPA Fallback"]:::build
     end
 
-    subgraph Tier2 ["⚙️ Tier 2: Reactive Hooks & Utilities"]
-        APP["App.jsx (Root Viewport & Modal Orchestrator)"]:::engine
-        COUNT["useCountdown.js (Precision Chronometer)"]:::engine
-        INVIEW["useInView.js (IntersectionObserver Reveal)"]:::engine
-        ICS["calendar.js (RFC 5545 .ICS File Generator)"]:::engine
-        CLIP["clipboard.js (Async Clipboard API)"]:::engine
+    subgraph Data ["📂 Tier 1: Config & Content Layer"]
+        CFG["weddingConfig.js"]:::data
+        SCH["scheduleData.js"]:::data
+        DRS["dressCodeData.js"]:::data
+        TRV["travelData.js"]:::data
+        GAL["galleryData.js (CBE &amp; Telebirr)"]:::data
+        FAQ["faqData.js"]:::data
+        STO["storyData.js"]:::data
     end
 
-    subgraph Tier3 ["✨ Tier 3: 3D Physics & Canvas Subsystems"]
-        ENV["EnvelopeIntro.jsx<br/>3D Perspective & Wax Fracture"]:::visual
-        SIDE_PORTRAITS["Side3DPortraits.jsx<br/>Flanking 3D Parallax Portraits"]:::visual
-        DUST["GoldDustCanvas.jsx<br/>Retina 60 FPS Particle Twinkle"]:::visual
-        SCRATCH["GoldScratchCard.jsx<br/>Destination-Out Real-time Scratch"]:::visual
-        TILT["TiltCard.jsx<br/>Gyroscope & Cursor 3D Tilting"]:::visual
-        VEC_ART["Vector Artworks<br/>Arched Courtyard, Lake Kuriftu Map"]:::visual
+    subgraph Logic ["⚙️ Tier 2: Hooks & Browser Engines"]
+        SHARE["share.js<br/>Deep Links &amp; ?guest= Meta Sync"]:::core
+        AUDIO["weddingAudio.js<br/>HAUSER HTML5 Audio Fade Engine"]:::core
+        ICS["calendar.js (RFC 5545 .ICS)"]:::core
+        CLIP["clipboard.js"]:::core
+        HOOKS["useCountdown.js • useInView.js"]:::core
     end
 
-    subgraph Tier4 ["📱 Tier 4: Editorial Pages & Viewports"]
-        P1["HomePage.jsx<br/>Hero, Flanking 3D, Scratch, Story"]:::page
-        P2["TheDayPage.jsx<br/>Timeline, Lake Map, Dress Ensembles"]:::page
-        P3["TravelStayPage.jsx<br/>Bishoftu Hotels, Shuttles, Tourism"]:::page
-        P4["GalleryGiftsPage.jsx<br/>Moments, CBE / Awash / Telebirr"]:::page
-        P5["QnAPage.jsx<br/>Accordion Concierge & Direct Assistance"]:::page
+    subgraph App ["🚀 Tier 3: Orchestration & Lazy Modules"]
+        ROOT["App.jsx<br/>Router, Personalized Guest State &amp; Toast Bus"]:::build
+        HOME["HomePage.jsx<br/>Hero, Blessing, Countdown, The Day, Gallery"]:::ui
+        LAZY["Lazy Routes &amp; Modals<br/>TheDayPage • TravelStayPage • GalleryGiftsPage<br/>QnAPage • RsvpModal • ShareModal"]:::ui
+        FX["FX &amp; Art Subsystems<br/>EnvelopeIntro • Side3DPortraits • LazyVideo<br/>SmoothScroll • AdaptiveScrollbar • RoyalOrnaments"]:::ui
     end
 
-    CONF --> APP
-    SCHED --> P2
-    DRESS --> P2
-    TRAV --> P3
-    GALL --> P4
-    FAQ --> P5
-
-    APP --> ENV
-    APP --> COUNT
-    APP --> INVIEW
-
-    P1 --> SIDE_PORTRAITS
-    P1 --> DUST
-    P1 --> SCRATCH
-    P1 --> TILT
-    P1 --> VEC_ART
-
-    P2 --> TILT
-    P2 --> VEC_ART
-    P4 --> TILT
-    P4 --> CLIP
-    P1 --> ICS
-    P2 --> ICS
+    HTML --> VITE --> VERCEL
+    Data --> ROOT
+    Logic --> ROOT
+    ROOT --> HOME
+    ROOT -. "React.lazy()" .-> LAZY
+    HOME --> FX
+    SHARE --> ROOT
+    AUDIO --> FX
 ```
 
 ---
 
-## 🔄 Finite State Machines (FSM) & Lifecycle Flows
+## 🔄 Media, Social OG & Gesture Pipelines
 
-### 1. 3D Envelope Unboxing State Machine
-The opening sequence is modeled as a deterministic 4-state lifecycle machine governed by transition delays and physical camera movements:
+### 1. Envelope Gesture Unlock (Audio + Mobile Video)
+On iOS Safari and Android Chrome, autoplay policies restrict unmuted audio and occasionally pause `<video>` elements lacking early native DOM attributes. Tapping the **Wax Seal** acts as a single trusted gesture:
 
 ```mermaid
-stateDiagram-v2
-    [*] --> Sealed: Component Mount
+sequenceDiagram
+    actor Guest
+    participant Env as EnvelopeIntro.jsx
+    participant Vid as LazyVideo DOM Nodes
+    participant Aud as weddingAudio.js
+    participant Home as HomePage.jsx
 
-    state Sealed {
-        [*] --> TrackingCursor
-        TrackingCursor: 3D Camera Tilts (-9deg to +9deg)
-        TrackingCursor: Damask Highlights & Shadows React
-    }
-
-    Sealed --> Breaking: Click Wax Seal / Tap
-    
-    state Breaking {
-        WaxCrack: Fractures Wax Mesh
-        ParticleBurst: Emits Golden Particle Burst
-        AudioChime: Tactile Seal Sound Trigger
-    }
-
-    Breaking --> Opening: After 350ms Transition
-
-    state Opening {
-        FlapRotate: Top Flap Hinges 172deg (rotateX)
-        ShadowDecay: Dynamic Lighting Elevation
-        CardElevation: Inner Invitation Card Slides Up
-    }
-
-    Opening --> Done: Card Reaches Zenith (700ms)
-
-    Done --> [*]: Envelope Dismounts, Activates Viewports
+    Guest->>Env: Tap "A&H" Wax Seal
+    Env->>Aud: startFromGesture() (fade 0 -> 0.85)
+    Env->>Vid: Set muted, playsinline, webkit-playsinline + play()
+    Env->>Env: Animate Flap (420ms) & Rise Card (1950ms)
+    Env->>Home: onRevealHero() -> Set heroReveal = true
+    Note over Home,Vid: Hero streams first (eager), then Countdown & The Day buffer
+    Env-->>Guest: Unmount Overlay (2600ms) -> Interactive Site
 ```
 
-### 2. Destination-Out Gold Foil Scratch State Machine
-The scratch card calculates canvas pixel transparency in real-time to transition between coverage states:
+### 2. Dual Open Graph & Personalized `?guest=` Flow
+- **Static Social Crawlers** (`TelegramBot`, `WhatsApp`, `Twitterbot`, `facebookexternalhit`): Receive static Open Graph + `summary_large_image` tags pointing to `/og-teri.jpg?v=1` (`1200×1675`, `229 kB`), automatically rewritten at build time to `https://<host>/og-teri.jpg?v=1` via `openGraphAbsoluteUrlPlugin()` in `vite.config.js`.
+- **Personalized Guest Links** (`https://<host>/?guest=Selamawit+%26+Family`): Generated inside `ShareModal.jsx`; automatically greets the guest on the 3D envelope paper, displays a personalized header in `#blessing`, updates `document.title` / client `<meta>` tags, and pre-fills the RSVP form.
 
-```mermaid
-stateDiagram-v2
-    [*] --> Intact: Initialize Canvas with Gold Foil Gradient
-    
-    Intact --> Scratching: PointerDown / TouchStart
-    
-    state Scratching {
-        ErasePixels: destination-out arc stamp
-        ThrottledScan: Sample 10% Alpha Channel Every 180ms
-        ComputeProgress: Calc (clearedPixels / totalPixels)
-    }
+---
 
-    Scratching --> Cleared: Progress >= 36%
-    
-    state Cleared {
-        FadeCanvas: CSS Opacity 0 Transition
-        TriggerCallback: Fire onReveal() Event
-        PermanentUnveil: Unveil Secret Save-the-Date Card
-    }
+## 🗂️ Z-Index Layer Hierarchy
 
-    Cleared --> [*]
+```text
+┌─────────┬──────────────────────────────────┬───────────────────────────────────────────────┐
+│ Z-Index │ Component / Layer                │ Structural Responsibility                     │
+├─────────┼──────────────────────────────────┼───────────────────────────────────────────────┤
+│  z-0    │ LazyVideo / LuminousArchHeroArt  │ Background 25fps cinema &amp; palace arch SVG     │
+│  z-10   │ Side3DPortraits / GoldDustCanvas │ Flanking 3D medallions &amp; 30fps particle layer │
+│  z-20   │ Hero Titles, Cards &amp; Sections    │ Main typography, stationery cards &amp; galleries │
+│  z-30   │ AdaptiveScrollbar / Wayfinder    │ Section-aware track &amp; Floating Audio/Top bar  │
+│  z-40   │ Navbar                           │ Scroll-responsive header with hairline meter  │
+│  z-50   │ EnvelopeIntro / Modals / Drawer  │ Unboxing overlay, ShareModal, RsvpModal, Menu │
+└─────────┴──────────────────────────────────┴───────────────────────────────────────────────┘
 ```
 
 ---
 
-## 🗂️ Stacking Context & Z-Index Layer Architecture
+## 🎨 Design Tokens & Bilingual Typography
 
-To prevent visual collisions, clipping bugs, or click interception across 3D perspective layers, the application enforces a strict architectural z-index hierarchy:
+### Color Palette
 
-```
-┌────────────────────────────────────────────────────────────────────────┐
-│                  Z-INDEX STACKING CONTEXT BLUEPRINT                    │
-├─────────┬───────────────────────────────┬──────────────────────────────┤
-│ Z-Index │ Component / Layer             │ Structural Function          │
-├─────────┼───────────────────────────────┼──────────────────────────────┤
-│  z-0    │ LuminousArchHeroArt, Sky/Lake │ Background 3D Depth Layer    │
-│  z-5    │ GoldDustCanvas                │ Ambient Particle Physics     │
-│  z-10   │ Side3DPortraits               │ 3D Flanking Couple Portraits │
-│  z-15   │ Hero Headline & Romance Text  │ Center Floating Editorial    │
-│  z-20   │ Standard Page Content & Cards │ TiltCard, Timelines, Story   │
-│  z-30   │ Mobile Sticky RSVP Pill       │ Mobile Viewport Fixed Action │
-│  z-40   │ Navbar (Fixed Blur Header)    │ Sticky Header Navigation     │
-│  z-50   │ Fullscreen Mobile Drawer      │ Mobile Overlay Menu Drawer   │
-│  z-60   │ RsvpModal Backing & Dialog    │ Global Multi-step RSVP Modal │
-│  z-70   │ Toast Notification Pill       │ Global Feedback Bus          │
-│  z-[100]│ EnvelopeIntro Layer           │ Top-Level 3D Unboxing Canvas │
-└─────────┴───────────────────────────────┴──────────────────────────────┘
-```
+| Token | Hex | Role |
+| :--- | :--- | :--- |
+| **Warm Alabaster** | `#FAF8F5` | Primary editorial paper canvas &amp; crisp card backdrop |
+| **Warm Linen** | `#F0ECE4` | Raised card surfaces, soft frames &amp; alternating sections |
+| **Espresso Charcoal** | `#1F1D1B` | Primary typography, dark luxury footer &amp; Hero backdrop |
+| **Champagne Gold** | `#B89B72` | Fine hairlines, corner filigree, monograms &amp; crests |
+| **Luminous Gold** | `#D4B47C` | Wax seal accents, countdown framing &amp; interactive glow |
+| **Olive Sage** | `#6E7B68` | Bridal party accent, RSVP &amp; primary direction actions |
+
+### Typographic Stack
+- **Display &amp; Bilingual Body (`Cormorant Garamond` + `Noto Serif Ethiopic`)**: Editorial headings, English copy, and Ethiopic script (`ታህሳስ 11 ቀን 2019 ዓ.ም`).
+- **Calligraphy (`Pinyon Script`)**: Monogram (`A&H`), couple signatures, and section flourishes.
+- **UI Controls (`Plus Jakarta Sans`)**: Uppercase tracked micro-labels, navigation pills, countdown tags, and buttons.
 
 ---
 
-## 📐 Mathematical Physics & 3D Projection Models
+## 📂 Repository Taxonomy
 
-### 1. Gyroscopic Cursor Parallax Formulation
-In `Side3DPortraits.jsx` and `TiltCard.jsx`, 2D pointer coordinates are normalized to the viewport center and mapped to 3D rotational Euler angles:
-
-$$\Delta X = \left(\frac{X_{\text{pointer}}}{W_{\text{viewport}}} - 0.5\right) \times 2 \quad \in [-1, 1]$$
-
-$$\Delta Y = \left(\frac{Y_{\text{pointer}}}{H_{\text{viewport}}} - 0.5\right) \times 2 \quad \in [-1, 1]$$
-
-The resulting rotation matrices applied to the CSS `transform` style:
-
-$$\theta_X = -\Delta Y \times \alpha_{\text{max}} \quad (\alpha_{\text{max}} = 10^\circ)$$
-
-$$\theta_Y = \Delta X \times \beta_{\text{max}} \quad (\beta_{\text{max}} = 10^\circ)$$
-
-$$\text{Transform} = \mathbf{rotateX}(\theta_X) \;\; \mathbf{rotateY}(\theta_Y) \;\; \mathbf{translateZ}(Z_{\text{elevation}})$$
-
-### 2. Trigonometric Levitation Oscillator
-The floating couple portraits maintain continuous ambient levitation via an internal trigonometric time vector:
-
-$$Y_{\text{offset}}(t) = A \cdot \sin(\omega t + \phi)$$
-
-Where:
-* $A = 6\,\text{px}$ (Maximum vertical travel amplitude)
-* $\omega = 0.0025\,\text{rad/ms}$ (Gentle frequency)
-* $\phi_L = 0, \;\; \phi_R = \pi$ (Flanking portraits float in 180° harmonic anti-phase)
-
----
-
-## 🎨 Design Tokens & Editorial Typography
-
-The visual foundation is built on an editorial palette pairing warm alabaster paper tones with metallic accents and botanical sage highlights:
-
-### Luxury Color Tokens
-
-```
-  Warm Alabaster     Soft Sand / Linen     Espresso Charcoal     Champagne Gold     Luminous Gold       Olive Sage
-     #FAF8F5              #F0ECE4              #1F1D1B              #B89B72            #D4B47C           #6E7B68
-  ┌───────────┐        ┌───────────┐        ┌───────────┐        ┌───────────┐      ┌───────────┐     ┌───────────┐
-  │           │        │           │        │           │        │           │      │           │     │           │
-  │   CANVAS  │        │ ELEVATION │        │ TYPOGRAPHY│        │  ACCENTS  │      │ SHINE/FOIL│     │  HERITAGE │
-  │           │        │           │        │           │        │           │      │           │     │           │
-  └───────────┘        └───────────┘        └───────────┘        └───────────┘      └───────────┘     └───────────┘
-```
-
-| Token Identifier | HEX Value | RGB | Optical Function & Application |
-| :--- | :--- | :--- | :--- |
-| `--canvas-alabaster` | `#FAF8F5` | `rgb(250, 248, 245)` | Primary background, tactile paper stock, card backings |
-| `--surface-linen` | `#F0ECE4` | `rgb(240, 236, 228)` | Raised sections, calendar cards, borders, input backgrounds |
-| `--ink-espresso` | `#1F1D1B` | `rgb(31, 29, 27)` | High-contrast editorial titles, body copy, night CTA buttons |
-| `--accent-gold` | `#B89B72` | `rgb(184, 155, 114)` | Monograms, damask pattern strokes, borders, star nodes |
-| `--accent-gold-rich` | `#D4B47C` | `rgb(212, 180, 124)` | Scratch-off foil, particle highlights, active hover glow |
-| `--accent-sage` | `#6E7B68` | `rgb(110, 123, 104)` | Habesha heritage accent, primary RSVP action buttons |
-
-### Typographic Hierarchy
-
-```
-┌──────────────────┬──────────────────────┬──────────────────────┬─────────────────────────────────────┐
-│ Category         │ Typeface Family      │ Weights              │ Purpose & Editorial Expression      │
-├──────────────────┼──────────────────────┼──────────────────────┼─────────────────────────────────────┤
-│ Display / Serif  │ Cormorant Garamond   │ 300, 400, 500, 600   │ Monumental headers, couple names    │
-│ Calligraphic     │ Pinyon Script        │ Regular (400)        │ Monograms, quotes, ampersands       │
-│ Microcopy / Sans │ Plus Jakarta Sans    │ 300, 400, 500, 600   │ Ultra-legible metadata, buttons     │
-└──────────────────┴──────────────────────┴──────────────────────┴─────────────────────────────────────┘
-```
-
----
-
-## 📂 Directory & Codebase Taxonomy
-
-```plaintext
-c:/Users/kenenisa/Desktop/All projects/Alazar-Serg/
+```text
+Alazar-Serg/
+├── index.html                           # Entry HTML, Google Fonts, Open Graph, Twitter Card & Event JSON-LD
+├── package.json                         # Scripts: dev, build, preview, deploy, deploy:preview
+├── vite.config.js                       # Canonical OG URL Vite plugin + vendor chunk splitting
+├── vercel.json                          # Vercel SPA rewrites, immutable cache, Byte-Range MP4/M4A headers
+├── tailwind.config.js                   # Font families, gold/espresso palette & utility config
+├── postcss.config.js                    # PostCSS + Autoprefixer
+├── README.md                            # Architecture & operations manual
 │
-├── index.html                   # HTML5 Entry point, Google Fonts preconnects, SEO metadata
-├── vite.config.js               # Next-generation HMR bundler configuration (port 3000)
-├── tailwind.config.js           # Extended typography, custom color palette & 3D utility rules
-├── postcss.config.js            # PostCSS Autoprefixer pipeline
-├── package.json                 # Core dependencies (React 18, Lucide React, Tailwind CSS)
-├── README.md                    # Engineering manual, architectural blueprint & runbook
+├── public/
+│   ├── og-teri.jpg                      # 1200x1675 (229 kB) Open Graph social share preview portrait
+│   ├── favicon.svg / favicon.png        # Custom A&H monogram icons
+│   ├── site.webmanifest                 # PWA home-screen install metadata
+│   ├── robots.txt                       # Explicit allow rules for social preview bots
+│   └── _redirects                       # Netlify / Cloudflare Pages SPA fallback
 │
 └── src/
-    ├── main.jsx                 # React StrictMode root DOM attachment
-    ├── index.css                # Base stylesheet with smooth scroll & antialiased fonts
-    ├── App.jsx                  # Master viewport controller & RSVP modal state
+    ├── main.jsx                         # React 18 root mount
+    ├── index.css                        # Global typography, silk keyframes, marquee & custom scrollbar rules
+    ├── App.jsx                          # Root SPA state, deep-link route/guest parser & lazy modals
     │
-    ├── config/                  # Global single source of truth
-    │   └── weddingConfig.js     # Couple names, date ISO, venue, GPS coords, hex palette
+    ├── config/
+    │   └── weddingConfig.js             # Couple names, phones, ISO date, Hawassa coordinates & scripture
     │
-    ├── data/                    # 100% Decoupled Content Layer
-    │   ├── storyData.js         # Chapter milestones, locations, love story chronology
-    │   ├── scheduleData.js      # Multi-day events: Friday Welcome, Saturday Wedding, Sunday Melse
-    │   ├── dressCodeData.js     # Swatch palettes, fabrics, etiquette rules, venue map points
-    │   ├── travelData.js        # Flight guidelines, hotel blocks, shuttle schedules, local guide
-    │   ├── galleryData.js       # Curated photo albums, wishing well funds, CBE/Awash/Telebirr
-    │   └── faqData.js           # Interactive Q+A accordion entries
+    ├── data/
+    │   ├── dressCodeData.js             # White Attire guidelines & palette styling notes
+    │   ├── faqData.js                   # Guest Q+A entries (RSVP, White Attire, Hawassa travel, diet)
+    │   ├── galleryData.js               # Gallery metadata, Wishing Well & CBE/Telebirr accounts
+    │   ├── scheduleData.js              # Weekend & Sunday Ethiopian-time Wedding Day programs
+    │   ├── storyData.js                 # Couple milestones & weekend highlight previews
+    │   └── travelData.js                # ADD/AWA flights, Villa Alpha & lakeside resorts, expressway guide
     │
-    ├── hooks/                   # Reactive Hooks & Browser APIs
-    │   ├── useInView.js         # IntersectionObserver for silk-smooth scroll reveals
-    │   └── useCountdown.js      # Precision real-time millisecond countdown chronometer
+    ├── hooks/
+    │   ├── useCountdown.js              # Live EAT countdown chronometer (2026-12-20T14:00:00+03:00)
+    │   └── useInView.js                 # Immediate visibility / viewport reference hook
     │
-    ├── utils/                   # Pure Functional Utilities
-    │   ├── calendar.js          # RFC 5545 compliant .ICS calendar generator
-    │   └── clipboard.js         # Async clipboard copy with legacy textarea fallback
+    ├── utils/
+    │   ├── calendar.js                  # RFC 5545 .ICS calendar invite exporter
+    │   ├── clipboard.js                 # Clipboard API helper with legacy fallback
+    │   ├── share.js                     # URL slug/guest parser, Telegram/WhatsApp share intents & meta sync
+    │   └── weddingAudio.js              # HTML5 Audio controller for HAUSER-Amazing-Grace.m4a
+    │
+    ├── assets/
+    │   ├── HAUSER-Amazing-Grace.m4a     # Wedding soundtrack (2.99 MB)
+    │   └── web/                         # Web-optimized JPGs, 25fps faststart MP4s & matching posters
     │
     ├── components/
-    │   ├── common/              # Shared Global Primitives
-    │   │   ├── Navbar.jsx       # Frosted glass header, mobile navigation drawer, RSVP trigger
-    │   │   ├── Footer.jsx       # Editorial footer with replay envelope trigger
-    │   │   ├── RsvpModal.jsx    # Complete modal form with multi-guest & meal preferences
-    │   │   └── Toast.jsx        # Floating feedback pill with auto-dismiss timer
-    │   │
-    │   ├── fx/                  # 3D Physics & Canvas Subsystems
-    │   │   ├── Side3DPortraits.jsx       # Flanking 3D celebrity portraits with gyro tilt
-    │   │   ├── GoldDustCanvas.jsx        # High-DPI 60 FPS golden particle physics
-    │   │   ├── GoldScratchCard.jsx       # Real-time destination-out scratch-off foil
-    │   │   ├── TiltCard.jsx              # Matrix3D mouse & touch gyro card tilt
-    │   │   ├── EnvelopeIntro.jsx         # 3D interactive unfolding wax seal envelope
-    │   │   └── EmbossedDamaskOverlay.jsx # Sculpted SVG paper relief pattern
-    │   │
-    │   └── art/                 # Vector Graphics (Zero Broken Asset URLs)
-    │       ├── LuminousArchHeroArt.jsx   # Arched courtyard pavilion & Lake Kuriftu sunset
-    │       ├── InteractiveVenueMap.jsx   # Vector cartography with selectable pins
-    │       ├── VenueArchitecturalArt.jsx # Lake Kuriftu pavilion & water reflection art
-    │       ├── DressCodeEnsembleArt.jsx  # Black-tie tuxedos & Habesha Kemis silhouettes
-    │       ├── StoryArtwork.jsx          # Chapter milestone line-art drawings
-    │       └── TimelineArtwork.jsx       # Ceremonial gold schedule milestone emblems
+    │   ├── art/                         # Bespoke SVG scenes, Hawassa map, RoyalOrnaments & DressCode art
+    │   ├── common/                      # Navbar, Footer, ShareModal, RsvpModal, ClassicalMusicPlayer,
+    │   │                                # CoupleContacts, SectionWayfinder, Toast
+    │   └── fx/                          # EnvelopeIntro, Side3DPortraits, GoldDustCanvas, PhotoLightbox,
+    │                                    # AdaptiveScrollbar, SmoothScroll, TiltCard, Reveal, GoldScratchCard
     │
-    └── pages/                   # High-Level Page Controllers
-        ├── HomePage.jsx         # Hero, 3D Portraits, Scratch Card, Love Story, Highlights
-        ├── TheDayPage.jsx       # Multi-day Timeline, Interactive Map, Dress Code Guidelines
-        ├── TravelStayPage.jsx   # Flight Info, Partner Hotels, Shuttle Routes, Concierge Guide
-        ├── GalleryGiftsPage.jsx # Photo Gallery, Guest Image Upload, Banking Details Registry
-        └── QnAPage.jsx          # Interactive Q+A Accordion & Direct Concierge Assistance
+    └── pages/
+        ├── HomePage.jsx                 # Hero, Blessing Card, Countdown, The Day, Filmstrip, Gallery, Banner
+        ├── TheDayPage.jsx               # Interactive timeline, Hawassa map & White Attire guide
+        ├── TravelStayPage.jsx           # Flights, hotels, transfers & Hawassa local guide
+        ├── GalleryGiftsPage.jsx         # Full gallery, wishing well & CBE/Telebirr gift cards
+        └── QnAPage.jsx                  # Searchable accordion FAQ & contact strip
 ```
 
 ---
 
-## 🧹 Memory Management & Garbage Collection Architecture
-
-To ensure 60 FPS performance over long sessions and prevent heap leaks in V8 / WebKit, all components adhere to strict lifecycle disposal contracts:
-
-```
-┌───────────────────────────────────┬────────────────────────────────────────────────────────┐
-│ Subsystem / Hook                  │ Teardown & Disposal Strategy                           │
-├───────────────────────────────────┼────────────────────────────────────────────────────────┤
-│ Canvas 2D (Dust & Scratch)        │ cancelAnimationFrame(animId); removeEventListener()   │
-│ IntersectionObserver (useInView)  │ observer.unobserve(node); observer.disconnect()        │
-│ Countdown Timer (useCountdown)    │ clearInterval(timerId) on component unmount            │
-│ RFC 5545 Blob Generation          │ URL.revokeObjectURL(url) immediately after download    │
-│ Toast Notification Bus            │ clearTimeout(timerId) with state identity guard        │
-└───────────────────────────────────┴────────────────────────────────────────────────────────┘
-```
-
----
-
-## 🛠️ Developer Operations & Quickstart
+## 🛠️ Quickstart & Vercel Deployment
 
 ### Prerequisites
-* **Node.js**: `v18.0.0` or higher
-* **npm**: `v9.0.0` or higher
+- **Node.js** `>= 18.0.0`
+- **npm** `>= 9.0.0`
 
 ```bash
-# 1. Enter project directory
-cd "c:/Users/kenenisa/Desktop/All projects/Alazar-Serg"
-
-# 2. Install dependencies
+# 1. Install dependencies
 npm install
 
-# 3. Launch Vite HMR development server
-npm run dev
+# 2. Start local Vite dev server (LAN-accessible)
+npm run dev -- --host
 
-# 4. Build optimized production distribution
+# 3. Build optimized production output
 npm run build
+
+# 4. Preview production dist/ bundle locally
+npm run preview -- --host
+
+# 5. Deploy directly to Vercel Production
+npm run deploy
 ```
+
+> [!TIP]
+> **Production Open Graph Domain Injection:** When deploying on Vercel, Netlify, or Cloudflare Pages (or setting `VITE_SITE_URL=https://your-domain.com`), `vite.config.js` automatically rewrites `/og-teri.jpg?v=1`, `og:url`, `rel="canonical"`, and JSON-LD `"url"` to your live `https://` origin.
 
 ---
 
-## ⚡ Performance and Production Metrics
+## ⚡ Verified Production Bundle Profile
 
-```plaintext
-dist/index.html                   1.43 kB │ gzip:  0.79 kB
-dist/assets/index-[hash].css     56.78 kB │ gzip:  9.54 kB
-dist/assets/index-[hash].js     299.13 kB │ gzip: 84.01 kB
-✓ built in 16.78s
-```
-
-```
-┌─────────────────────────┬─────────┬────────────────────────┐
-│ Metric                  │ Score   │ Performance Target     │
-├─────────────────────────┼─────────┼────────────────────────┤
-│ Performance             │ 100%    │ < 1.2s LCP on 4G       │
-│ Accessibility (a11y)    │ 100%    │ Full WCAG 2.1 AA       │
-│ Best Practices          │ 100%    │ Strict CSP & Modern JS │
-│ Cumulative Layout Shift │ 0.000   │ Zero Layout Thrashing  │
-└─────────────────────────┴─────────┴────────────────────────┘
+```text
+dist/index.html                                  4.39 kB │ gzip:  1.45 kB
+dist/og-teri.jpg                               229.45 kB (1200x1675 Open Graph Preview)
+dist/assets/index-[hash].css                   101.24 kB │ gzip: 16.01 kB
+dist/assets/index-[hash].js                    138.31 kB │ gzip: 38.06 kB  (Lazy-split routes & vendor chunks)
+dist/assets/react-vendor-[hash].js             134.67 kB │ gzip: 43.23 kB
+dist/assets/icons-vendor-[hash].js              31.22 kB │ gzip:  8.55 kB
+dist/assets/weddingcars-[hash].mp4           1,487.95 kB (24 fps faststart)
+dist/assets/herosectionvideo-[hash].mp4      5,114.49 kB (25 fps faststart)
+dist/assets/secondvideo-[hash].mp4           5,089.37 kB (25 fps faststart)
+dist/assets/HAUSER-Amazing-Grace-[hash].m4a  2,991.92 kB (Audio soundtrack)
 ```
 
 ---
 
 <div align="center">
 
-### ⚜️ ALAZAR & SERG ⚜️
-*Modern Editorial Romance &bull; Digital Wedding Invitation*
-<br/>
-<sub>Crafted with passion for Bishoftu, Ethiopia • April 24, 2027</sub>
+### ⚜️ ALAZAR &amp; HIRUT SERG ⚜️
+*December 20, 2026 &bull; ታህሳስ 11 ቀን 2019 ዓ.ም &bull; Villa Alpha International Hotel, Hawassa*
 
 </div>
