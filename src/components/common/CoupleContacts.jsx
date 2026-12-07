@@ -39,7 +39,7 @@ export function CoupleContacts({ variant = 'card', onShowToast }) {
 
   return (
     <Reveal variant="card-rise" delay={80} duration={1000}>
-      <div className="relative overflow-hidden border border-[#DFD5C0] bg-gradient-to-b from-white via-[#FCFBF8] to-[#F9F4EA] p-6 shadow-[0_18px_46px_rgba(58,44,28,0.06)] sm:p-9">
+      <div className="relative overflow-hidden border border-[#DFD5C0] bg-gradient-to-b from-white via-[#FCFBF8] to-[#F9F4EA] p-4 shadow-[0_14px_36px_rgba(58,44,28,0.06)] sm:p-9">
         <StationeryCornerFiligree sizeClass="h-9 w-9 sm:h-11 sm:w-11" />
         <div
           aria-hidden="true"
@@ -64,7 +64,7 @@ export function CoupleContacts({ variant = 'card', onShowToast }) {
           {WEDDING_CONFIG.contacts.map((person, idx) => (
             <Reveal key={person.phone} variant="card-rise" delay={120 + idx * 100}>
               <div
-                className="group flex items-center justify-between gap-3 border border-[#DFD5C0] bg-white/90 px-5 py-4 shadow-[0_6px_18px_rgba(58,44,28,0.03)] transition-all duration-500 hover:-translate-y-0.5 hover:border-[#B89B72]/70 hover:shadow-[0_14px_30px_rgba(58,44,28,0.08)]"
+                className="group flex items-center justify-between gap-2.5 border border-[#DFD5C0] bg-white/90 px-3.5 py-3.5 shadow-[0_6px_18px_rgba(58,44,28,0.03)] transition-all duration-500 hover:-translate-y-0.5 hover:border-[#B89B72]/70 hover:shadow-[0_14px_30px_rgba(58,44,28,0.08)] sm:gap-3 sm:px-5 sm:py-4"
               >
                 <div className="text-left">
                   <p className="font-sans text-[10px] uppercase tracking-[0.22em] text-[#8E744A]">

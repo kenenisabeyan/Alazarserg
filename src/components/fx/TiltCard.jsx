@@ -11,7 +11,12 @@ export function TiltCard({ children, className = '', glare = true }) {
   const handleMove = (e) => {
     const el = cardRef.current;
     if (!el) return;
-    if (window.matchMedia?.('(prefers-reduced-motion: reduce)').matches) return;
+    if (
+      window.matchMedia?.('(prefers-reduced-motion: reduce)').matches ||
+      window.matchMedia?.('(pointer: coarse)').matches
+    ) {
+      return;
+    }
 
     const rect = el.getBoundingClientRect();
     const xPct = (e.clientX - rect.left) / rect.width;
