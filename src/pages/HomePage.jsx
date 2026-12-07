@@ -44,6 +44,9 @@ import img08 from '../assets/web/img08.jpg';
 import heroSectionVideo from '../assets/web/herosectionvideo.mp4';
 import weddingCarsVideo from '../assets/web/weddingcars.mp4';
 import secondVideo from '../assets/web/secondvideo.mp4';
+import heroPoster from '../assets/web/hero-poster.jpg';
+import weddingCarsPoster from '../assets/web/weddingcars-poster.jpg';
+import secondVideoPoster from '../assets/web/secondvideo-poster.jpg';
 
 const couplePortrait = img01;
 const momentPhoto3 = img08;
@@ -55,7 +58,7 @@ const momentPhoto3 = img08;
  */
 function VintageOrnateFrame({ children }) {
   return (
-    <div className="relative mx-auto mb-7 w-full max-w-[540px] px-10 py-14 text-center sm:px-20 sm:py-[76px]">
+    <div className="relative mx-auto mb-5 sm:mb-7 w-full max-w-[540px] px-7 py-11 text-center sm:px-20 sm:py-[76px]">
       <svg
         className="pointer-events-none absolute inset-0 h-full w-full"
         viewBox="0 0 640 380"
@@ -253,7 +256,7 @@ function MarqueePhotoCard({ photo, onSelect }) {
       type="button"
       onClick={onSelect}
       aria-label={`View ${photo.title}`}
-      className="satin-sheen group relative h-64 w-48 sm:h-80 sm:w-56 md:h-[22rem] md:w-64 flex-shrink-0 cursor-zoom-in overflow-hidden border border-[#D4B47C]/25 bg-[#1D211F] shadow-[0_12px_30px_rgba(0,0,0,0.45)] focus:outline-none"
+      className="satin-sheen group relative h-52 w-36 sm:h-80 sm:w-56 md:h-[22rem] md:w-64 flex-shrink-0 cursor-zoom-in overflow-hidden border border-[#D4B47C]/25 bg-[#1D211F] shadow-[0_12px_30px_rgba(0,0,0,0.45)] focus:outline-none"
     >
       <img
         src={photo.src}
@@ -558,10 +561,9 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
         >
           <LazyVideo
             src={heroSectionVideo}
-            posterSrc={teriPhoto}
+            posterSrc={heroPoster}
             videosReady={videosReady}
             eager
-            shouldPlay
             onStreamReady={() => setHeroReady(true)}
             className="pointer-events-none absolute inset-0 h-full w-full object-cover"
           />
@@ -651,7 +653,7 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
          ================================================================ */}
       <section
         id="blessing"
-        className="relative overflow-hidden border-t border-[#D4B47C]/30 bg-gradient-to-b from-[#F5ECDF] via-[#F9F3E9] to-[#EFE4D3] px-5 py-16 sm:px-8 sm:py-20 lg:px-12"
+        className="relative overflow-hidden border-t border-[#D4B47C]/30 bg-gradient-to-b from-[#F5ECDF] via-[#F9F3E9] to-[#EFE4D3] px-4 py-12 sm:px-8 sm:py-20 lg:px-12"
       >
         <div
           aria-hidden="true"
@@ -663,15 +665,15 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
         />
         <GoldDustCanvas intensity={0.25} />
 
-        <div className="relative z-10 mx-auto grid max-w-[90rem] grid-cols-1 items-center gap-8 lg:grid-cols-12 lg:gap-12">
+        <div className="relative z-10 mx-auto grid max-w-[90rem] grid-cols-1 items-center gap-7 sm:gap-8 lg:grid-cols-12 lg:gap-12">
           {/* Left Column: Signature & Date Frame Above Alazar & Hirut Invitation Portrait (teri.jpg) */}
           <div className="lg:col-span-5 text-center">
             <Reveal variant="letterpress" delay={0}>
               <div className="mb-4">
-                <p className="font-script text-4xl sm:text-5xl text-[#9A7A49] drop-shadow-sm">
+                <p className="font-script text-[2rem] leading-tight sm:text-5xl text-[#9A7A49] drop-shadow-sm">
                   With all our love, {WEDDING_CONFIG.couple.groom} &amp; {WEDDING_CONFIG.couple.bride}
                 </p>
-                <p className="mt-1.5 font-sans text-[11px] uppercase tracking-[0.26em] text-[#8E7D6B]">
+                <p className="mt-1.5 font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.18em] sm:tracking-[0.26em] text-[#8E7D6B]">
                   {WEDDING_CONFIG.couple.fullNames}
                 </p>
                 <p className="mt-1 font-serif text-xs sm:text-sm text-[#7A6F64]">
@@ -682,24 +684,24 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
 
             <Reveal variant="card-rise" delay={90} duration={1050}>
               <VintageOrnateFrame>
-                <p className="font-sans text-[10px] font-medium uppercase tracking-[0.44em] text-[#8E7A58]">
+                <p className="font-sans text-[9.5px] sm:text-[10px] font-medium uppercase tracking-[0.3em] sm:tracking-[0.44em] text-[#8E7A58]">
                   {WEDDING_CONFIG.date.weekday}
                 </p>
-                <p className="mt-2.5 flex items-baseline justify-center gap-1.5 sm:gap-2.5 leading-none">
-                  <span className="font-serif text-xl sm:text-3xl font-light text-[#1F1D1B]">
+                <p className="mt-2 sm:mt-2.5 flex items-baseline justify-center gap-1.5 sm:gap-2.5 leading-none">
+                  <span className="font-serif text-lg sm:text-3xl font-light text-[#1F1D1B]">
                     {WEDDING_CONFIG.date.day}
                   </span>
-                  <span className="font-script text-3xl sm:text-[2.85rem] text-[#6A7158]">
+                  <span className="font-script text-[1.75rem] sm:text-[2.85rem] text-[#6A7158]">
                     {WEDDING_CONFIG.date.month}
                   </span>
-                  <span className="font-serif text-xl sm:text-3xl font-light text-[#1F1D1B]">
+                  <span className="font-serif text-lg sm:text-3xl font-light text-[#1F1D1B]">
                     {WEDDING_CONFIG.date.year}
                   </span>
                 </p>
-                <p className="mt-2.5 font-serif text-xs sm:text-sm font-normal text-[#6A7158]">
+                <p className="mt-2 sm:mt-2.5 font-serif text-xs sm:text-sm font-normal text-[#6A7158]">
                   {WEDDING_CONFIG.date.ethiopianDisplay}
                 </p>
-                <p className="mt-1 font-serif text-xs sm:text-sm italic text-[#6B6259]">
+                <p className="mt-1 font-serif text-[11px] sm:text-sm italic text-[#6B6259]">
                   at 8:00 &middot; Ethiopian time (2:00 PM)
                 </p>
               </VintageOrnateFrame>
@@ -707,8 +709,8 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
 
             <Reveal variant="photo-bloom" delay={180} duration={1150}>
               <TiltCard>
-                <div className="satin-sheen group relative mx-auto max-w-lg rounded-[30px] border border-[#D4B47C]/45 bg-gradient-to-br from-[#FBF7EF] via-[#EFE3CE] to-[#DECBA9] p-2.5 shadow-[0_30px_70px_rgba(58,44,28,0.2)]">
-                  <div className="relative overflow-hidden rounded-[22px] border border-[#B89B72]/50 bg-white">
+                <div className="satin-sheen group relative mx-auto max-w-lg rounded-[22px] sm:rounded-[30px] border border-[#D4B47C]/45 bg-gradient-to-br from-[#FBF7EF] via-[#EFE3CE] to-[#DECBA9] p-2 sm:p-2.5 shadow-[0_24px_56px_rgba(58,44,28,0.18)]">
+                  <div className="relative overflow-hidden rounded-[16px] sm:rounded-[22px] border border-[#B89B72]/50 bg-white">
                     <img
                       src={teriPhoto}
                       alt={`${WEDDING_CONFIG.couple.fullNames} — ${WEDDING_CONFIG.date.ethiopianDisplay}`}
@@ -719,7 +721,7 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
                     />
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-2 rounded-[16px] border border-[#F5E6CC]/45"
+                      className="pointer-events-none absolute inset-2 rounded-[12px] sm:rounded-[16px] border border-[#F5E6CC]/45"
                     />
                   </div>
                 </div>
@@ -729,7 +731,7 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
 
           {/* Right Column: Open Letterpress Invitation */}
           <div className="lg:col-span-7">
-            <div className="relative px-4 py-4 text-center font-serif sm:px-8 sm:py-6">
+            <div className="relative px-0 py-2 text-center font-serif sm:px-8 sm:py-6">
               <div className="relative z-10">
                 <Reveal variant="divider-expand" delay={40}>
                   <CrestFlourish className="mx-auto mb-1.5 h-6 w-28" />
@@ -768,11 +770,11 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
                 </Reveal>
 
                 <Reveal variant="card-rise" delay={110} duration={1050}>
-                  <div className="relative mx-auto mb-4 w-full overflow-hidden border border-[#DFD5C0] bg-gradient-to-b from-white via-[#FCFBF8] to-[#F9F4EA] px-5 py-5 text-center font-serif shadow-[0_18px_46px_rgba(58,44,28,0.06)] transition-shadow duration-500 hover:shadow-[0_24px_56px_rgba(58,44,28,0.1)] sm:px-10 sm:py-7">
-                    <StationeryCornerFiligree sizeClass="h-9 w-9 sm:h-11 sm:w-11" />
+                  <div className="relative mx-auto mb-3.5 sm:mb-4 w-full overflow-hidden border border-[#DFD5C0] bg-gradient-to-b from-white via-[#FCFBF8] to-[#F9F4EA] px-4 py-5 text-center font-serif shadow-[0_18px_46px_rgba(58,44,28,0.06)] transition-shadow duration-500 hover:shadow-[0_24px_56px_rgba(58,44,28,0.1)] sm:px-10 sm:py-7">
+                    <StationeryCornerFiligree sizeClass="h-8 w-8 sm:h-11 sm:w-11" />
                     <div
                       aria-hidden="true"
-                      className="pointer-events-none absolute inset-3 border border-[#B89B72]/18 sm:inset-4"
+                      className="pointer-events-none absolute inset-2.5 border border-[#B89B72]/18 sm:inset-4"
                     />
 
                     <div className="relative z-10 space-y-2">
@@ -826,11 +828,11 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
                 <Reveal variant="card-rise" delay={150} duration={1050}>
                   <div className="w-full space-y-2.5 font-serif font-light text-[#463F39]">
                     {/* Official Bilingual Amharic & English Card Wording */}
-                    <div className="relative overflow-hidden border border-[#DFD5C0] bg-gradient-to-b from-white via-[#FCFBF8] to-[#F9F4EA] px-5 py-5 text-center shadow-[0_18px_46px_rgba(58,44,28,0.06)] transition-shadow duration-500 hover:shadow-[0_24px_56px_rgba(58,44,28,0.1)] sm:px-10 sm:py-7">
-                      <StationeryCornerFiligree sizeClass="h-9 w-9 sm:h-11 sm:w-11" />
+                    <div className="relative overflow-hidden border border-[#DFD5C0] bg-gradient-to-b from-white via-[#FCFBF8] to-[#F9F4EA] px-4 py-5 text-center shadow-[0_18px_46px_rgba(58,44,28,0.06)] transition-shadow duration-500 hover:shadow-[0_24px_56px_rgba(58,44,28,0.1)] sm:px-10 sm:py-7">
+                      <StationeryCornerFiligree sizeClass="h-8 w-8 sm:h-11 sm:w-11" />
                       <div
                         aria-hidden="true"
-                        className="pointer-events-none absolute inset-3 border border-[#B89B72]/18 sm:inset-4"
+                        className="pointer-events-none absolute inset-2.5 border border-[#B89B72]/18 sm:inset-4"
                       />
 
                       <div className="relative z-10">
@@ -936,27 +938,27 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
 
         <div className="relative z-10 grid w-full grid-cols-1 lg:grid-cols-2 lg:min-h-[580px] xl:min-h-[640px]">
           {/* Left Column: Live Countdown */}
-          <div className="flex flex-col justify-center px-5 py-20 sm:px-10 sm:py-24 lg:px-12 lg:py-28 xl:px-16">
+          <div className="flex flex-col justify-center px-4 py-14 sm:px-10 sm:py-24 lg:px-12 lg:py-28 xl:px-16">
             <div className="mx-auto w-full max-w-2xl text-center">
               <Reveal variant="divider-expand" delay={0}>
-                <CrestFlourish variant="dark" className="mx-auto mb-3 h-8 w-36" />
+                <CrestFlourish variant="dark" className="mx-auto mb-3 h-7 w-32 sm:h-8 sm:w-36" />
               </Reveal>
               <Reveal variant="letterpress" delay={70}>
-                <p className="font-sans text-xs sm:text-sm uppercase tracking-[0.38em] text-[#D4B47C]">
+                <p className="font-sans text-[10px] sm:text-sm uppercase tracking-[0.2em] sm:tracking-[0.38em] text-[#D4B47C]">
                   Happily Ever After &bull; በደስታ ለዘላለም
                 </p>
-                <h2 className="mt-4 font-serif text-4xl sm:text-5xl xl:text-6xl font-light tracking-wide text-white leading-tight">
+                <h2 className="mt-3 sm:mt-4 font-serif text-[2rem] sm:text-5xl xl:text-6xl font-light tracking-wide text-white leading-tight">
                   The Celebration Begins In
                 </h2>
-                <p className="mt-2 font-serif text-sm sm:text-base text-[#E8D4AE]">
+                <p className="mt-1.5 sm:mt-2 font-serif text-xs sm:text-base text-[#E8D4AE]">
                   የደስታው ቀን እስኪደርስ
                 </p>
               </Reveal>
               <Reveal variant="divider-expand" delay={140}>
-                <RoyalSectionDivider variant="dark" className="mt-4" />
+                <RoyalSectionDivider variant="dark" className="mt-3.5 sm:mt-4" />
               </Reveal>
 
-              <div className="mx-auto mt-8 grid max-w-2xl grid-cols-4 gap-1.5 sm:gap-5">
+              <div className="mx-auto mt-6 sm:mt-8 grid max-w-2xl grid-cols-4 gap-1.5 sm:gap-5">
                 {[
                   { label: 'Days',    amLabel: 'ቀናት',   val: String(timeLeft.days).padStart(2, '0') },
                   { label: 'Hours',   amLabel: 'ሰዓታት',  val: String(timeLeft.hours).padStart(2, '0') },
@@ -964,7 +966,7 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
                   { label: 'Seconds', amLabel: 'ሰከንዶች', val: String(timeLeft.seconds).padStart(2, '0') }
                 ].map((unit, idx) => (
                   <Reveal key={unit.label} variant="card-rise" delay={90 + idx * 85}>
-                    <div className="group relative flex flex-col items-center border border-[#D4B47C]/40 bg-gradient-to-b from-black/50 via-black/40 to-[#1A1612]/60 py-4 px-1 shadow-[0_14px_34px_rgba(0,0,0,0.35)] backdrop-blur-md transition-all duration-500 hover:-translate-y-1 hover:border-[#E8D4AE]/75 sm:py-8 sm:px-3">
+                    <div className="group relative flex flex-col items-center border border-[#D4B47C]/40 bg-gradient-to-b from-black/55 via-black/45 to-[#1A1612]/65 py-3.5 px-1 shadow-[0_14px_34px_rgba(0,0,0,0.35)] transition-all duration-500 hover:-translate-y-1 hover:border-[#E8D4AE]/75 sm:py-8 sm:px-3">
                       {/* Fine Gold Inner Hairline & Corner Diamonds */}
                       <span
                         aria-hidden="true"
@@ -981,14 +983,14 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
 
                       <span
                         key={unit.val}
-                        className="digit-glide font-serif text-2xl sm:text-5xl xl:text-[3.5rem] font-light leading-none tracking-wider text-[#F7E8CC] drop-shadow-[0_2px_12px_rgba(212,180,124,0.28)] tabular-nums"
+                        className="digit-glide font-serif text-[1.4rem] sm:text-5xl xl:text-[3.5rem] font-light leading-none tracking-wider text-[#F7E8CC] drop-shadow-[0_2px_12px_rgba(212,180,124,0.28)] tabular-nums"
                       >
                         {unit.val}
                       </span>
-                      <span className="mt-2 sm:mt-3 font-sans text-[8.5px] sm:text-xs uppercase tracking-[0.1em] sm:tracking-[0.24em] text-[#C8BEB2]">
+                      <span className="mt-1.5 sm:mt-3 font-sans text-[8px] sm:text-xs uppercase tracking-[0.06em] sm:tracking-[0.24em] text-[#C8BEB2]">
                         {unit.label}
                       </span>
-                      <span className="mt-1 font-serif text-[10px] sm:text-[13px] text-[#D4B47C]/95">
+                      <span className="mt-0.5 sm:mt-1 font-serif text-[9.5px] sm:text-[13px] text-[#D4B47C]/95">
                         {unit.amLabel}
                       </span>
                       {idx < 3 && (
@@ -1002,10 +1004,10 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
               </div>
 
               <Reveal variant="letterpress" delay={360}>
-                <p className="mt-9 font-serif text-base sm:text-lg italic text-[#E2D8CC]">
+                <p className="mt-7 sm:mt-9 font-serif text-sm sm:text-lg italic text-[#E2D8CC]">
                   and counting, every second a little more in love
                 </p>
-                <p className="mt-1.5 font-serif text-xs sm:text-sm text-[#D4B47C]/90">
+                <p className="mt-1 font-serif text-xs sm:text-sm text-[#D4B47C]/90">
                   እያንዳንዱ ሰከንድ ወደ ዘለዓለማዊ አንድነታችን ያቀርበናል
                 </p>
               </Reveal>
@@ -1017,11 +1019,11 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
             variant="photo-bloom"
             delay={140}
             duration={1150}
-            className="relative aspect-[16/10] w-full overflow-hidden lg:aspect-auto lg:min-h-full lg:border-l lg:border-[#D4B47C]/30"
+            className="relative aspect-video w-full overflow-hidden border-t border-[#D4B47C]/25 lg:aspect-auto lg:min-h-full lg:border-t-0 lg:border-l lg:border-[#D4B47C]/30"
           >
             <LazyVideo
               src={weddingCarsVideo}
-              posterSrc={couplePortrait}
+              posterSrc={weddingCarsPoster}
               videosReady={videosReady}
               className="absolute inset-0 h-full w-full object-cover"
             />
@@ -1038,7 +1040,7 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
          ================================================================ */}
       <section
         id="the-day"
-        className="relative overflow-hidden border-t border-[#D4B47C]/30 bg-gradient-to-b from-[#F4ECE0] via-[#F8F2E7] to-[#EDE4D4] px-5 py-24 sm:px-8 sm:py-28 lg:px-12"
+        className="relative overflow-hidden border-t border-[#D4B47C]/30 bg-gradient-to-b from-[#F4ECE0] via-[#F8F2E7] to-[#EDE4D4] px-4 py-14 sm:px-8 sm:py-28 lg:px-12"
       >
         <div
           aria-hidden="true"
@@ -1051,29 +1053,29 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
         <div className="mx-auto max-w-[90rem]">
           <div className="text-center">
             <Reveal variant="letterpress" delay={30}>
-              <p className="font-sans text-[11px] uppercase tracking-[0.38em] text-[#9A7A49]">
+              <p className="font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.26em] sm:tracking-[0.38em] text-[#9A7A49]">
                 The Celebration &bull; የሰርጉ ዕለት
               </p>
-              <h2 className="mt-2 font-serif text-4xl sm:text-5xl font-light text-[#1F1D1B]">
+              <h2 className="mt-2 font-serif text-3xl sm:text-5xl font-light text-[#1F1D1B]">
                 The Day
               </h2>
               <p className="mt-1 font-serif text-xs sm:text-sm text-[#7A6F64]">የደስታው ቀን</p>
             </Reveal>
             <Reveal variant="divider-expand" delay={120}>
-              <RoyalSectionDivider className="mt-4" />
+              <RoyalSectionDivider className="mt-3.5 sm:mt-4" />
             </Reveal>
           </div>
 
-          <div className="mt-16 grid grid-cols-1 items-center gap-10 lg:grid-cols-12 lg:gap-12">
+          <div className="mt-10 sm:mt-16 grid grid-cols-1 items-center gap-7 sm:gap-10 lg:grid-cols-12 lg:gap-12">
             {/* Left Column: Clean Borderless Feature Video (secondvideo.mp4) */}
             <Reveal variant="photo-bloom" delay={100} duration={1150} className="lg:col-span-5">
               <div
                 ref={dayVideoParallaxRef}
-                className="satin-sheen group relative mx-auto aspect-[3/4] w-full max-w-xl overflow-hidden bg-[#F0ECE4] shadow-[0_28px_68px_rgba(31,29,27,0.14)] ring-1 ring-[#B89B72]/30 will-change-transform"
+                className="satin-sheen group relative mx-auto aspect-[3/4] w-full max-w-[340px] sm:max-w-md lg:max-w-xl overflow-hidden bg-[#F0ECE4] shadow-[0_24px_56px_rgba(31,29,27,0.14)] ring-1 ring-[#B89B72]/30 will-change-transform"
               >
                 <LazyVideo
                   src={secondVideo}
-                  posterSrc={couplePortrait}
+                  posterSrc={secondVideoPoster}
                   videosReady={videosReady}
                   className="absolute inset-0 h-full w-full object-cover"
                 />
@@ -1081,20 +1083,20 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
             </Reveal>
 
             {/* Detail cards — Sharp Editorial White Cards with Luxury Gold Inlay */}
-            <div className="space-y-4 lg:col-span-7">
+            <div className="space-y-3.5 sm:space-y-4 lg:col-span-7">
               {/* WHEN */}
               <Reveal variant="card-rise" delay={90}>
-                <div className="group relative border border-[#DFD5C0] bg-white px-6 py-6 shadow-[0_10px_30px_rgba(58,44,28,0.04)] transition-all duration-500 hover:-translate-y-0.5 hover:border-[#B89B72]/70 hover:shadow-[0_18px_40px_rgba(58,44,28,0.09)] sm:px-8 sm:py-7">
+                <div className="group relative border border-[#DFD5C0] bg-white px-4 py-4 shadow-[0_10px_30px_rgba(58,44,28,0.04)] transition-all duration-500 hover:-translate-y-0.5 hover:border-[#B89B72]/70 hover:shadow-[0_18px_40px_rgba(58,44,28,0.09)] sm:px-8 sm:py-7">
                   <span aria-hidden="true" className="pointer-events-none absolute inset-1.5 border border-[#B89B72]/15 transition-colors duration-500 group-hover:border-[#B89B72]/35" />
-                  <div className="relative flex items-start gap-5">
-                    <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#C9AF82]/60 bg-gradient-to-br from-[#FCF9F2] to-[#EFE5D1] text-[#8E744A] shadow-inner transition-transform duration-500 group-hover:scale-110">
+                  <div className="relative flex items-start gap-3.5 sm:gap-5">
+                    <span className="mt-0.5 flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border border-[#C9AF82]/60 bg-gradient-to-br from-[#FCF9F2] to-[#EFE5D1] text-[#8E744A] shadow-inner transition-transform duration-500 group-hover:scale-110">
                       <Calendar className="h-4 w-4" strokeWidth={1.35} />
                     </span>
                     <div>
-                      <p className="font-sans text-[10px] font-medium uppercase tracking-[0.28em] text-[#8E7D65]">
+                      <p className="font-sans text-[9.5px] sm:text-[10px] font-medium uppercase tracking-[0.24em] sm:tracking-[0.28em] text-[#8E7D65]">
                         When &bull; ቀንና ሰዓት
                       </p>
-                      <h3 className="mt-1.5 font-serif text-2xl sm:text-[1.7rem] font-light text-[#1F1D1B]">
+                      <h3 className="mt-1 sm:mt-1.5 font-serif text-xl sm:text-[1.7rem] font-light text-[#1F1D1B]">
                         {WEDDING_CONFIG.date.weekday}, {WEDDING_CONFIG.date.shortDisplay}
                       </h3>
                       <p className="mt-1 font-serif text-sm sm:text-base text-[#2F2B26]">
@@ -1110,18 +1112,18 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
 
               {/* WHERE */}
               <Reveal variant="card-rise" delay={180}>
-                <div className="group relative border border-[#DFD5C0] bg-white px-6 py-6 shadow-[0_10px_30px_rgba(58,44,28,0.04)] transition-all duration-500 hover:-translate-y-0.5 hover:border-[#B89B72]/70 hover:shadow-[0_18px_40px_rgba(58,44,28,0.09)] sm:px-8 sm:py-7">
+                <div className="group relative border border-[#DFD5C0] bg-white px-4 py-4 shadow-[0_10px_30px_rgba(58,44,28,0.04)] transition-all duration-500 hover:-translate-y-0.5 hover:border-[#B89B72]/70 hover:shadow-[0_18px_40px_rgba(58,44,28,0.09)] sm:px-8 sm:py-7">
                   <span aria-hidden="true" className="pointer-events-none absolute inset-1.5 border border-[#B89B72]/15 transition-colors duration-500 group-hover:border-[#B89B72]/35" />
-                  <div className="relative flex items-start justify-between gap-4">
-                    <div className="flex items-start gap-5">
-                      <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#C9AF82]/60 bg-gradient-to-br from-[#FCF9F2] to-[#EFE5D1] text-[#8E744A] shadow-inner transition-transform duration-500 group-hover:scale-110">
+                  <div className="relative flex flex-col gap-3 sm:flex-row sm:items-start sm:justify-between sm:gap-4">
+                    <div className="flex items-start gap-3.5 sm:gap-5">
+                      <span className="mt-0.5 flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border border-[#C9AF82]/60 bg-gradient-to-br from-[#FCF9F2] to-[#EFE5D1] text-[#8E744A] shadow-inner transition-transform duration-500 group-hover:scale-110">
                         <MapPin className="h-4 w-4" strokeWidth={1.35} />
                       </span>
                       <div>
-                        <p className="font-sans text-[10px] font-medium uppercase tracking-[0.28em] text-[#8E7D65]">
+                        <p className="font-sans text-[9.5px] sm:text-[10px] font-medium uppercase tracking-[0.24em] sm:tracking-[0.28em] text-[#8E7D65]">
                           Where &bull; ቦታ
                         </p>
-                        <h3 className="mt-1.5 font-serif text-lg sm:text-xl font-light text-[#1F1D1B]">
+                        <h3 className="mt-1 sm:mt-1.5 font-serif text-lg sm:text-xl font-light text-[#1F1D1B]">
                           {WEDDING_CONFIG.venue.subTitle}
                         </h3>
                         <p className="mt-1 font-sans text-xs leading-relaxed text-[#7A7167]">
@@ -1132,7 +1134,7 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
                     <button
                       type="button"
                       onClick={handleCopyVenueAddress}
-                      className="hidden sm:inline-flex shrink-0 items-center gap-1.5 border border-[#D4C8B4] bg-[#FAF8F5] px-2.5 py-1 font-sans text-[9.5px] font-medium uppercase tracking-[0.18em] text-[#7A6B54] transition hover:border-[#8E744A] hover:bg-white hover:text-[#1F1D1B]"
+                      className="inline-flex self-start shrink-0 items-center gap-1.5 border border-[#D4C8B4] bg-[#FAF8F5] px-2.5 py-1 font-sans text-[9.5px] font-medium uppercase tracking-[0.18em] text-[#7A6B54] transition hover:border-[#8E744A] hover:bg-white hover:text-[#1F1D1B]"
                     >
                       <Copy className="h-3 w-3" />
                       Copy
@@ -1143,17 +1145,17 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
 
               {/* DRESS CODE */}
               <Reveal variant="card-rise" delay={270}>
-                <div className="group relative border border-[#DFD5C0] bg-white px-6 py-6 shadow-[0_10px_30px_rgba(58,44,28,0.04)] transition-all duration-500 hover:-translate-y-0.5 hover:border-[#B89B72]/70 hover:shadow-[0_18px_40px_rgba(58,44,28,0.09)] sm:px-8 sm:py-7">
+                <div className="group relative border border-[#DFD5C0] bg-white px-4 py-4 shadow-[0_10px_30px_rgba(58,44,28,0.04)] transition-all duration-500 hover:-translate-y-0.5 hover:border-[#B89B72]/70 hover:shadow-[0_18px_40px_rgba(58,44,28,0.09)] sm:px-8 sm:py-7">
                   <span aria-hidden="true" className="pointer-events-none absolute inset-1.5 border border-[#B89B72]/15 transition-colors duration-500 group-hover:border-[#B89B72]/35" />
-                  <div className="relative flex items-start gap-5">
-                    <span className="mt-0.5 flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-[#C9AF82]/60 bg-gradient-to-br from-[#FCF9F2] to-[#EFE5D1] text-[#8E744A] shadow-inner transition-transform duration-500 group-hover:scale-110">
+                  <div className="relative flex items-start gap-3.5 sm:gap-5">
+                    <span className="mt-0.5 flex h-9 w-9 sm:h-11 sm:w-11 shrink-0 items-center justify-center rounded-full border border-[#C9AF82]/60 bg-gradient-to-br from-[#FCF9F2] to-[#EFE5D1] text-[#8E744A] shadow-inner transition-transform duration-500 group-hover:scale-110">
                       <Star className="h-4 w-4" strokeWidth={1.35} />
                     </span>
                     <div>
-                      <p className="font-sans text-[10px] font-medium uppercase tracking-[0.28em] text-[#8E7D65]">
+                      <p className="font-sans text-[9.5px] sm:text-[10px] font-medium uppercase tracking-[0.24em] sm:tracking-[0.28em] text-[#8E7D65]">
                         Dress Code &bull; የአለባበስ ሥርዓት
                       </p>
-                      <h3 className="mt-1.5 font-serif text-2xl sm:text-[1.7rem] font-light text-[#1F1D1B]">
+                      <h3 className="mt-1 sm:mt-1.5 font-serif text-xl sm:text-[1.7rem] font-light text-[#1F1D1B]">
                         White Attire
                       </h3>
                       <p className="mt-1 font-sans text-xs text-[#7A7167]">
@@ -1207,7 +1209,7 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
               {showProgram && (
                 <div
                   id="wedding-program"
-                  className={`panel-reveal relative flex w-full flex-col justify-between overflow-hidden border border-[#DFD5C0] bg-gradient-to-b from-white via-[#FCFBF8] to-[#F9F4EA] p-7 shadow-[0_20px_50px_rgba(58,44,28,0.07)] ${
+                  className={`panel-reveal relative flex w-full flex-col justify-between overflow-hidden border border-[#DFD5C0] bg-gradient-to-b from-white via-[#FCFBF8] to-[#F9F4EA] p-5 shadow-[0_20px_50px_rgba(58,44,28,0.07)] ${
                     showVenueMap ? 'sm:p-9 lg:col-span-6' : 'sm:px-14 sm:py-12'
                   }`}
                 >
@@ -1326,7 +1328,7 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
          ================================================================ */}
       <section
         id="gallery"
-        className="relative overflow-hidden border-t border-[#D4B47C]/30 bg-gradient-to-b from-[#F5EDDF] via-[#F9F3E8] to-[#EFE5D5] px-5 py-20 sm:px-8 sm:py-24 lg:px-12"
+        className="relative overflow-hidden border-t border-[#D4B47C]/30 bg-gradient-to-b from-[#F5EDDF] via-[#F9F3E8] to-[#EFE5D5] px-4 py-14 sm:px-8 sm:py-24 lg:px-12"
       >
         <div
           aria-hidden="true"
@@ -1344,21 +1346,21 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
               <CrestFlourish className="mx-auto mb-2.5 h-8 w-36" />
             </Reveal>
             <Reveal variant="letterpress" delay={70}>
-              <p className="font-sans text-[11px] uppercase tracking-[0.34em] text-[#B89B72]">
+              <p className="font-sans text-[10px] sm:text-[11px] uppercase tracking-[0.24em] sm:tracking-[0.34em] text-[#B89B72]">
                 Captured Moments &bull; የፍቅር ትዝታዎች
               </p>
-              <h2 className="mt-2 font-serif text-4xl sm:text-5xl font-light text-[#1F1D1B]">
+              <h2 className="mt-2 font-serif text-3xl sm:text-5xl font-light text-[#1F1D1B]">
                 Our Gallery
               </h2>
               <p className="mt-1 font-serif text-xs sm:text-sm text-[#7A6F64]">የተቀረጹ ፎቶዎች</p>
             </Reveal>
             <Reveal variant="divider-expand" delay={140}>
-              <RoyalSectionDivider className="mt-4" />
+              <RoyalSectionDivider className="mt-3.5 sm:mt-4" />
             </Reveal>
           </div>
 
           {/* 4 columns × 2 rows full editorial gallery grid */}
-          <div className="mt-14 grid grid-cols-2 gap-3.5 md:grid-cols-4 md:gap-4">
+          <div className="mt-8 sm:mt-14 grid grid-cols-2 gap-2.5 sm:gap-3.5 md:grid-cols-4 md:gap-4">
             {allGalleryPhotos.map((photo, idx) => (
               <Reveal
                 key={photo.id}
@@ -1388,7 +1390,7 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
           8. LOVE NEVER FAILS — CLOSING CINEMATIC BANNER
          ================================================================ */}
       <section
-        className="relative overflow-hidden py-24 sm:py-28 text-center text-white"
+        className="relative overflow-hidden py-16 sm:py-28 text-center text-white"
         style={{
           backgroundImage: `linear-gradient(to bottom, rgba(31,29,27,0.72), rgba(31,29,27,0.8)), url(${momentPhoto3})`,
           backgroundSize: 'cover',
@@ -1398,10 +1400,10 @@ export function HomePage({ introDone = false, heroReveal = false, guestName = ''
         <GoldDustCanvas intensity={0.5} />
         <div className="relative z-10 mx-auto max-w-2xl px-4">
           <Reveal variant="divider-expand" delay={0}>
-            <CrestFlourish variant="dark" className="mx-auto mb-3 h-9 w-40" />
+            <CrestFlourish variant="dark" className="mx-auto mb-3 h-8 w-36 sm:h-9 sm:w-40" />
           </Reveal>
           <Reveal variant="letterpress" delay={90} duration={1050}>
-            <p className="font-script text-5xl sm:text-7xl text-[#F5E6CC] drop-shadow-md">
+            <p className="font-script text-[2.6rem] leading-tight sm:text-7xl text-[#F5E6CC] drop-shadow-md">
               Love never fails
             </p>
             <p className="mt-2 font-serif text-sm sm:text-base text-[#E8D4AE] drop-shadow-sm">
