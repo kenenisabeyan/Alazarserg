@@ -95,16 +95,16 @@ export const REGISTRY_FUNDS = [
 
 export const BANK_TRANSFER_DETAILS = [
   {
-    bankName: 'Commercial Bank of Ethiopia (CBE)',
-    accountName: 'Alazar & Hirut Wedding',
-    accountNumber: '1000 4589 3214 001',
-    branch: 'Bole Medhanialem Branch, Addis Ababa'
+    bankName: 'CBE · Commercial Bank of Ethiopia (Groom)',
+    accountName: 'Alazar Asdesach',
+    accountNumber: '1000250851158',
+    branch: 'CBE Mobile & Branch Transfer'
   },
   {
-    bankName: 'Awash Bank',
-    accountName: 'Alazar & Hirut Wedding',
-    accountNumber: '0130 4892 7712 00',
-    branch: 'Kazanchis Executive Branch'
+    bankName: 'CBE · Commercial Bank of Ethiopia (Bride)',
+    accountName: 'Hirut Betiso',
+    accountNumber: '1000303701277',
+    branch: 'CBE Mobile & Branch Transfer'
   },
   {
     bankName: 'Telebirr Mobile Payment (Groom)',

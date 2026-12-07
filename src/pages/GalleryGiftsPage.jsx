@@ -308,7 +308,7 @@ export function GalleryGiftsPage({ onNavigate, onOpenRsvp, onShowToast }) {
               </div>
             </div>
 
-            <div className="mt-6 grid grid-cols-1 gap-4 md:grid-cols-3">
+            <div className="mt-6 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
               {BANK_TRANSFER_DETAILS.map((bank) => {
                 const isCopied = copiedAccount === bank.accountNumber;
                 return (
